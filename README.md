@@ -1,1 +1,21 @@
-# concerten
+# Concerten in België
+
+Elke nacht verzamelt `concerten.py` de concerten en festivals van ruim 200 Belgische zalen en festivals
+(`zalen.csv`) en zet ze op een website (`index.html`), met:
+
+- tijdknoppen (Vandaag, Morgen, Dit weekend, Deze week, Deze maand, Vooruitblik) en een kalender;
+- filters op stad en afstand, zoeken op artiest of zaal;
+- sorteren op Aanbevolen (60% populariteit, 30% nabijheid, 10% prijs), Populariteit, Nabijheid, Prijs of Datum;
+- per artiest: foto, genres, fans op Deezer en een Spotify-knop naar het populairste nummer;
+- "Ik ga" en "Interesse", bewaard in je eigen browser.
+
+## Hoe het draait
+
+- `.github/workflows/concerten.yml` draait elke nacht (en op de knop **Actions → Concerten bijwerken → Run workflow**).
+- Sites die hun agenda met JavaScript laden, worden opnieuw geprobeerd in een onzichtbare Chromium (browsermodus).
+- Populariteit, foto's en nummers komen van Deezer, genres van MusicBrainz. Geen sleutels nodig.
+- Ticketmaster doet mee zodra de sleutel als *repository secret* `TICKETMASTER_API_KEY` is ingesteld.
+- `rapport.txt` toont per site wat er gevonden werd, en onderaan een controle op agenda's die verdacht vroeg stoppen.
+
+Het script respecteert `robots.txt`, wacht tussen opvragingen en maakt zich bekend als
+`BelgischeConcertTracker/1.0`.

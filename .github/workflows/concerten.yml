@@ -1,0 +1,67 @@
+name: Concerten bijwerken
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # elke nacht rond 3u17 (Belgische wintertijd)
+  workflow_dispatch:         # knop "Run workflow" om meteen bij te werken
+  push:
+    branches: [main]
+    paths: ["index.html", "postcodes.js"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: concerten
+  cancel-in-progress: false
+
+jobs:
+  ophalen:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Browsermodus installeren (Chromium)
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Concerten ophalen
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+        run: python concerten.py
+      - name: Resultaat bewaren
+        if: always()
+        run: |
+          git config user.name "concerten-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js rapport.txt bekendheid_cache.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Concerten bijgewerkt $(date +%F)"
+          git push
+
+  publiceren:
+    needs: ophalen
+    if: always() && (needs.ophalen.result == 'success' || needs.ophalen.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Website samenstellen
+        run: |
+          mkdir _site
+          for f in index.html data.js postcodes.js rapport.txt; do [ -f "$f" ] && cp "$f" _site/; done
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

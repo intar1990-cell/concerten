@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="nl" data-thema="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concerten in België</title>
+<meta name="theme-color" content="#0E0F13">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root, [data-thema="donker"] {
+  --bg:#0E0F13; --surf:#171920; --surf2:#23262F; --lijn:#2C2F3A; --tekst:#F3F3F6; --zacht:#A3A8B6;
+  --acc:#FF5C8A; --acc-tekst:#1A0A10; --acc-zacht:rgba(255,92,138,.14);
+  --uit:#FF8A5C; --uit-zacht:rgba(255,138,92,.14); --spot:#1ED760; color-scheme: dark;
+}
+[data-thema="licht"] {
+  --bg:#F6F5F2; --surf:#FFFFFF; --surf2:#EEEDF0; --lijn:#E2E1E6; --tekst:#15161A; --zacht:#5B6070;
+  --acc:#C2185B; --acc-tekst:#FFFFFF; --acc-zacht:rgba(194,24,91,.08);
+  --uit:#C2410C; --uit-zacht:rgba(194,65,12,.09); --spot:#15803D; color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  [data-thema="auto"] {
+    --bg:#F6F5F2; --surf:#FFFFFF; --surf2:#EEEDF0; --lijn:#E2E1E6; --tekst:#15161A; --zacht:#5B6070;
+    --acc:#C2185B; --acc-tekst:#FFFFFF; --acc-zacht:rgba(194,24,91,.08);
+    --uit:#C2410C; --uit-zacht:rgba(194,65,12,.09); --spot:#15803D; color-scheme: light;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tekst); font: 15px/1.45 Inter, system-ui, sans-serif; }
+a { color: var(--acc); }
+button, select, input { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; letter-spacing: -0.2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+header.top { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--lijn); }
+.rij { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.kop { padding: 14px 0 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; text-decoration: none; color: var(--tekst); }
+.logo b { width: 34px; height: 34px; border-radius: 10px; background: var(--acc); display: grid; place-items: center; }
+.logo span { font: 700 21px "Space Grotesk", sans-serif; }
+.chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--lijn); background: var(--surf); cursor: pointer; white-space: nowrap; font-weight: 500; font-size: 14px; min-height: 38px; }
+.chip:hover { border-color: var(--zacht); }
+.chip.aan { background: var(--acc); border-color: var(--acc); color: var(--acc-tekst); }
+.chip.klein { padding: 5px 12px; font-size: 13px; min-height: 32px; }
+.knop { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--lijn); background: transparent; cursor: pointer; text-decoration: none; color: var(--tekst); font-weight: 600; font-size: 13px; white-space: nowrap; min-height: 38px; }
+.knop:hover { border-color: var(--zacht); }
+.knop.aan { background: var(--acc-zacht); border-color: var(--acc); color: var(--acc); }
+.knop.sp { color: var(--spot); border-color: var(--spot); }
+.knop.ts { color: var(--uit); border-color: var(--uit); }
+.knop.rond { border-radius: 999px; }
+.teller { background: var(--acc); color: var(--acc-tekst); border-radius: 999px; padding: 0 7px; font-size: 12px; }
+.tijd { padding: 4px 0 10px; }
+.filters { padding: 0 0 12px; }
+.label { font-size: 13px; color: var(--zacht); margin-right: 2px; }
+select.sel, input.zoek { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--lijn); background: var(--surf); min-height: 38px; }
+input.zoek { width: 190px; }
+.info { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--lijn); background: transparent; cursor: pointer; font: 600 12px Inter; color: var(--zacht); padding: 0; }
+.spacer { flex: 1 1 10px; }
+.datumnav { display: inline-flex; align-items: center; gap: 4px; }
+.datumnav b { font-size: 14px; padding: 0 6px; }
+
+main.wrap { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; padding-top: 20px; padding-bottom: 90px; }
+#lijst { flex: 999 1 560px; min-width: 0; }
+aside { flex: 1 1 290px; min-width: 260px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 210px; }
+.paneel { background: var(--surf); border: 1px solid var(--lijn); border-radius: 16px; padding: 16px 18px; }
+.paneel h2 { margin: 0; font-size: 18px; }
+.paneel .sub { margin: 2px 0 12px; font-size: 13px; color: var(--zacht); }
+.mini { display: flex; gap: 10px; align-items: center; padding: 6px 0; text-decoration: none; color: var(--tekst); }
+.mini img, .mini .ph { width: 40px; height: 40px; border-radius: 8px; object-fit: cover; flex: none; }
+.mini small { display: block; color: var(--zacht); font-size: 12px; }
+.maandkop { font: 600 12px Inter; letter-spacing: .6px; color: var(--zacht); text-transform: uppercase; margin: 10px 0 2px; }
+
+h2.dag { font-size: 21px; margin: 22px 0 10px; display: flex; gap: 10px; align-items: baseline; }
+h2.dag:first-child { margin-top: 4px; }
+h2.dag small, h2.maand small { font: 400 14px Inter; color: var(--zacht); }
+h2.maand { font-size: 26px; margin: 28px 0 4px; }
+h3.sectie { font: 600 12px Inter; letter-spacing: .6px; color: var(--zacht); text-transform: uppercase; margin: 16px 0 8px; }
+.kaart { background: var(--surf); border: 1px solid var(--lijn); border-radius: 16px; padding: 14px; display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.kaart.uitverkocht { border-color: var(--uit); }
+.kaart.voorbij { opacity: .55; }
+.foto { width: 108px; height: 108px; border-radius: 12px; object-fit: cover; flex: none; background: var(--surf2); }
+.ph { display: grid; place-items: center; color: #fff; font: 700 30px "Space Grotesk", sans-serif; }
+.midden { flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.titel { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.titel h3 { margin: 0; font-size: 19px; }
+.titel .plus { font-size: 14px; color: var(--zacht); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 12px; font-weight: 500; padding: 2px 9px; border-radius: 999px; background: var(--surf2); color: var(--zacht); }
+.tag.fest { background: var(--acc-zacht); color: var(--acc); }
+.tag.ga { background: var(--acc); color: var(--acc-tekst); }
+.tag.int { background: var(--acc-zacht); color: var(--acc); }
+.plaats { font-size: 14px; color: var(--zacht); }
+.fans { font-size: 13px; color: var(--zacht); }
+.geschat { font-size: 12px; color: var(--zacht); font-style: italic; }
+.rechts { flex: 1 1 230px; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.prijs { font-weight: 700; font-size: 17px; }
+.prijs.onb { font-weight: 600; font-size: 14px; color: var(--zacht); }
+.badge { font: 700 12px Inter; letter-spacing: .6px; color: var(--uit); background: var(--uit-zacht); padding: 4px 10px; border-radius: 999px; }
+.knoppen { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+details.art { flex-basis: 100%; font-size: 14px; }
+details.art summary { cursor: pointer; color: var(--acc); font-weight: 600; font-size: 13px; }
+details.art ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 16px; }
+details.art li { display: flex; gap: 10px; align-items: center; }
+details.art li img, details.art li .ph { width: 34px; height: 34px; border-radius: 7px; font-size: 14px; flex: none; object-fit: cover; }
+details.art li small { display: block; color: var(--zacht); font-size: 12px; }
+details.art li a { font-size: 12px; color: var(--spot); text-decoration: none; }
+.leeg { padding: 28px; text-align: center; color: var(--zacht); border: 1px dashed var(--lijn); border-radius: 16px; }
+.meer { margin: 4px 0 12px; }
+footer { color: var(--zacht); font-size: 13px; padding: 20px 0 30px; }
+
+nav.onder { display: none; }
+dialog { border: 1px solid var(--lijn); border-radius: 16px; background: var(--surf); color: var(--tekst); padding: 20px; width: min(420px, 92vw); }
+dialog::backdrop { background: rgba(0,0,0,.5); }
+dialog h2 { margin: 0 0 10px; font-size: 19px; }
+dialog p { color: var(--zacht); font-size: 14px; margin: 0 0 12px; }
+dialog input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--lijn); background: var(--bg); }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 14px; }
+  .logo span { font-size: 18px; }
+  .tijd { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .tijd::-webkit-scrollbar { display: none; }
+  .verberg-gsm { display: none !important; }
+  .filters.dicht { display: none; }
+  aside { display: none; }
+  main.wrap { padding-top: 12px; }
+  .kaart { gap: 12px; padding: 12px; }
+  .foto { width: 72px; height: 72px; }
+  .midden { flex: 1 1 180px; }
+  .titel h3 { font-size: 17px; }
+  .rechts { flex-basis: 100%; flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .knoppen { justify-content: flex-start; flex: 1 1 100%; }
+  nav.onder { display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30; background: var(--surf); border-top: 1px solid var(--lijn); justify-content: space-around; padding: 6px 0 calc(8px + env(safe-area-inset-bottom)); }
+  nav.onder button { background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; font: 600 11px Inter; color: var(--zacht); min-width: 84px; min-height: 48px; cursor: pointer; }
+  nav.onder button.aan { color: var(--acc); }
+}
+@media (min-width: 761px) { .alleen-gsm { display: none !important; } }
+</style>
+</head>
+<body>
+<div id="thema">
+<header class="top">
+  <div class="wrap">
+    <div class="kop">
+      <a class="logo" href="#" id="naarstart"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:var(--acc-tekst)"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></b><span>Concerten in België</span></a>
+      <button class="knop rond" id="locKnop" title="Je locatie, voor de afstand"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="locNaam">Vanaf: Sint-Joost-ten-Node</span></button>
+      <button class="knop rond verberg-gsm" id="mijnKnop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mijn concerten <span class="teller" id="mijnTeller">0</span></button>
+      <button class="knop rond" id="themaKnop" aria-label="Donker of licht"><span id="themaTekst">Auto</span></button>
+    </div>
+    <div class="rij tijd" id="tijdknoppen"></div>
+    <div class="rij filters dicht" id="filters">
+      <span class="label">Steden</span>
+      <span class="rij" id="steden"></span>
+      <select class="sel" id="straal" aria-label="Afstand">
+        <option value="0">Elke afstand</option><option value="10">Binnen 10 km</option><option value="25">Binnen 25 km</option>
+        <option value="50">Binnen 50 km</option><option value="100">Binnen 100 km</option>
+      </select>
+      <span class="spacer"></span>
+      <input class="zoek" id="zoek" type="search" placeholder="Zoek artiest of zaal" aria-label="Zoek artiest of zaal">
+      <label class="label" for="sorteer">Sorteer</label>
+      <select class="sel" id="sorteer">
+        <option value="aanbevolen">Aanbevolen</option><option value="populariteit">Populariteit</option>
+        <option value="nabijheid">Nabijheid</option><option value="prijs">Prijs</option><option value="datum">Datum</option>
+      </select>
+      <button class="info" id="infoKnop" aria-label="Hoe werkt Aanbevolen?" title="Aanbevolen = 60% populariteit, 30% nabijheid, 10% prijs">i</button>
+    </div>
+    <div class="rij alleen-gsm" style="padding-bottom:10px">
+      <button class="chip" id="filterKnop" style="flex:1">Filters &amp; sortering</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="lijst" aria-live="polite"></section>
+  <aside>
+    <div class="paneel" id="vbPaneel"></div>
+    <div class="paneel" id="mijnPaneel"></div>
+  </aside>
+</main>
+<div class="wrap"><footer id="voet"></footer></div>
+<nav class="onder" aria-label="Hoofdmenu">
+  <button id="navConcerten" class="aan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Concerten</button>
+  <button id="navVooruit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Vooruitblik</button>
+  <button id="navMijn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mijn concerten</button>
+</nav>
+<dialog id="locDialoog">
+  <h2>Waar vertrek je?</h2>
+  <p>Voor de afstand tot elk concert. Typ een gemeente of postcode.</p>
+  <input id="locInvoer" list="gemeenten" placeholder="bv. 1210 Saint-Josse-ten-Noode of Gent">
+  <datalist id="gemeenten"></datalist>
+  <div class="rij" style="margin-top:12px">
+    <button class="knop" id="locGps">Gebruik mijn locatie</button><span class="spacer"></span>
+    <button class="knop" id="locSluit">Annuleer</button><button class="knop aan" id="locOk">Opslaan</button>
+  </div>
+</dialog>
+<dialog id="infoDialoog">
+  <h2>Hoe werkt de volgorde?</h2>
+  <p><b>Aanbevolen</b> combineert drie dingen: populariteit van de artiest (60%: aantal fans op Deezer), nabijheid vanaf jouw locatie (30%) en prijs (10%: goedkoper scoort hoger).</p>
+  <p><b>Populariteit</b>: meeste fans eerst. <b>Nabijheid</b>: dichtst bij jouw locatie eerst. <b>Prijs</b>: goedkoopst eerst. <b>Datum</b>: op uur.</p>
+  <div class="rij"><span class="spacer"></span><button class="knop" id="infoSluit">Sluiten</button></div>
+</dialog>
+</div>
+<script src="postcodes.js"></script>
+<script src="data.js"></script>
+<script>
+"use strict";
+const DATA = window.CONCERTDATA || { evenementen: [], festivals_zonder_datum: [] };
+const PC = window.POSTCODES || [];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const veiligeUrl = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
+const opslag = {
+  lees(k, d) { try { const v = localStorage.getItem("concerten." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  zet(k, v) { try { localStorage.setItem("concerten." + k, JSON.stringify(v)); } catch (e) {} },
+};
+
+// ---------- toestand ----------
+const st = {
+  modus: "vandaag",          // vandaag | morgen | weekend | week | maand | vooruit | datum | mijn
+  datum: null,               // voor modus 'datum'
+  steden: new Set(opslag.lees("steden", [])),
+  straal: opslag.lees("straal", 0),
+  sorteer: opslag.lees("sorteer", "aanbevolen"),
+  zoek: "",
+  open: new Set(),           // maanden in Vooruitblik waarvan alles getoond wordt
+  loc: opslag.lees("locatie", { naam: "Sint-Joost-ten-Node", lat: 50.8531, lon: 4.3723 }),
+  thema: opslag.lees("thema", "auto"),
+  mijn: opslag.lees("mijn", {}), // sleutel -> {s: 'ga'|'int', t, d, z, u}
+};
+
+const STEDEN = [
+  ["Brussel", 50.8466, 4.3517, 12], ["Antwerpen", 51.2194, 4.4025, 14], ["Gent", 51.0543, 3.7174, 12],
+  ["Leuven", 50.8798, 4.7005, 10], ["Luik", 50.6326, 5.5797, 14], ["Namen", 50.4674, 4.8718, 12],
+  ["Brugge", 51.2093, 3.2247, 10], ["Hasselt", 50.9307, 5.3325, 12], ["Charleroi", 50.4108, 4.4446, 12],
+  ["Mechelen", 51.0259, 4.4777, 8], ["Kortrijk", 50.8279, 3.2649, 10], ["Oostende", 51.2303, 2.9203, 10], ["Bergen", 50.4542, 3.9567, 10],
+];
+
+// ---------- hulpjes ----------
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const lees = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const vandaag = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const fmt = (d, o) => d.toLocaleDateString("nl-BE", o);
+const hoofd = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+function km(a, b, c, d) {
+  if (a == null || c == null) return null;
+  const r = Math.PI / 180, x = Math.sin((c - a) * r / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin((d - b) * r / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(x));
+}
+function kleur(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return `linear-gradient(135deg,hsl(${h} 65% 48%),hsl(${(h + 50) % 360} 60% 38%))`; }
+function fansTekst(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " mln" : n >= 1000 ? Math.round(n / 1000) + "k" : String(n); }
+function prijsTekst(e) {
+  const a = e.prijs_min, b = e.prijs_max, f = (x) => "€ " + (Number.isInteger(x) ? x : x.toFixed(2).replace(".", ","));
+  if (a == null) return null;
+  if (a === 0 && (b == null || b === 0)) return "Gratis";
+  return b != null && b !== a ? `${f(a)} – ${f(b)}` : f(a);
+}
+function sleutel(e) { return `${e.datum}|${(e.titel || "").toLowerCase().replace(/\W+/g, "")}|${(e.zaal || "").toLowerCase().replace(/\W+/g, "").slice(0, 12)}`; }
+function topArtiest(e) { return [...(e.artiesten || [])].sort((a, b) => (b.fans || 0) - (a.fans || 0))[0]; }
+function fansVan(e) { return Math.max(0, ...(e.artiesten || []).map((a) => a.fans || 0)); }
+function afstand(e) { return km(st.loc.lat, st.loc.lon, e.lat, e.lon); }
+function stadVan(e) {
+  if (e.lat == null) return null;
+  let best = null, bd = 1e9;
+  for (const [n, la, lo, r] of STEDEN) { const d = km(la, lo, e.lat, e.lon); if (d <= r && d < bd) { best = n; bd = d; } }
+  return best;
+}
+function spotify(a) { return "https://open.spotify.com/search/" + encodeURIComponent(a.naam + (a.nummer ? " " + a.nummer : "")); }
+function genresVan(e) {
+  const t = topArtiest(e), uit = [];
+  for (const a of [t, ...(e.artiesten || [])]) for (const g of (a && a.genres) || []) if (!uit.includes(g)) uit.push(g);
+  return uit.slice(0, e.festival ? 4 : 3);
+}
+// Een 'concert' dat langer dan 3 dagen loopt is meestal een expo of reeks.
+function langLopend(e) { return !e.festival && e.einde && (lees(e.einde) - lees(e.datum)) / 864e5 > 3; }
+// Vandaag: wat al meer dan een uur bezig is, is voorbij.
+function alVoorbij(e) {
+  const nu = new Date(), dag = iso(vandaag());
+  if ((e.einde || e.datum) < dag) return true;
+  if (e.datum === dag && !e.einde && e.uur && /^\d{1,2}:\d{2}/.test(e.uur)) {
+    const [h, m] = e.uur.split(":").map(Number), start = new Date(); start.setHours(h, m, 0, 0);
+    return nu - start > 60 * 60 * 1000;
+  }
+  return false;
+}
+
+// ---------- score en sortering ----------
+function score(e) {
+  const pop = Math.min(1, Math.log10(fansVan(e) + 1) / 7);
+  const d = afstand(e), nab = d == null ? 0.3 : Math.max(0, 1 - Math.min(d, 150) / 150);
+  const p = e.prijs_min, prijs = p == null ? 0.5 : p === 0 ? 1 : 1 - Math.min(p, 150) / 150;
+  return 0.6 * pop + 0.3 * nab + 0.1 * prijs;
+}
+function sorteer(l) {
+  const k = st.sorteer, x = [...l];
+  const uur = (e) => e.datum + (e.uur || "99");
+  if (k === "populariteit") x.sort((a, b) => fansVan(b) - fansVan(a));
+  else if (k === "nabijheid") x.sort((a, b) => (afstand(a) ?? 1e9) - (afstand(b) ?? 1e9));
+  else if (k === "prijs") x.sort((a, b) => (a.prijs_min ?? 1e9) - (b.prijs_min ?? 1e9));
+  else if (k === "datum") x.sort((a, b) => uur(a).localeCompare(uur(b)));
+  else x.sort((a, b) => score(b) - score(a));
+  return x;
+}
+
+// ---------- filters ----------
+function past(e) {
+  if (langLopend(e)) return false;
+  if (st.steden.size && !st.steden.has(stadVan(e))) return false;
+  if (st.straal) { const d = afstand(e); if (d == null || d > st.straal) return false; }
+  if (st.zoek) {
+    const q = st.zoek.toLowerCase();
+    const hooi = [e.titel, e.zaal, e.stad, ...(e.artiesten || []).map((a) => a.naam), ...genresVan(e)].join(" ").toLowerCase();
+    if (!hooi.includes(q)) return false;
+  }
+  return true;
+}
+function periode() {
+  const v = vandaag();
+  switch (st.modus) {
+    case "vandaag": return [v, v];
+    case "morgen": return [plus(v, 1), plus(v, 1)];
+    case "weekend": {
+      const wd = v.getDay(); // 0 zo, 5 vr, 6 za
+      const vr = wd === 0 ? plus(v, -2) : wd === 6 ? plus(v, -1) : plus(v, 5 - wd);
+      return [vr < v ? v : vr, plus(vr, 2)];
+    }
+    case "week": return [v, plus(v, 6)];
+    case "maand": return [v, new Date(v.getFullYear(), v.getMonth() + 1, 0)];
+    case "datum": return [st.datum, st.datum];
+    default: return [v, plus(v, 400)];
+  }
+}
+function inPeriode([van, tot]) {
+  const a = iso(van), b = iso(tot);
+  return DATA.evenementen.filter((e) => e.datum <= b && (e.einde || e.datum) >= a && !alVoorbij(e) && past(e));
+}
+
+// ---------- kaarten ----------
+function foto(a, naam, klasse) {
+  const f = veiligeUrl(a && a.foto);
+  if (f) return `<img class="${klasse}" src="${esc(f)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+  const n = (a && a.naam) || naam || "?";
+  return `<div class="${klasse} ph" style="background:${kleur(n)}" aria-hidden="true">${esc(n.trim().charAt(0).toUpperCase())}</div>`;
+}
+function kaart(e, dagModus) {
+  const top = topArtiest(e), k = sleutel(e), mijn = st.mijn[k], d = afstand(e);
+  const dagTekst = e.einde ? `${fmt(lees(e.datum), { day: "numeric", month: "short" })} – ${fmt(lees(e.einde), { day: "numeric", month: "short" })}` : fmt(lees(e.datum), { weekday: "short", day: "numeric", month: "short" });
+  const wanneer = [dagModus ? (e.einde ? dagTekst : "") : dagTekst, e.uur].filter(Boolean).join(" · ");
+  const tl = (e.titel || "").toLowerCase();
+  const extra = e.festival ? [] : (e.artiesten || []).filter((a) => !tl.includes(a.naam.toLowerCase()));
+  const titel = e.titel;
+  const plaats = [e.zaal, e.stad && !(e.zaal || "").includes(e.stad) ? e.stad : "", d != null ? (d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)) + " km" : "", wanneer].filter(Boolean).join(" · ");
+  const p = prijsTekst(e), web = veiligeUrl(e.url), ts = "https://www.ticketswap.be/search?query=" + encodeURIComponent(top ? top.naam : e.titel);
+  const fans = top && top.fans ? `${fansTekst(top.fans)} fans op Deezer${top.nummer ? ` · populairst: “${esc(top.nummer)}”` : ""}` : "";
+  const lijst = (e.artiesten || []).length > 1 ? `<details class="art"><summary>${e.festival ? "Line-up" : "Alle artiesten"} (${e.artiesten.length})</summary><ul>${
+    [...e.artiesten].sort((a, b) => (b.fans || 0) - (a.fans || 0)).map((a) => `<li>${foto(a, a.naam, "")}<div>${esc(a.naam)}<small>${[(a.genres || []).slice(0, 2).join(", "), a.fans ? fansTekst(a.fans) + " fans" : ""].filter(Boolean).join(" · ")}${a.nummer ? ` · <a href="${spotify(a)}" target="_blank" rel="noopener">▶ ${esc(a.nummer)}</a>` : ""}</small></div></li>`).join("")}</ul></details>` : "";
+  return `<article class="kaart${e.uitverkocht ? " uitverkocht" : ""}">
+    ${foto(top, e.titel, "foto")}
+    <div class="midden">
+      <div class="titel"><h3>${esc(titel)}</h3>${extra.length ? `<span class="plus">+ ${esc(extra.slice(0, 2).map((a) => a.naam).join(", "))}${extra.length > 2 ? ` en ${extra.length - 2} meer` : ""}</span>` : ""}
+        ${mijn ? `<span class="tag ${mijn.s === "ga" ? "ga" : "int"}">${mijn.s === "ga" ? "Ik ga" : "Interesse"}</span>` : ""}</div>
+      <div class="tags">${e.festival ? '<span class="tag fest">festival</span>' : ""}${genresVan(e).map((g) => `<span class="tag">${esc(g)}</span>`).join("")}</div>
+      <div class="plaats">${esc(plaats)}</div>
+      ${fans ? `<div class="fans">${fans}</div>` : ""}
+      ${e.geschat ? '<div class="geschat">Automatisch uit de agenda gelezen: check datum en prijs op de website</div>' : ""}
+    </div>
+    <div class="rechts">
+      ${e.uitverkocht ? '<span class="badge">UITVERKOCHT</span>' : ""}
+      <div class="${p ? "prijs" : "prijs onb"}">${p ? esc(p) : "Prijs: zie website"}</div>
+      <div class="knoppen">
+        <button class="knop${mijn && mijn.s === "ga" ? " aan" : ""}" data-mijn="ga" data-k="${esc(k)}" aria-pressed="${mijn && mijn.s === "ga"}">✓ Ik ga</button>
+        <button class="knop${mijn && mijn.s === "int" ? " aan" : ""}" data-mijn="int" data-k="${esc(k)}" aria-pressed="${mijn && mijn.s === "int"}">★ Interesse</button>
+        ${top && top.nummer ? `<a class="knop sp" href="${spotify(top)}" target="_blank" rel="noopener" title="${esc(top.naam + " – " + top.nummer)}">▶ Spotify</a>` : ""}
+        ${e.uitverkocht ? `<a class="knop ts" href="${ts}" target="_blank" rel="noopener">TicketSwap</a>` : ""}
+        ${web ? `<a class="knop" href="${esc(web)}" target="_blank" rel="noopener">Website</a>` : ""}
+      </div>
+    </div>
+    ${lijst}
+  </article>`;
+}
+const leeg = (t) => `<div class="leeg">${t}</div>`;
+
+// ---------- weergaven ----------
+function dagVan(e, van) { const a = iso(van); return e.datum < a ? a : e.datum; }
+function perDag(lijst, van) {
+  const dagen = {};
+  for (const e of lijst) (dagen[dagVan(e, van)] ||= []).push(e);
+  let h = "";
+  for (const dag of Object.keys(dagen).sort()) {
+    const l = dagen[dag], c = sorteer(l.filter((e) => !e.festival)), f = sorteer(l.filter((e) => e.festival));
+    h += `<h2 class="dag">${hoofd(fmt(lees(dag), { weekday: "long", day: "numeric", month: "long" }))}<small>${l.length}</small></h2>`;
+    h += c.map((e) => kaart(e, true)).join("");
+    if (f.length) h += `<h3 class="sectie">Festivals</h3>` + f.map((e) => kaart(e, true)).join("");
+  }
+  return h;
+}
+function toonLijst() {
+  if (st.modus === "vooruit") return toonVooruit();
+  if (st.modus === "mijn") return toonMijn();
+  const [van, tot] = periode(), l = inPeriode([van, tot]);
+  const kop = st.modus === "datum" ? "" : "";
+  $("lijst").innerHTML = kop + (l.length ? perDag(l, van) : leeg("Geen concerten gevonden met deze filters. Probeer een andere dag of minder filters."));
+}
+function maandItems() {
+  const v = vandaag(), start = iso(new Date(v.getFullYear(), v.getMonth() + 1, 1));
+  const l = DATA.evenementen.filter((e) => e.datum >= start && past(e)), m = {};
+  for (const e of l) (m[e.datum.slice(0, 7)] ||= []).push(e);
+  return m;
+}
+function toonVooruit() {
+  const m = maandItems();
+  let h = "";
+  for (const mnd of Object.keys(m).sort()) {
+    const alles = [...m[mnd]].sort((a, b) => fansVan(b) - fansVan(a));
+    // grootste namen: dezelfde voorstelling op meerdere dagen maar één keer
+    const uniek = [], gezien = new Set();
+    for (const e of alles) { const k = (e.titel + "|" + e.zaal).toLowerCase(); if (!gezien.has(k)) { gezien.add(k); uniek.push(e); } }
+    const open = st.open.has(mnd), toon = open ? sorteer(alles) : uniek.slice(0, 8);
+    h += `<h2 class="maand">${hoofd(fmt(lees(mnd + "-01"), { month: "long", year: "numeric" }))}<small> ${alles.length} concerten</small></h2>`;
+    h += toon.map((e) => kaart(e, false)).join("");
+    if (alles.length > 8) h += `<div class="meer"><button class="chip" data-maand="${mnd}">${open ? "Alleen de grootste namen" : `Alle ${alles.length} tonen`}</button></div>`;
+  }
+  const zd = (DATA.festivals_zonder_datum || []).filter((f) => !st.steden.size || st.steden.has(stadVan(f)));
+  if (zd.length) h += `<h2 class="maand">Festivals<small> datum of line-up nog niet bekend</small></h2>` + zd.map((f) => `<article class="kaart">${foto(null, f.titel, "foto")}<div class="midden"><div class="titel"><h3>${esc(f.titel)}</h3></div><div class="tags"><span class="tag fest">festival</span>${f.genre ? `<span class="tag">${esc(f.genre)}</span>` : ""}</div><div class="plaats">${esc(f.stad || "")}</div></div><div class="rechts"><span></span><div class="knoppen">${veiligeUrl(f.url) ? `<a class="knop" href="${esc(f.url)}" target="_blank" rel="noopener">Website</a>` : ""}</div></div></article>`).join("");
+  $("lijst").innerHTML = h || leeg("Nog niets aangekondigd met deze filters.");
+}
+function mijnLijst() {
+  const per = new Map(DATA.evenementen.map((e) => [sleutel(e), e]));
+  return Object.entries(st.mijn).map(([k, m]) => per.get(k) || { titel: m.t, datum: m.d, zaal: m.z, url: m.u, artiesten: [], _oud: true, _k: k })
+    .sort((a, b) => a.datum.localeCompare(b.datum));
+}
+function toonMijn() {
+  const l = mijnLijst(), dag = iso(vandaag());
+  const komend = l.filter((e) => (e.einde || e.datum) >= dag), voorbij = l.filter((e) => (e.einde || e.datum) < dag);
+  let h = `<h2 class="dag">Mijn concerten<small>${komend.length} komend</small></h2>`;
+  const ga = komend.filter((e) => st.mijn[sleutel(e)]?.s === "ga" || st.mijn[e._k]?.s === "ga"), int = komend.filter((e) => !ga.includes(e));
+  h += `<h3 class="sectie">Ik ga (${ga.length})</h3>` + (ga.length ? ga.map((e) => kaart(e, false)).join("") : leeg("Nog niets. Duid bij een concert ✓ Ik ga aan."));
+  h += `<h3 class="sectie">Interesse (${int.length})</h3>` + (int.length ? int.map((e) => kaart(e, false)).join("") : leeg("Nog niets. Duid bij een concert ★ Interesse aan."));
+  if (voorbij.length) h += `<h3 class="sectie">Voorbij</h3>` + voorbij.map((e) => kaart(e, false).replace('class="kaart', 'class="kaart voorbij')).join("");
+  $("lijst").innerHTML = h;
+}
+function toonZij() {
+  const m = maandItems(), maanden = Object.keys(m).sort().slice(0, 4);
+  let h = `<div class="rij"><h2 style="flex:1">Vooruitblik</h2><a href="#" data-modus="vooruit" style="font-size:13px">alles tonen</a></div><p class="sub">De grootste namen per maand</p>`;
+  for (const mnd of maanden) {
+    const top = [...m[mnd]].sort((a, b) => fansVan(b) - fansVan(a)).filter((e, i, l) => l.findIndex((x) => x.titel === e.titel) === i).slice(0, 2);
+    h += `<div class="maandkop">${fmt(lees(mnd + "-01"), { month: "long", year: "numeric" })}</div>` + top.map((e) => {
+      const t = topArtiest(e);
+      return `<a class="mini" href="${esc(veiligeUrl(e.url) || "#")}" target="_blank" rel="noopener">${foto(t, e.titel, "")}<span>${esc(e.festival ? e.titel : (t ? t.naam : e.titel))}<small>${fmt(lees(e.datum), { day: "numeric", month: "short" })} · ${esc(e.zaal || "")}</small></span></a>`;
+    }).join("");
+  }
+  $("vbPaneel").innerHTML = maanden.length ? h : `<h2>Vooruitblik</h2><p class="sub">Nog niets aangekondigd met deze filters.</p>`;
+  const l = mijnLijst().filter((e) => (e.einde || e.datum) >= iso(vandaag())).slice(0, 6);
+  $("mijnPaneel").innerHTML = `<div class="rij"><h2 style="flex:1">Mijn concerten</h2><a href="#" data-modus="mijn" style="font-size:13px">alles</a></div><p class="sub">${l.length ? "Wat je aangeduid hebt" : "Duid concerten aan met ✓ Ik ga of ★ Interesse"}</p>` +
+    l.map((e) => `<div class="mini" style="justify-content:space-between"><span>${st.mijn[sleutel(e)]?.s === "ga" || st.mijn[e._k]?.s === "ga" ? "✓" : "★"} ${esc(e.titel)}</span><small>${fmt(lees(e.datum), { weekday: "short", day: "numeric", month: "short" })}</small></div>`).join("");
+  $("mijnTeller").textContent = Object.keys(st.mijn).length;
+}
+
+// ---------- knoppen bovenaan ----------
+const TIJD = [["vandaag", "Vandaag"], ["morgen", "Morgen"], ["weekend", "Dit weekend"], ["week", "Deze week"], ["maand", "Deze maand"], ["vooruit", "Vooruitblik"]];
+function toonTijd() {
+  let h = TIJD.map(([k, t]) => `<button class="chip${st.modus === k ? " aan" : ""}" data-modus="${k}">${t}</button>`).join("");
+  h += `<button class="chip${st.modus === "datum" ? " aan" : ""}" id="datumKnop" style="display:inline-flex;gap:6px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${st.modus === "datum" ? esc(fmt(st.datum, { weekday: "short", day: "numeric", month: "short" })) : "Datum"}</button>`;
+  h += `<input type="date" id="datumInvoer" min="${iso(vandaag())}" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" aria-hidden="true" tabindex="-1">`;
+  if (st.modus === "datum") h += `<span class="datumnav"><button class="knop" data-stap="-1" aria-label="Vorige dag">‹</button><button class="knop" data-stap="1" aria-label="Volgende dag">›</button></span>`;
+  $("tijdknoppen").innerHTML = h;
+}
+function toonSteden() {
+  $("steden").innerHTML = STEDEN.map(([n]) => `<button class="chip klein${st.steden.has(n) ? " aan" : ""}" data-stad="${n}">${n}</button>`).join("");
+}
+function toonVoet() {
+  const b = DATA.bronnen || {};
+  $("voet").innerHTML = `Bijgewerkt: ${esc(DATA.gemaakt || "nog niet")} · ${DATA.evenementen.length} concerten en festivals${b.sites ? ` uit ${b.met_gegevens} van ${b.sites} websites` : ""} · <a href="rapport.txt">wat werd er per site gevonden?</a>`;
+}
+function toonNav() {
+  $("navConcerten").classList.toggle("aan", !["vooruit", "mijn"].includes(st.modus));
+  $("navVooruit").classList.toggle("aan", st.modus === "vooruit");
+  $("navMijn").classList.toggle("aan", st.modus === "mijn");
+}
+function thema() {
+  document.documentElement.dataset.thema = st.thema;
+  $("themaTekst").textContent = { auto: "Auto", donker: "Donker", licht: "Licht" }[st.thema];
+}
+function alles() { toonTijd(); toonSteden(); toonLijst(); toonZij(); toonNav(); toonVoet(); $("locNaam").textContent = "Vanaf: " + st.loc.naam; $("sorteer").value = st.sorteer; $("straal").value = String(st.straal); }
+
+// ---------- gebeurtenissen ----------
+document.addEventListener("click", (ev) => {
+  const t = ev.target.closest("[data-modus],[data-stad],[data-mijn],[data-maand],[data-stap]");
+  if (!t) return;
+  if (t.dataset.modus) { ev.preventDefault(); st.modus = t.dataset.modus; window.scrollTo({ top: 0 }); alles(); }
+  else if (t.dataset.stad) { const n = t.dataset.stad; st.steden.has(n) ? st.steden.delete(n) : st.steden.add(n); opslag.zet("steden", [...st.steden]); alles(); }
+  else if (t.dataset.maand) { const m = t.dataset.maand; st.open.has(m) ? st.open.delete(m) : st.open.add(m); toonLijst(); }
+  else if (t.dataset.stap) { const n = plus(st.datum, Number(t.dataset.stap)); if (n >= vandaag()) { st.datum = n; alles(); } }
+  else if (t.dataset.mijn) {
+    const k = t.dataset.k, s = t.dataset.mijn, e = DATA.evenementen.find((x) => sleutel(x) === k);
+    if (st.mijn[k] && st.mijn[k].s === s) delete st.mijn[k];
+    else st.mijn[k] = { s, t: e ? e.titel : (st.mijn[k] || {}).t, d: e ? e.datum : (st.mijn[k] || {}).d, z: e ? e.zaal : (st.mijn[k] || {}).z, u: e ? e.url : (st.mijn[k] || {}).u };
+    opslag.zet("mijn", st.mijn); toonLijst(); toonZij();
+  }
+});
+$("tijdknoppen").addEventListener("click", (ev) => {
+  if (!ev.target.closest("#datumKnop")) return;
+  const i = $("datumInvoer");
+  try { i.showPicker(); } catch (e) { i.style.pointerEvents = "auto"; i.focus(); i.click(); }
+});
+$("tijdknoppen").addEventListener("change", (ev) => {
+  if (ev.target.id === "datumInvoer" && ev.target.value) { st.modus = "datum"; st.datum = lees(ev.target.value); alles(); }
+});
+$("sorteer").addEventListener("change", (e) => { st.sorteer = e.target.value; opslag.zet("sorteer", st.sorteer); toonLijst(); });
+$("straal").addEventListener("change", (e) => { st.straal = Number(e.target.value); opslag.zet("straal", st.straal); toonLijst(); toonZij(); });
+let zoekTimer;
+$("zoek").addEventListener("input", (e) => { clearTimeout(zoekTimer); zoekTimer = setTimeout(() => { st.zoek = e.target.value.trim(); toonLijst(); }, 200); });
+$("themaKnop").addEventListener("click", () => { st.thema = { auto: "donker", donker: "licht", licht: "auto" }[st.thema]; opslag.zet("thema", st.thema); thema(); });
+$("mijnKnop").addEventListener("click", () => { st.modus = "mijn"; alles(); });
+$("navConcerten").addEventListener("click", () => { st.modus = "vandaag"; window.scrollTo({ top: 0 }); alles(); });
+$("navVooruit").addEventListener("click", () => { st.modus = "vooruit"; window.scrollTo({ top: 0 }); alles(); });
+$("navMijn").addEventListener("click", () => { st.modus = "mijn"; window.scrollTo({ top: 0 }); alles(); });
+$("naarstart").addEventListener("click", (e) => { e.preventDefault(); st.modus = "vandaag"; alles(); });
+$("filterKnop").addEventListener("click", () => $("filters").classList.toggle("dicht"));
+$("infoKnop").addEventListener("click", () => $("infoDialoog").showModal());
+$("infoSluit").addEventListener("click", () => $("infoDialoog").close());
+// locatie
+$("locKnop").addEventListener("click", () => {
+  if (!$("gemeenten").options.length) $("gemeenten").innerHTML = PC.map((p) => `<option value="${esc(p[0] + " " + p[1])}">`).join("");
+  $("locInvoer").value = ""; $("locDialoog").showModal();
+});
+$("locSluit").addEventListener("click", () => $("locDialoog").close());
+$("locOk").addEventListener("click", () => {
+  const v = $("locInvoer").value.trim().toLowerCase();
+  const p = PC.find((x) => (x[0] + " " + x[1]).toLowerCase() === v) || PC.find((x) => x[0] === v.slice(0, 4)) || PC.find((x) => x[1].toLowerCase() === v)
+    || PC.find((x) => x[1].toLowerCase().startsWith(v));
+  if (p) { st.loc = { naam: p[1], lat: p[2], lon: p[3] }; opslag.zet("locatie", st.loc); $("locDialoog").close(); alles(); }
+  else $("locInvoer").setCustomValidity("Niet gevonden"), $("locInvoer").reportValidity(), $("locInvoer").setCustomValidity("");
+});
+$("locGps").addEventListener("click", () => {
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition((pos) => {
+    st.loc = { naam: "mijn locatie", lat: pos.coords.latitude, lon: pos.coords.longitude };
+    opslag.zet("locatie", st.loc); $("locDialoog").close(); alles();
+  }, () => { $("locInvoer").placeholder = "Locatie niet beschikbaar: typ je gemeente"; });
+});
+// 'Vandaag' blijft kloppen als de pagina lang open staat
+setInterval(() => { if (st.modus === "vandaag") toonLijst(); }, 5 * 60 * 1000);
+
+thema();
+alles();
+if (!DATA.evenementen.length) $("lijst").innerHTML = leeg("Nog geen gegevens. De eerste automatische run vult deze pagina.");
+</script>
+</body>
+</html>
