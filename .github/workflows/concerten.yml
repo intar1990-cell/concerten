@@ -33,8 +33,9 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Concerten ophalen
         env:
+          TZ: Europe/Brussels
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
-        run: python concerten.py
+        run: python -u concerten.py
       - name: Resultaat bewaren
         if: always()
         run: |
@@ -42,6 +43,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data.js rapport.txt bekendheid_cache.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Concerten bijgewerkt $(date +%F)"
+          git pull --rebase -X theirs origin main || true
           git push
 
   publiceren:

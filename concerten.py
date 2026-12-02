@@ -1896,17 +1896,21 @@ def main():
             rapport.append(f"{z['Name']}: geen website in zalen.csv")
 
     # Tweede ronde: lege sites opnieuw, nu in een echte (onzichtbare) browser
-    leeg = [z for z, st in statussen.items() if st.startswith("geen gegevens")]
+    def weinig(st):
+        m = re.match(r"(\d+) gevonden", st)
+        return st.startswith("geen gegevens") or (m and int(m.group(1)) <= 3)
+    leeg = [z for z, st in statussen.items() if weinig(st)]
     if leeg and browser_beschikbaar():
-        print(f"     browsermodus: {len(leeg)} lege sites opnieuw proberen in Chromium...")
+        print(f"     browsermodus: {len(leeg)} lege of bijna lege sites opnieuw proberen in Chromium...")
         for naam in leeg:
             z = per_naam[naam]
             try:
                 evs, status = doorzoek_site(z, v, t, browser=True)
             except Exception as e:
                 evs, status = [], f"browsermodus mislukt ({type(e).__name__})"
-            if evs:
-                alle.extend(evs)
+            oud = re.match(r"(\d+) gevonden", statussen[naam])
+            if evs and len(evs) > (int(oud.group(1)) if oud else 0):
+                alle.extend(evs)  # dubbels met de eerste ronde worden later samengevoegd
                 statussen[naam] = status
                 print(f"     {naam}: {status}")
         sluit_browser()
@@ -1989,7 +1993,12 @@ def main():
         controle.append(f"{tm_alleen} concerten alleen via Ticketmaster gevonden (niet op de site van de zaal)")
     rapport += ["", "--- CONTROLE ---"] + (controle or ["niets verdachts"])
 
-    data = {"gemaakt": datetime.now().strftime("%Y-%m-%d %H:%M"), "evenementen": alle,
+    try:
+        from zoneinfo import ZoneInfo
+        nu_be = datetime.now(ZoneInfo("Europe/Brussels"))
+    except Exception:
+        nu_be = datetime.now()
+    data = {"gemaakt": nu_be.strftime("%Y-%m-%d %H:%M"), "evenementen": alle,
             "festivals_zonder_datum": zonder_datum,
             "bronnen": {"sites": len(met_site), "met_gegevens": sum(1 for st in statussen.values() if "gevonden" in st)}}
     with open(os.path.join(MAP, "data.js"), "w", encoding="utf-8") as f:
