@@ -1663,6 +1663,42 @@ def genres(namen, cache):
     bewaar_bekendheid_cache(cache)
 
 
+WIKI_MUZIEK = re.compile(r"band|group|groupe|groep|musician|singer|rapper|songwriter|DJ|disc jockey|composer|"
+                        r"orchestra|ensemble|duo|trio|quartet|choir|musical|music|chanteu|musicien|zanger|"
+                        r"rock|pop|jazz|hip hop|electronic|producer|pianist|guitarist|violinist|cellist", re.I)
+
+
+def wikipedia_talen(namen, cache):
+    """In hoeveel talen bestaat er een Wikipedia-pagina over de artiest? (Wikidata, geen sleutel)"""
+    nu = time.time()
+    te_doen = [n for n in namen if norm(n) in cache and nu - cache[norm(n)].get("tw", 0) > 120 * 86400]
+    if te_doen:
+        print(f"  Wikipedia opzoeken voor {len(te_doen)} artiesten (bekendheid)")
+    kop = {"User-Agent": MB_UA, "Accept": "application/json"}
+    for i, n in enumerate(te_doen, 1):
+        q = urllib.parse.urlencode({"action": "wbsearchentities", "search": n, "language": "en", "type": "item",
+                                    "limit": 7, "format": "json"})
+        zoek = haal_json("https://www.wikidata.org/w/api.php?" + q, headers=kop, cache=False) or {}
+        time.sleep(0.25)
+        ids = [r["id"] for r in zoek.get("search", [])
+               if gelijk(r.get("label") or (r.get("match") or {}).get("text"), n)
+               and WIKI_MUZIEK.search(r.get("description") or "")][:3]
+        talen = 0
+        if ids:
+            q = urllib.parse.urlencode({"action": "wbgetentities", "ids": "|".join(ids), "props": "sitelinks",
+                                        "format": "json"})
+            ent = haal_json("https://www.wikidata.org/w/api.php?" + q, headers=kop, cache=False) or {}
+            time.sleep(0.25)
+            for e in (ent.get("entities") or {}).values():
+                links = e.get("sitelinks") or {}
+                talen = max(talen, sum(1 for k in links if k.endswith("wiki") and k not in ("commonswiki", "specieswiki", "wikidatawiki", "metawiki")))
+        cache[norm(n)].update(wiki=talen, tw=nu)
+        if i % 100 == 0:
+            print(f"    {i}/{len(te_doen)}")
+            bewaar_bekendheid_cache(cache)
+    bewaar_bekendheid_cache(cache)
+
+
 def is_muziek(e):
     """Concert of niet: de site zegt het zelf, of een artiest is als muzikant gekend."""
     artiesten = e["artiesten"]
@@ -1674,6 +1710,8 @@ def is_muziek(e):
         if a.get("genres"):
             return True
         if a.get("bron") == "Deezer" and (a.get("fans") or 0) >= 100:
+            return True
+        if (a.get("wiki") or 0) >= 1:
             return True
     return False
 
@@ -1941,6 +1979,7 @@ def main():
     namen = sorted({n for e in alle for n in e["artiesten"]})
     cache = bekendheid(namen, sleutels)
     genres(namen, cache)
+    wikipedia_talen(namen, cache)
 
     for e in alle:
         e["artiesten"] = [{"naam": n, "fans": cache.get(norm(n), {}).get("fans"),
@@ -1948,6 +1987,7 @@ def main():
                            "foto": cache.get(norm(n), {}).get("foto"),
                            "nummer": cache.get(norm(n), {}).get("nummer"),
                            "genres": cache.get(norm(n), {}).get("genres") or [],
+                           "wiki": cache.get(norm(n), {}).get("wiki") or 0,
                            "komiek": cache.get(norm(n), {}).get("komiek", False)} for n in e["artiesten"]]
     voor = len(alle)
     alle = [e for e in alle if is_muziek(e)]

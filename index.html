@@ -194,7 +194,7 @@ dialog input { width: 100%; padding: 10px; border-radius: 10px; border: 1px soli
 </dialog>
 <dialog id="infoDialoog">
   <h2>Hoe werkt de volgorde?</h2>
-  <p><b>Aanbevolen</b> combineert drie dingen: populariteit van de artiest (60%: aantal fans op Deezer), nabijheid vanaf jouw locatie (30%) en prijs (10%: goedkoper scoort hoger).</p>
+  <p><b>Aanbevolen</b> combineert drie dingen: bekendheid van de artiest (60%: fans op Deezer en in hoeveel talen er een Wikipedia-pagina over bestaat), nabijheid vanaf jouw locatie (30%) en prijs (10%: goedkoper scoort hoger).</p>
   <p><b>Populariteit</b>: meeste fans eerst. <b>Nabijheid</b>: dichtst bij jouw locatie eerst. <b>Prijs</b>: goedkoopst eerst. <b>Datum</b>: op uur.</p>
   <div class="rij"><span class="spacer"></span><button class="knop" id="infoSluit">Sluiten</button></div>
 </dialog>
@@ -255,8 +255,14 @@ function prijsTekst(e) {
   return b != null && b !== a ? `${f(a)} – ${f(b)}` : f(a);
 }
 function sleutel(e) { return `${e.datum}|${(e.titel || "").toLowerCase().replace(/\W+/g, "")}|${(e.zaal || "").toLowerCase().replace(/\W+/g, "").slice(0, 12)}`; }
-function topArtiest(e) { return [...(e.artiesten || [])].sort((a, b) => (b.fans || 0) - (a.fans || 0))[0]; }
-function fansVan(e) { return Math.max(0, ...(e.artiesten || []).map((a) => a.fans || 0)); }
+function topArtiest(e) { return [...(e.artiesten || [])].sort((a, b) => roem(b) - roem(a))[0]; }
+// Bekendheid van een artiest (0–1): helft fans op Deezer, helft in hoeveel talen er een Wikipedia-pagina is.
+function roem(a) {
+  const f = Math.min(1, Math.log10((a.fans || 0) + 1) / 7);
+  const w = Math.min(1, Math.log(1 + (a.wiki || 0)) / Math.log(81));
+  return 0.5 * f + 0.5 * w;
+}
+function fansVan(e) { return Math.max(0, ...(e.artiesten || []).map(roem)); }
 function afstand(e) { return km(st.loc.lat, st.loc.lon, e.lat, e.lon); }
 function stadVan(e) {
   if (e.lat == null) return null;
@@ -285,7 +291,7 @@ function alVoorbij(e) {
 
 // ---------- score en sortering ----------
 function score(e) {
-  const pop = Math.min(1, Math.log10(fansVan(e) + 1) / 7);
+  const pop = fansVan(e);
   const d = afstand(e), nab = d == null ? 0.3 : Math.max(0, 1 - Math.min(d, 150) / 150);
   const p = e.prijs_min, prijs = p == null ? 0.5 : p === 0 ? 1 : 1 - Math.min(p, 150) / 150;
   return 0.6 * pop + 0.3 * nab + 0.1 * prijs;
@@ -352,7 +358,7 @@ function kaart(e, dagModus) {
   const p = prijsTekst(e), web = veiligeUrl(e.url), ts = "https://www.ticketswap.be/search?query=" + encodeURIComponent(top ? top.naam : e.titel);
   const fans = top && top.fans ? `${fansTekst(top.fans)} fans op Deezer${top.nummer ? ` · populairst: “${esc(top.nummer)}”` : ""}` : "";
   const lijst = (e.artiesten || []).length > 1 ? `<details class="art"><summary>${e.festival ? "Line-up" : "Alle artiesten"} (${e.artiesten.length})</summary><ul>${
-    [...e.artiesten].sort((a, b) => (b.fans || 0) - (a.fans || 0)).map((a) => `<li>${foto(a, a.naam, "")}<div>${esc(a.naam)}<small>${[(a.genres || []).slice(0, 2).join(", "), a.fans ? fansTekst(a.fans) + " fans" : ""].filter(Boolean).join(" · ")}${a.nummer ? ` · <a href="${spotify(a)}" target="_blank" rel="noopener">▶ ${esc(a.nummer)}</a>` : ""}</small></div></li>`).join("")}</ul></details>` : "";
+    [...e.artiesten].sort((a, b) => roem(b) - roem(a)).map((a) => `<li>${foto(a, a.naam, "")}<div>${esc(a.naam)}<small>${[(a.genres || []).slice(0, 2).join(", "), a.fans ? fansTekst(a.fans) + " fans" : ""].filter(Boolean).join(" · ")}${a.nummer ? ` · <a href="${spotify(a)}" target="_blank" rel="noopener">▶ ${esc(a.nummer)}</a>` : ""}</small></div></li>`).join("")}</ul></details>` : "";
   return `<article class="kaart${e.uitverkocht ? " uitverkocht" : ""}">
     ${foto(top, e.titel, "foto")}
     <div class="midden">
@@ -414,12 +420,13 @@ function toonVooruit() {
     // grootste namen: dezelfde voorstelling op meerdere dagen maar één keer
     const uniek = [], gezien = new Set();
     for (const e of alles) { const k = (e.titel + "|" + e.zaal).toLowerCase(); if (!gezien.has(k)) { gezien.add(k); uniek.push(e); } }
-    const open = st.open.has(mnd), toon = open ? sorteer(alles) : uniek.slice(0, 8);
+    const open = st.open.has(mnd), toon = open ? sorteer(alles) : uniek.slice(0, 20);
     h += `<h2 class="maand">${hoofd(fmt(lees(mnd + "-01"), { month: "long", year: "numeric" }))}<small> ${alles.length} concerten</small></h2>`;
     h += toon.map((e) => kaart(e, false)).join("");
-    if (alles.length > 8) h += `<div class="meer"><button class="chip" data-maand="${mnd}">${open ? "Alleen de grootste namen" : `Alle ${alles.length} tonen`}</button></div>`;
+    if (alles.length > 20) h += `<div class="meer"><button class="chip" data-maand="${mnd}">${open ? "Alleen de grootste namen" : `Alle ${alles.length} tonen`}</button></div>`;
   }
-  const zd = (DATA.festivals_zonder_datum || []).filter((f) => !st.steden.size || st.steden.has(stadVan(f)));
+  const zd = (DATA.festivals_zonder_datum || []).filter((f) => (!st.steden.size || st.steden.has(stadVan(f)))
+    && (!st.zoek || [f.titel, f.stad, f.genre].join(" ").toLowerCase().includes(st.zoek.toLowerCase())));
   if (zd.length) h += `<h2 class="maand">Festivals<small> datum of line-up nog niet bekend</small></h2>` + zd.map((f) => `<article class="kaart">${foto(null, f.titel, "foto")}<div class="midden"><div class="titel"><h3>${esc(f.titel)}</h3></div><div class="tags"><span class="tag fest">festival</span>${f.genre ? `<span class="tag">${esc(f.genre)}</span>` : ""}</div><div class="plaats">${esc(f.stad || "")}</div></div><div class="rechts"><span></span><div class="knoppen">${veiligeUrl(f.url) ? `<a class="knop" href="${esc(f.url)}" target="_blank" rel="noopener">Website</a>` : ""}</div></div></article>`).join("");
   $("lijst").innerHTML = h || leeg("Nog niets aangekondigd met deze filters.");
 }
