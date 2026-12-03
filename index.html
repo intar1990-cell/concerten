@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="nl" data-thema="auto">
+<html lang="en" data-thema="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Concerten in België</title>
+<title>Concerts in Belgium</title>
 <meta name="theme-color" content="#0E0F13">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -142,30 +142,30 @@ dialog input { width: 100%; padding: 10px; border-radius: 10px; border: 1px soli
 <header class="top">
   <div class="wrap">
     <div class="kop">
-      <a class="logo" href="#" id="naarstart"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:var(--acc-tekst)"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></b><span>Concerten in België</span></a>
-      <button class="knop rond" id="locKnop" title="Je locatie, voor de afstand"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="locNaam">Vanaf: Sint-Joost-ten-Node</span></button>
-      <button class="knop rond verberg-gsm" id="mijnKnop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mijn concerten <span class="teller" id="mijnTeller">0</span></button>
-      <button class="knop rond" id="themaKnop" aria-label="Donker of licht"><span id="themaTekst">Auto</span></button>
+      <a class="logo" href="#" id="naarstart"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="color:var(--acc-tekst)"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></b><span>Concerts in Belgium</span></a>
+      <button class="knop rond" id="locKnop" title="Your location, for distances"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span id="locNaam">From: Sint-Joost-ten-Node</span></button>
+      <button class="knop rond verberg-gsm" id="mijnKnop"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>My concerts <span class="teller" id="mijnTeller">0</span></button>
+      <button class="knop rond" id="themaKnop" aria-label="Dark or light"><span id="themaTekst">Auto</span></button>
     </div>
     <div class="rij tijd" id="tijdknoppen"></div>
     <div class="rij filters dicht" id="filters">
-      <span class="label">Steden</span>
+      <span class="label">City</span>
       <span class="rij" id="steden"></span>
       <select class="sel" id="straal" aria-label="Afstand">
-        <option value="0">Elke afstand</option><option value="10">Binnen 10 km</option><option value="25">Binnen 25 km</option>
-        <option value="50">Binnen 50 km</option><option value="100">Binnen 100 km</option>
+        <option value="0">Any distance</option><option value="10">Within 10 km</option><option value="25">Within 25 km</option>
+        <option value="50">Within 50 km</option><option value="100">Within 100 km</option>
       </select>
       <span class="spacer"></span>
-      <input class="zoek" id="zoek" type="search" placeholder="Zoek artiest of zaal" aria-label="Zoek artiest of zaal">
-      <label class="label" for="sorteer">Sorteer</label>
+      <input class="zoek" id="zoek" type="search" placeholder="Search artist or venue" aria-label="Search artist or venue">
+      <label class="label" for="sorteer">Sort</label>
       <select class="sel" id="sorteer">
-        <option value="aanbevolen">Aanbevolen</option><option value="populariteit">Populariteit</option>
-        <option value="nabijheid">Nabijheid</option><option value="prijs">Prijs</option><option value="datum">Datum</option>
+        <option value="aanbevolen">Recommended</option><option value="populariteit">Popularity</option>
+        <option value="nabijheid">Distance</option><option value="prijs">Price</option><option value="datum">Date</option>
       </select>
-      <button class="info" id="infoKnop" aria-label="Hoe werkt Aanbevolen?" title="Aanbevolen = 60% populariteit, 30% nabijheid, 10% prijs">i</button>
+      <button class="info" id="infoKnop" aria-label="How does Recommended work?" title="Recommended = 60% popularity, 30% distance, 10% price">i</button>
     </div>
     <div class="rij alleen-gsm" style="padding-bottom:10px">
-      <button class="chip" id="filterKnop" style="flex:1">Filters &amp; sortering</button>
+      <button class="chip" id="filterKnop" style="flex:1">Filters &amp; sorting</button>
     </div>
   </div>
 </header>
@@ -177,26 +177,26 @@ dialog input { width: 100%; padding: 10px; border-radius: 10px; border: 1px soli
   </aside>
 </main>
 <div class="wrap"><footer id="voet"></footer></div>
-<nav class="onder" aria-label="Hoofdmenu">
-  <button id="navConcerten" class="aan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Concerten</button>
-  <button id="navVooruit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Vooruitblik</button>
-  <button id="navMijn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Mijn concerten</button>
+<nav class="onder" aria-label="Main menu">
+  <button id="navConcerten" class="aan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Concerts</button>
+  <button id="navVooruit"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>Coming up</button>
+  <button id="navMijn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>My concerts</button>
 </nav>
 <dialog id="locDialoog">
-  <h2>Waar vertrek je?</h2>
-  <p>Voor de afstand tot elk concert. Typ een gemeente of postcode.</p>
-  <input id="locInvoer" list="gemeenten" placeholder="bv. 1210 Saint-Josse-ten-Noode of Gent">
+  <h2>Where are you starting from?</h2>
+  <p>Used for the distance to each concert. Type a town or postcode.</p>
+  <input id="locInvoer" list="gemeenten" placeholder="e.g. 1210 Saint-Josse-ten-Noode or Gent">
   <datalist id="gemeenten"></datalist>
   <div class="rij" style="margin-top:12px">
-    <button class="knop" id="locGps">Gebruik mijn locatie</button><span class="spacer"></span>
-    <button class="knop" id="locSluit">Annuleer</button><button class="knop aan" id="locOk">Opslaan</button>
+    <button class="knop" id="locGps">Use my location</button><span class="spacer"></span>
+    <button class="knop" id="locSluit">Cancel</button><button class="knop aan" id="locOk">Save</button>
   </div>
 </dialog>
 <dialog id="infoDialoog">
-  <h2>Hoe werkt de volgorde?</h2>
-  <p><b>Aanbevolen</b> combineert drie dingen: bekendheid van de artiest (60%: fans op Deezer en in hoeveel talen er een Wikipedia-pagina over bestaat), nabijheid vanaf jouw locatie (30%) en prijs (10%: goedkoper scoort hoger).</p>
-  <p><b>Populariteit</b>: meeste fans eerst. <b>Nabijheid</b>: dichtst bij jouw locatie eerst. <b>Prijs</b>: goedkoopst eerst. <b>Datum</b>: op uur.</p>
-  <div class="rij"><span class="spacer"></span><button class="knop" id="infoSluit">Sluiten</button></div>
+  <h2>How is the order decided?</h2>
+  <p><b>Recommended</b> combines three things: how well known the artist is (60%: fans on Deezer and in how many languages there is a Wikipedia page about them), distance from your location (30%) and price (10%: cheaper scores higher).</p>
+  <p><b>Popularity</b>: best known first. <b>Distance</b>: closest to you first. <b>Price</b>: cheapest first. <b>Date</b>: by start time.</p>
+  <div class="rij"><span class="spacer"></span><button class="knop" id="infoSluit">Close</button></div>
 </dialog>
 </div>
 <script src="postcodes.js"></script>
@@ -217,7 +217,7 @@ const opslag = {
 const st = {
   modus: "vandaag",          // vandaag | morgen | weekend | week | maand | vooruit | datum | mijn
   datum: null,               // voor modus 'datum'
-  steden: new Set(opslag.lees("steden", [])),
+  stad: opslag.lees("stad", ""),     // "" = alle steden
   straal: opslag.lees("straal", 0),
   sorteer: opslag.lees("sorteer", "aanbevolen"),
   zoek: "",
@@ -228,10 +228,10 @@ const st = {
 };
 
 const STEDEN = [
-  ["Brussel", 50.8466, 4.3517, 12], ["Antwerpen", 51.2194, 4.4025, 14], ["Gent", 51.0543, 3.7174, 12],
-  ["Leuven", 50.8798, 4.7005, 10], ["Luik", 50.6326, 5.5797, 14], ["Namen", 50.4674, 4.8718, 12],
-  ["Brugge", 51.2093, 3.2247, 10], ["Hasselt", 50.9307, 5.3325, 12], ["Charleroi", 50.4108, 4.4446, 12],
-  ["Mechelen", 51.0259, 4.4777, 8], ["Kortrijk", 50.8279, 3.2649, 10], ["Oostende", 51.2303, 2.9203, 10], ["Bergen", 50.4542, 3.9567, 10],
+  ["Brussels", 50.8466, 4.3517, 12], ["Antwerp", 51.2194, 4.4025, 14], ["Ghent", 51.0543, 3.7174, 12],
+  ["Leuven", 50.8798, 4.7005, 10], ["Liège", 50.6326, 5.5797, 14], ["Namur", 50.4674, 4.8718, 12],
+  ["Bruges", 51.2093, 3.2247, 10], ["Hasselt", 50.9307, 5.3325, 12], ["Charleroi", 50.4108, 4.4446, 12],
+  ["Mechelen", 51.0259, 4.4777, 8], ["Kortrijk", 50.8279, 3.2649, 10], ["Ostend", 51.2303, 2.9203, 10], ["Mons", 50.4542, 3.9567, 10],
 ];
 
 // ---------- hulpjes ----------
@@ -239,7 +239,7 @@ const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0
 const lees = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
 const plus = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const vandaag = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
-const fmt = (d, o) => d.toLocaleDateString("nl-BE", o);
+const fmt = (d, o) => d.toLocaleDateString("en-GB", o);
 const hoofd = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 function km(a, b, c, d) {
   if (a == null || c == null) return null;
@@ -251,7 +251,7 @@ function fansTekst(n) { return n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",")
 function prijsTekst(e) {
   const a = e.prijs_min, b = e.prijs_max, f = (x) => "€ " + (Number.isInteger(x) ? x : x.toFixed(2).replace(".", ","));
   if (a == null) return null;
-  if (a === 0 && (b == null || b === 0)) return "Gratis";
+  if (a === 0 && (b == null || b === 0)) return "Free";
   return b != null && b !== a ? `${f(a)} – ${f(b)}` : f(a);
 }
 function sleutel(e) { return `${e.datum}|${(e.titel || "").toLowerCase().replace(/\W+/g, "")}|${(e.zaal || "").toLowerCase().replace(/\W+/g, "").slice(0, 12)}`; }
@@ -310,7 +310,7 @@ function sorteer(l) {
 // ---------- filters ----------
 function past(e) {
   if (langLopend(e)) return false;
-  if (st.steden.size && !st.steden.has(stadVan(e))) return false;
+  if (st.stad && stadVan(e) !== st.stad) return false;
   if (st.straal) { const d = afstand(e); if (d == null || d > st.straal) return false; }
   if (st.zoek) {
     const q = st.zoek.toLowerCase();
@@ -356,25 +356,25 @@ function kaart(e, dagModus) {
   const titel = e.titel;
   const plaats = [e.zaal, e.stad && !(e.zaal || "").includes(e.stad) ? e.stad : "", d != null ? (d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)) + " km" : "", wanneer].filter(Boolean).join(" · ");
   const p = prijsTekst(e), web = veiligeUrl(e.url), ts = "https://www.ticketswap.be/search?query=" + encodeURIComponent(top ? top.naam : e.titel);
-  const fans = top && top.fans ? `${fansTekst(top.fans)} fans op Deezer${top.nummer ? ` · populairst: “${esc(top.nummer)}”` : ""}` : "";
-  const lijst = (e.artiesten || []).length > 1 ? `<details class="art"><summary>${e.festival ? "Line-up" : "Alle artiesten"} (${e.artiesten.length})</summary><ul>${
+  const fans = top && top.fans ? `${fansTekst(top.fans)} fans on Deezer${top.nummer ? ` · most played: “${esc(top.nummer)}”` : ""}` : "";
+  const lijst = (e.artiesten || []).length > 1 ? `<details class="art"><summary>${e.festival ? "Line-up" : "All artists"} (${e.artiesten.length})</summary><ul>${
     [...e.artiesten].sort((a, b) => roem(b) - roem(a)).map((a) => `<li>${foto(a, a.naam, "")}<div>${esc(a.naam)}<small>${[(a.genres || []).slice(0, 2).join(", "), a.fans ? fansTekst(a.fans) + " fans" : ""].filter(Boolean).join(" · ")}${a.nummer ? ` · <a href="${spotify(a)}" target="_blank" rel="noopener">▶ ${esc(a.nummer)}</a>` : ""}</small></div></li>`).join("")}</ul></details>` : "";
   return `<article class="kaart${e.uitverkocht ? " uitverkocht" : ""}">
     ${foto(top, e.titel, "foto")}
     <div class="midden">
-      <div class="titel"><h3>${esc(titel)}</h3>${extra.length ? `<span class="plus">+ ${esc(extra.slice(0, 2).map((a) => a.naam).join(", "))}${extra.length > 2 ? ` en ${extra.length - 2} meer` : ""}</span>` : ""}
-        ${mijn ? `<span class="tag ${mijn.s === "ga" ? "ga" : "int"}">${mijn.s === "ga" ? "Ik ga" : "Interesse"}</span>` : ""}</div>
+      <div class="titel"><h3>${esc(titel)}</h3>${extra.length ? `<span class="plus">+ ${esc(extra.slice(0, 2).map((a) => a.naam).join(", "))}${extra.length > 2 ? ` and ${extra.length - 2} more` : ""}</span>` : ""}
+        ${mijn ? `<span class="tag ${mijn.s === "ga" ? "ga" : "int"}">${mijn.s === "ga" ? "Going" : "Interested"}</span>` : ""}</div>
       <div class="tags">${e.festival ? '<span class="tag fest">festival</span>' : ""}${genresVan(e).map((g) => `<span class="tag">${esc(g)}</span>`).join("")}</div>
       <div class="plaats">${esc(plaats)}</div>
       ${fans ? `<div class="fans">${fans}</div>` : ""}
-      ${e.geschat ? '<div class="geschat">Automatisch uit de agenda gelezen: check datum en prijs op de website</div>' : ""}
+      ${e.geschat ? '<div class="geschat">Read automatically from the venue’s listings: check date and price on the website</div>' : ""}
     </div>
     <div class="rechts">
-      ${e.uitverkocht ? '<span class="badge">UITVERKOCHT</span>' : ""}
-      <div class="${p ? "prijs" : "prijs onb"}">${p ? esc(p) : "Prijs: zie website"}</div>
+      ${e.uitverkocht ? '<span class="badge">SOLD OUT</span>' : ""}
+      <div class="${p ? "prijs" : "prijs onb"}">${p ? esc(p) : "Price: see website"}</div>
       <div class="knoppen">
-        <button class="knop${mijn && mijn.s === "ga" ? " aan" : ""}" data-mijn="ga" data-k="${esc(k)}" aria-pressed="${mijn && mijn.s === "ga"}">✓ Ik ga</button>
-        <button class="knop${mijn && mijn.s === "int" ? " aan" : ""}" data-mijn="int" data-k="${esc(k)}" aria-pressed="${mijn && mijn.s === "int"}">★ Interesse</button>
+        <button class="knop${mijn && mijn.s === "ga" ? " aan" : ""}" data-mijn="ga" data-k="${esc(k)}" aria-pressed="${mijn && mijn.s === "ga"}">✓ Going</button>
+        <button class="knop${mijn && mijn.s === "int" ? " aan" : ""}" data-mijn="int" data-k="${esc(k)}" aria-pressed="${mijn && mijn.s === "int"}">★ Interested</button>
         ${top && top.nummer ? `<a class="knop sp" href="${spotify(top)}" target="_blank" rel="noopener" title="${esc(top.naam + " – " + top.nummer)}">▶ Spotify</a>` : ""}
         ${e.uitverkocht ? `<a class="knop ts" href="${ts}" target="_blank" rel="noopener">TicketSwap</a>` : ""}
         ${web ? `<a class="knop" href="${esc(web)}" target="_blank" rel="noopener">Website</a>` : ""}
@@ -403,17 +403,17 @@ function toonLijst() {
   if (st.modus === "vooruit") return toonVooruit();
   if (st.modus === "mijn") return toonMijn();
   const [van, tot] = periode(), l = inPeriode([van, tot]);
-  if (!l.length) { $("lijst").innerHTML = leeg("Geen concerten gevonden met deze filters. Probeer een andere dag of minder filters."); return; }
+  if (!l.length) { $("lijst").innerHTML = leeg("No concerts found with these filters. Try another day or fewer filters."); return; }
   // Bij een weekend, week of maand eerst de hoogtepunten van de héle periode, daarna dag per dag.
   const aantal = { weekend: 5, week: 6, maand: 10 }[st.modus];
   let kop = "";
   if (aantal && st.sorteer !== "datum") {
     const uniek = [], gezien = new Set();
     for (const e of sorteer(l)) { const k = (e.titel + "|" + e.zaal).toLowerCase(); if (!gezien.has(k)) { gezien.add(k); uniek.push(e); } }
-    const naam = { weekend: "dit weekend", week: "deze week", maand: "deze maand" }[st.modus];
-    kop = `<h2 class="maand">Hoogtepunten ${naam}<small> ${l.length} concerten in totaal</small></h2>` +
+    const naam = { weekend: "this weekend", week: "this week", maand: "this month" }[st.modus];
+    kop = `<h2 class="maand">Highlights ${naam}<small> ${l.length} concerts in total</small></h2>` +
       uniek.slice(0, aantal).map((e) => kaart(e, false)).join("") +
-      `<h2 class="maand">Dag per dag</h2>`;
+      `<h2 class="maand">Day by day</h2>`;
   }
   $("lijst").innerHTML = kop + perDag(l, van);
 }
@@ -434,12 +434,12 @@ function toonVooruit() {
     const open = st.open.has(mnd), toon = open ? sorteer(alles) : uniek.slice(0, 20);
     h += `<h2 class="maand">${hoofd(fmt(lees(mnd + "-01"), { month: "long", year: "numeric" }))}<small> ${alles.length} concerten</small></h2>`;
     h += toon.map((e) => kaart(e, false)).join("");
-    if (alles.length > 20) h += `<div class="meer"><button class="chip" data-maand="${mnd}">${open ? "Alleen de grootste namen" : `Alle ${alles.length} tonen`}</button></div>`;
+    if (alles.length > 20) h += `<div class="meer"><button class="chip" data-maand="${mnd}">${open ? "Only the biggest names" : `Show all ${alles.length}`}</button></div>`;
   }
-  const zd = (DATA.festivals_zonder_datum || []).filter((f) => (!st.steden.size || st.steden.has(stadVan(f)))
+  const zd = (DATA.festivals_zonder_datum || []).filter((f) => (!st.stad || stadVan(f) === st.stad)
     && (!st.zoek || [f.titel, f.stad, f.genre].join(" ").toLowerCase().includes(st.zoek.toLowerCase())));
-  if (zd.length) h += `<h2 class="maand">Festivals<small> datum of line-up nog niet bekend</small></h2>` + zd.map((f) => `<article class="kaart">${foto(null, f.titel, "foto")}<div class="midden"><div class="titel"><h3>${esc(f.titel)}</h3></div><div class="tags"><span class="tag fest">festival</span>${f.genre ? `<span class="tag">${esc(f.genre)}</span>` : ""}</div><div class="plaats">${esc(f.stad || "")}</div></div><div class="rechts"><span></span><div class="knoppen">${veiligeUrl(f.url) ? `<a class="knop" href="${esc(f.url)}" target="_blank" rel="noopener">Website</a>` : ""}</div></div></article>`).join("");
-  $("lijst").innerHTML = h || leeg("Nog niets aangekondigd met deze filters.");
+  if (zd.length) h += `<h2 class="maand">Festivals<small> date or line-up not announced yet</small></h2>` + zd.map((f) => `<article class="kaart">${foto(null, f.titel, "foto")}<div class="midden"><div class="titel"><h3>${esc(f.titel)}</h3></div><div class="tags"><span class="tag fest">festival</span>${f.genre ? `<span class="tag">${esc(f.genre)}</span>` : ""}</div><div class="plaats">${esc(f.stad || "")}</div></div><div class="rechts"><span></span><div class="knoppen">${veiligeUrl(f.url) ? `<a class="knop" href="${esc(f.url)}" target="_blank" rel="noopener">Website</a>` : ""}</div></div></article>`).join("");
+  $("lijst").innerHTML = h || leeg("Nothing announced yet with these filters.");
 }
 function mijnLijst() {
   const per = new Map(DATA.evenementen.map((e) => [sleutel(e), e]));
@@ -449,16 +449,16 @@ function mijnLijst() {
 function toonMijn() {
   const l = mijnLijst(), dag = iso(vandaag());
   const komend = l.filter((e) => (e.einde || e.datum) >= dag), voorbij = l.filter((e) => (e.einde || e.datum) < dag);
-  let h = `<h2 class="dag">Mijn concerten<small>${komend.length} komend</small></h2>`;
+  let h = `<h2 class="dag">My concerts<small>${komend.length} upcoming</small></h2>`;
   const ga = komend.filter((e) => st.mijn[sleutel(e)]?.s === "ga" || st.mijn[e._k]?.s === "ga"), int = komend.filter((e) => !ga.includes(e));
-  h += `<h3 class="sectie">Ik ga (${ga.length})</h3>` + (ga.length ? ga.map((e) => kaart(e, false)).join("") : leeg("Nog niets. Duid bij een concert ✓ Ik ga aan."));
-  h += `<h3 class="sectie">Interesse (${int.length})</h3>` + (int.length ? int.map((e) => kaart(e, false)).join("") : leeg("Nog niets. Duid bij een concert ★ Interesse aan."));
-  if (voorbij.length) h += `<h3 class="sectie">Voorbij</h3>` + voorbij.map((e) => kaart(e, false).replace('class="kaart', 'class="kaart voorbij')).join("");
+  h += `<h3 class="sectie">Going (${ga.length})</h3>` + (ga.length ? ga.map((e) => kaart(e, false)).join("") : leeg("Nothing yet. Mark a concert with ✓ Going."));
+  h += `<h3 class="sectie">Interested (${int.length})</h3>` + (int.length ? int.map((e) => kaart(e, false)).join("") : leeg("Nothing yet. Mark a concert with ★ Interested."));
+  if (voorbij.length) h += `<h3 class="sectie">Past</h3>` + voorbij.map((e) => kaart(e, false).replace('class="kaart', 'class="kaart voorbij')).join("");
   $("lijst").innerHTML = h;
 }
 function toonZij() {
   const m = maandItems(), maanden = Object.keys(m).sort().slice(0, 4);
-  let h = `<div class="rij"><h2 style="flex:1">Vooruitblik</h2><a href="#" data-modus="vooruit" style="font-size:13px">alles tonen</a></div><p class="sub">De grootste namen per maand</p>`;
+  let h = `<div class="rij"><h2 style="flex:1">Coming up</h2><a href="#" data-modus="vooruit" style="font-size:13px">show all</a></div><p class="sub">The biggest names per month</p>`;
   for (const mnd of maanden) {
     const top = [...m[mnd]].sort((a, b) => fansVan(b) - fansVan(a)).filter((e, i, l) => l.findIndex((x) => x.titel === e.titel) === i).slice(0, 2);
     h += `<div class="maandkop">${fmt(lees(mnd + "-01"), { month: "long", year: "numeric" })}</div>` + top.map((e) => {
@@ -466,28 +466,29 @@ function toonZij() {
       return `<a class="mini" href="${esc(veiligeUrl(e.url) || "#")}" target="_blank" rel="noopener">${foto(t, e.titel, "")}<span>${esc(e.festival ? e.titel : (t ? t.naam : e.titel))}<small>${fmt(lees(e.datum), { day: "numeric", month: "short" })} · ${esc(e.zaal || "")}</small></span></a>`;
     }).join("");
   }
-  $("vbPaneel").innerHTML = maanden.length ? h : `<h2>Vooruitblik</h2><p class="sub">Nog niets aangekondigd met deze filters.</p>`;
+  $("vbPaneel").innerHTML = maanden.length ? h : `<h2>Coming up</h2><p class="sub">Nothing announced yet with these filters.</p>`;
   const l = mijnLijst().filter((e) => (e.einde || e.datum) >= iso(vandaag())).slice(0, 6);
-  $("mijnPaneel").innerHTML = `<div class="rij"><h2 style="flex:1">Mijn concerten</h2><a href="#" data-modus="mijn" style="font-size:13px">alles</a></div><p class="sub">${l.length ? "Wat je aangeduid hebt" : "Duid concerten aan met ✓ Ik ga of ★ Interesse"}</p>` +
+  $("mijnPaneel").innerHTML = `<div class="rij"><h2 style="flex:1">My concerts</h2><a href="#" data-modus="mijn" style="font-size:13px">all</a></div><p class="sub">${l.length ? "What you marked" : "Mark concerts with ✓ Going or ★ Interested"}</p>` +
     l.map((e) => `<div class="mini" style="justify-content:space-between"><span>${st.mijn[sleutel(e)]?.s === "ga" || st.mijn[e._k]?.s === "ga" ? "✓" : "★"} ${esc(e.titel)}</span><small>${fmt(lees(e.datum), { weekday: "short", day: "numeric", month: "short" })}</small></div>`).join("");
   $("mijnTeller").textContent = Object.keys(st.mijn).length;
 }
 
 // ---------- knoppen bovenaan ----------
-const TIJD = [["vandaag", "Vandaag"], ["morgen", "Morgen"], ["weekend", "Dit weekend"], ["week", "Deze week"], ["maand", "Deze maand"], ["vooruit", "Vooruitblik"]];
+const TIJD = [["vandaag", "Today"], ["morgen", "Tomorrow"], ["weekend", "This weekend"], ["week", "This week"], ["maand", "This month"], ["vooruit", "Coming up"]];
 function toonTijd() {
   let h = TIJD.map(([k, t]) => `<button class="chip${st.modus === k ? " aan" : ""}" data-modus="${k}">${t}</button>`).join("");
-  h += `<button class="chip${st.modus === "datum" ? " aan" : ""}" id="datumKnop" style="display:inline-flex;gap:6px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${st.modus === "datum" ? esc(fmt(st.datum, { weekday: "short", day: "numeric", month: "short" })) : "Datum"}</button>`;
+  h += `<button class="chip${st.modus === "datum" ? " aan" : ""}" id="datumKnop" style="display:inline-flex;gap:6px;align-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${st.modus === "datum" ? esc(fmt(st.datum, { weekday: "short", day: "numeric", month: "short" })) : "Date"}</button>`;
   h += `<input type="date" id="datumInvoer" min="${iso(vandaag())}" style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" aria-hidden="true" tabindex="-1">`;
-  if (st.modus === "datum") h += `<span class="datumnav"><button class="knop" data-stap="-1" aria-label="Vorige dag">‹</button><button class="knop" data-stap="1" aria-label="Volgende dag">›</button></span>`;
+  if (st.modus === "datum") h += `<span class="datumnav"><button class="knop" data-stap="-1" aria-label="Previous day">‹</button><button class="knop" data-stap="1" aria-label="Next day">›</button></span>`;
   $("tijdknoppen").innerHTML = h;
 }
 function toonSteden() {
-  $("steden").innerHTML = STEDEN.map(([n]) => `<button class="chip klein${st.steden.has(n) ? " aan" : ""}" data-stad="${n}">${n}</button>`).join("");
+  $("steden").innerHTML = `<button class="chip klein${!st.stad ? " aan" : ""}" data-stad="*" aria-pressed="${!st.stad}">All</button>` +
+    STEDEN.map(([n]) => `<button class="chip klein${st.stad === n ? " aan" : ""}" data-stad="${n}" aria-pressed="${st.stad === n}">${n}</button>`).join("");
 }
 function toonVoet() {
   const b = DATA.bronnen || {};
-  $("voet").innerHTML = `Bijgewerkt: ${esc(DATA.gemaakt || "nog niet")} · ${DATA.evenementen.length} concerten en festivals${b.sites ? ` uit ${b.met_gegevens} van ${b.sites} websites` : ""} · <a href="rapport.txt">wat werd er per site gevonden?</a>`;
+  $("voet").innerHTML = `Updated: ${esc(DATA.gemaakt || "not yet")} · ${DATA.evenementen.length} concerts and festivals${b.sites ? ` from ${b.met_gegevens} of ${b.sites} websites` : ""} · <a href="rapport.txt">what was found per website? (report in Dutch)</a>`;
 }
 function toonNav() {
   $("navConcerten").classList.toggle("aan", !["vooruit", "mijn"].includes(st.modus));
@@ -496,16 +497,16 @@ function toonNav() {
 }
 function thema() {
   document.documentElement.dataset.thema = st.thema;
-  $("themaTekst").textContent = { auto: "Auto", donker: "Donker", licht: "Licht" }[st.thema];
+  $("themaTekst").textContent = { auto: "Auto", donker: "Dark", licht: "Light" }[st.thema];
 }
-function alles() { toonTijd(); toonSteden(); toonLijst(); toonZij(); toonNav(); toonVoet(); $("locNaam").textContent = "Vanaf: " + st.loc.naam; $("sorteer").value = st.sorteer; $("straal").value = String(st.straal); }
+function alles() { toonTijd(); toonSteden(); toonLijst(); toonZij(); toonNav(); toonVoet(); $("locNaam").textContent = "From: " + st.loc.naam; $("sorteer").value = st.sorteer; $("straal").value = String(st.straal); }
 
 // ---------- gebeurtenissen ----------
 document.addEventListener("click", (ev) => {
   const t = ev.target.closest("[data-modus],[data-stad],[data-mijn],[data-maand],[data-stap]");
   if (!t) return;
   if (t.dataset.modus) { ev.preventDefault(); st.modus = t.dataset.modus; window.scrollTo({ top: 0 }); alles(); }
-  else if (t.dataset.stad) { const n = t.dataset.stad; st.steden.has(n) ? st.steden.delete(n) : st.steden.add(n); opslag.zet("steden", [...st.steden]); alles(); }
+  else if (t.dataset.stad) { st.stad = t.dataset.stad === "*" ? "" : t.dataset.stad; opslag.zet("stad", st.stad); alles(); }
   else if (t.dataset.maand) { const m = t.dataset.maand; st.open.has(m) ? st.open.delete(m) : st.open.add(m); toonLijst(); }
   else if (t.dataset.stap) { const n = plus(st.datum, Number(t.dataset.stap)); if (n >= vandaag()) { st.datum = n; alles(); } }
   else if (t.dataset.mijn) {
@@ -547,21 +548,21 @@ $("locOk").addEventListener("click", () => {
   const p = PC.find((x) => (x[0] + " " + x[1]).toLowerCase() === v) || PC.find((x) => x[0] === v.slice(0, 4)) || PC.find((x) => x[1].toLowerCase() === v)
     || PC.find((x) => x[1].toLowerCase().startsWith(v));
   if (p) { st.loc = { naam: p[1], lat: p[2], lon: p[3] }; opslag.zet("locatie", st.loc); $("locDialoog").close(); alles(); }
-  else $("locInvoer").setCustomValidity("Niet gevonden"), $("locInvoer").reportValidity(), $("locInvoer").setCustomValidity("");
+  else $("locInvoer").setCustomValidity("Not found"), $("locInvoer").reportValidity(), $("locInvoer").setCustomValidity("");
 });
 $("locGps").addEventListener("click", () => {
   if (!navigator.geolocation) return;
   navigator.geolocation.getCurrentPosition((pos) => {
-    st.loc = { naam: "mijn locatie", lat: pos.coords.latitude, lon: pos.coords.longitude };
+    st.loc = { naam: "my location", lat: pos.coords.latitude, lon: pos.coords.longitude };
     opslag.zet("locatie", st.loc); $("locDialoog").close(); alles();
-  }, () => { $("locInvoer").placeholder = "Locatie niet beschikbaar: typ je gemeente"; });
+  }, () => { $("locInvoer").placeholder = "Location not available: type your town"; });
 });
 // 'Vandaag' blijft kloppen als de pagina lang open staat
 setInterval(() => { if (st.modus === "vandaag") toonLijst(); }, 5 * 60 * 1000);
 
 thema();
 alles();
-if (!DATA.evenementen.length) $("lijst").innerHTML = leeg("Nog geen gegevens. De eerste automatische run vult deze pagina.");
+if (!DATA.evenementen.length) $("lijst").innerHTML = leeg("No data yet. The first automatic run will fill this page.");
 </script>
 </body>
 </html>
