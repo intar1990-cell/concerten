@@ -403,8 +403,19 @@ function toonLijst() {
   if (st.modus === "vooruit") return toonVooruit();
   if (st.modus === "mijn") return toonMijn();
   const [van, tot] = periode(), l = inPeriode([van, tot]);
-  const kop = st.modus === "datum" ? "" : "";
-  $("lijst").innerHTML = kop + (l.length ? perDag(l, van) : leeg("Geen concerten gevonden met deze filters. Probeer een andere dag of minder filters."));
+  if (!l.length) { $("lijst").innerHTML = leeg("Geen concerten gevonden met deze filters. Probeer een andere dag of minder filters."); return; }
+  // Bij een weekend, week of maand eerst de hoogtepunten van de héle periode, daarna dag per dag.
+  const aantal = { weekend: 5, week: 6, maand: 10 }[st.modus];
+  let kop = "";
+  if (aantal && st.sorteer !== "datum") {
+    const uniek = [], gezien = new Set();
+    for (const e of sorteer(l)) { const k = (e.titel + "|" + e.zaal).toLowerCase(); if (!gezien.has(k)) { gezien.add(k); uniek.push(e); } }
+    const naam = { weekend: "dit weekend", week: "deze week", maand: "deze maand" }[st.modus];
+    kop = `<h2 class="maand">Hoogtepunten ${naam}<small> ${l.length} concerten in totaal</small></h2>` +
+      uniek.slice(0, aantal).map((e) => kaart(e, false)).join("") +
+      `<h2 class="maand">Dag per dag</h2>`;
+  }
+  $("lijst").innerHTML = kop + perDag(l, van);
 }
 function maandItems() {
   const v = vandaag(), start = iso(new Date(v.getFullYear(), v.getMonth() + 1, 1));
