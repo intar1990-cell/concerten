@@ -29,7 +29,7 @@ jobs:
           python-version: "3.12"
       - name: Browsermodus installeren (Chromium)
         run: |
-          pip install playwright
+          pip install playwright truststore
           python -m playwright install --with-deps chromium
       - name: Concerten ophalen
         env:

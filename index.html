@@ -71,6 +71,7 @@ aside { flex: 1 1 290px; min-width: 260px; display: flex; flex-direction: column
 .maandkop { font: 600 12px Inter; letter-spacing: .6px; color: var(--zacht); text-transform: uppercase; margin: 10px 0 2px; }
 
 h2.dag { font-size: 21px; margin: 22px 0 10px; display: flex; gap: 10px; align-items: baseline; }
+h3.dag { font-size: 15px; margin: 16px 0 8px; color: var(--zacht); text-transform: uppercase; letter-spacing: .06em; }
 h2.dag:first-child { margin-top: 4px; }
 h2.dag small, h2.maand small { font: 400 14px Inter; color: var(--zacht); }
 h2.maand { font-size: 26px; margin: 28px 0 4px; }
@@ -92,6 +93,8 @@ h3.sectie { font: 600 12px Inter; letter-spacing: .6px; color: var(--zacht); tex
 .plaats { font-size: 14px; color: var(--zacht); }
 .fans { font-size: 13px; color: var(--zacht); }
 .geschat { font-size: 12px; color: var(--zacht); font-style: italic; }
+.fdagen { font-size: 13px; color: var(--zacht); }
+.lineup { font-size: 13px; font-weight: 600; color: var(--acc); }
 .rechts { flex: 1 1 230px; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 10px; }
 .prijs { font-weight: 700; font-size: 17px; }
 .prijs.onb { font-weight: 600; font-size: 14px; color: var(--zacht); }
@@ -204,6 +207,8 @@ dialog input { width: 100%; padding: 10px; border-radius: 10px; border: 1px soli
 <script>
 "use strict";
 const DATA = window.CONCERTDATA || { evenementen: [], festivals_zonder_datum: [] };
+// Meerdaags festival met al namen, maar nog niet per dag: die namen tonen als 'aangekondigd'
+for (const e of DATA.evenementen) if (e.aangekondigd && !(e.artiesten || []).length) { e.artiesten = e.aangekondigd; e.perFestival = true; }
 const PC = window.POSTCODES || [];
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -347,7 +352,16 @@ function foto(a, naam, klasse) {
   const n = (a && a.naam) || naam || "?";
   return `<div class="${klasse} ph" style="background:${kleur(n)}" aria-hidden="true">${esc(n.trim().charAt(0).toUpperCase())}</div>`;
 }
-function kaart(e, dagModus) {
+// Festival over meerdere dagen: "Fri 9 Jul – Sun 11 Jul · day 2 of 3"
+function festDagen(e, heel) {
+  const f = e.festival_dagen;
+  if (!f || f[0] === f[1]) return "";
+  if (heel) return `<div class="fdagen">${esc(fmt(lees(f[0]), { weekday: "short", day: "numeric", month: "short" }))} – ${esc(fmt(lees(f[1]), { weekday: "short", day: "numeric", month: "short" }))}</div>`;
+  const a = lees(f[0]), b = lees(f[1]), n = Math.round((lees(e.datum) - a) / 864e5) + 1, tot = Math.round((b - a) / 864e5) + 1;
+  const o = { weekday: "short", day: "numeric", month: "short" };
+  return `<div class="fdagen">${esc(fmt(a, o))} – ${esc(fmt(b, o))} · day ${n} of ${tot}</div>`;
+}
+function kaart(e, dagModus, heelFestival) {
   const top = topArtiest(e), k = sleutel(e), mijn = st.mijn[k], d = afstand(e);
   const dagTekst = e.einde ? `${fmt(lees(e.datum), { day: "numeric", month: "short" })} – ${fmt(lees(e.einde), { day: "numeric", month: "short" })}` : fmt(lees(e.datum), { weekday: "short", day: "numeric", month: "short" });
   const wanneer = [dagModus ? (e.einde ? dagTekst : "") : dagTekst, e.uur].filter(Boolean).join(" · ");
@@ -357,7 +371,7 @@ function kaart(e, dagModus) {
   const plaats = [e.zaal, e.stad && !(e.zaal || "").includes(e.stad) ? e.stad : "", d != null ? (d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)) + " km" : "", wanneer].filter(Boolean).join(" · ");
   const p = prijsTekst(e), web = veiligeUrl(e.url), ts = "https://www.ticketswap.be/search?query=" + encodeURIComponent(top ? top.naam : e.titel);
   const fans = top && top.fans ? `${fansTekst(top.fans)} fans on Deezer${top.nummer ? ` · most played: “${esc(top.nummer)}”` : ""}` : "";
-  const lijst = (e.artiesten || []).length > 1 ? `<details class="art"><summary>${e.festival ? "Line-up" : "All artists"} (${e.artiesten.length})</summary><ul>${
+  const lijst = (e.artiesten || []).length > 1 ? `<details class="art"><summary>${e.perFestival ? "Announced so far" : e.festival ? "Line-up" : "All artists"} (${e.artiesten.length})</summary><ul>${
     [...e.artiesten].sort((a, b) => roem(b) - roem(a)).map((a) => `<li>${foto(a, a.naam, "")}<div>${esc(a.naam)}<small>${[(a.genres || []).slice(0, 2).join(", "), a.fans ? fansTekst(a.fans) + " fans" : ""].filter(Boolean).join(" · ")}${a.nummer ? ` · <a href="${spotify(a)}" target="_blank" rel="noopener">▶ ${esc(a.nummer)}</a>` : ""}</small></div></li>`).join("")}</ul></details>` : "";
   return `<article class="kaart${e.uitverkocht ? " uitverkocht" : ""}">
     ${foto(top, e.titel, "foto")}
@@ -366,6 +380,8 @@ function kaart(e, dagModus) {
         ${mijn ? `<span class="tag ${mijn.s === "ga" ? "ga" : "int"}">${mijn.s === "ga" ? "Going" : "Interested"}</span>` : ""}</div>
       <div class="tags">${e.festival ? '<span class="tag fest">festival</span>' : ""}${genresVan(e).map((g) => `<span class="tag">${esc(g)}</span>`).join("")}</div>
       <div class="plaats">${esc(plaats)}</div>
+      ${festDagen(e, heelFestival)}
+      ${e.lineup === "tba" ? '<div class="lineup">Line-up not announced yet</div>' : e.lineup === "more" ? '<div class="lineup">More names to come</div>' : ""}
       ${fans ? `<div class="fans">${fans}</div>` : ""}
       ${e.geschat ? '<div class="geschat">Read automatically from the venue’s listings: check date and price on the website</div>' : ""}
     </div>
@@ -427,12 +443,23 @@ function toonVooruit() {
   const m = maandItems();
   let h = "";
   for (const mnd of Object.keys(m).sort()) {
-    const alles = [...m[mnd]].sort((a, b) => fansVan(b) - fansVan(a));
+    // festivals: één kaart per festival (met alle dagen), los van de concerten
+    const fest = [], fz = new Map();
+    for (const e of m[mnd].filter((x) => x.festival).sort((a, b) => (a.datum < b.datum ? -1 : 1))) {
+      const k = (e.zaal || e.titel).toLowerCase();
+      if (!fz.has(k)) { const kopie = { ...e, artiesten: [], meer: false }; fz.set(k, kopie); fest.push(kopie); }
+      const f = fz.get(k), namen = new Set(f.artiesten.map((a) => a.naam.toLowerCase()));
+      for (const a of e.artiesten || []) if (!namen.has(a.naam.toLowerCase())) f.artiesten.push(a);
+      if (e.lineup) f.meer = true;  // een dag zonder namen of met 'meer volgen'
+    }
+    for (const f of fest) f.lineup = !f.artiesten.length ? "tba" : f.meer ? "more" : "";
+    const alles = m[mnd].filter((x) => !x.festival).sort((a, b) => fansVan(b) - fansVan(a));
     // grootste namen: dezelfde voorstelling op meerdere dagen maar één keer
     const uniek = [], gezien = new Set();
     for (const e of alles) { const k = (e.titel + "|" + e.zaal).toLowerCase(); if (!gezien.has(k)) { gezien.add(k); uniek.push(e); } }
     const open = st.open.has(mnd), toon = open ? sorteer(alles) : uniek.slice(0, 20);
-    h += `<h2 class="maand">${hoofd(fmt(lees(mnd + "-01"), { month: "long", year: "numeric" }))}<small> ${alles.length} concerten</small></h2>`;
+    h += `<h2 class="maand">${hoofd(fmt(lees(mnd + "-01"), { month: "long", year: "numeric" }))}<small> ${[alles.length ? `${alles.length} concert${alles.length > 1 ? "s" : ""}` : "", fest.length ? `${fest.length} festival${fest.length > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ")}</small></h2>`;
+    if (fest.length) h += `<h3 class="dag">Festivals</h3>` + fest.map((e) => kaart(e, true, true)).join("") + (toon.length ? `<h3 class="dag">Concerts</h3>` : "");
     h += toon.map((e) => kaart(e, false)).join("");
     if (alles.length > 20) h += `<div class="meer"><button class="chip" data-maand="${mnd}">${open ? "Only the biggest names" : `Show all ${alles.length}`}</button></div>`;
   }

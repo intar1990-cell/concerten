@@ -2,7 +2,7 @@ Name,Type,Genre,City,Province,Region,Website,Notes
 Ancienne Belgique (AB),Concert venue,Pop / rock / all,Brussels,Brussels,Brussels,https://www.abconcerts.be,Clubcircuit member
 "Botanique (incl. Rotonde, Orangerie)",Concert venue,Pop / rock / indie,Sint-Joost-ten-Node,Brussels,Brussels,https://botanique.be,Court-Circuit member
 Forest National / Vorst Nationaal,Arena,Pop / rock,Vorst,Brussels,Brussels,https://www.forest-national.be,
-ING Arena (formerly Palais 12),Arena,Pop / rock / urban,Brussels (Heysel),Brussels,Brussels,,Renamed from Palais 12 - look up current URL
+ING Arena (formerly Palais 12),Arena,Pop / rock / urban,Brussels (Heysel),Brussels,Brussels,https://www.palais12.be,Renamed from Palais 12
 Cirque Royal / Koninklijk Circus,Concert venue,Pop / chanson / all,Brussels,Brussels,Brussels,https://www.cirque-royal-bruxelles.be,
 Vaartkapoen (VK),Music club,Hip-hop / alternative,Molenbeek,Brussels,Brussels,https://www.vaartkapoen.be,Clubcircuit member
 Beursschouwburg,Arts centre,Alternative / experimental,Brussels,Brussels,Brussels,https://www.beursschouwburg.be,
@@ -11,20 +11,20 @@ Bozar,Concert hall,Classical / jazz / all,Brussels,Brussels,Brussels,https://www
 Recyclart,Music club,Alternative / electronic,Molenbeek,Brussels,Brussels,https://www.recyclart.be,Court-Circuit / Club Plasma
 Magasin 4,Music club,Punk / metal / hardcore,Brussels,Brussels,Brussels,https://www.magasin4.be,Court-Circuit / Club Plasma
 Atelier 210,Concert venue,Indie / alternative,Etterbeek,Brussels,Brussels,https://www.atelier210.be,Court-Circuit / Club Plasma
-Jazz Station,Jazz club,Jazz,Sint-Joost-ten-Node,Brussels,Brussels,https://www.jazzstation.be,Court-Circuit / Club Plasma
+Jazz Station,Jazz club,Jazz,Sint-Joost-ten-Node,Brussels,Brussels,https://club.jazzstation.be,Court-Circuit / Club Plasma
 Brass - Centre culturel de Forest,Cultural centre,All,Vorst,Brussels,Brussels,https://www.lebrass.be,Court-Circuit member
 La Tricoterie,Concert venue,Folk / world / all,Sint-Gillis,Brussels,Brussels,https://www.tricoterie.be,Court-Circuit member
 Le BAMP,Concert venue,Experimental / jazz,Brussels,Brussels,Brussels,https://lebamp.com,Court-Circuit member; website via Court-Circuit
-La Mule,Concert venue,Alternative,Schaerbeek,Brussels,Brussels,,Court-Circuit member - look up URL
+La Mule,Concert venue,Alternative,Schaerbeek,Brussels,Brussels,https://lamule.be,Court-Circuit member
 Buda BXL,Concert venue,All,Brussels,Brussels,Brussels,https://www.budabxl.be/,Court-Circuit member; website via Court-Circuit
-Motown Concerts (CreaD),Concert organiser/venue,Soul / funk,Brussels,Brussels,Brussels,,Court-Circuit member - look up URL
+Motown Concerts (CreaD),Concert organiser/venue,Soul / funk,Brussels,Brussels,Brussels,https://www.motownconcerts.be,Court-Circuit member
 Un Peu,Concert venue,Alternative,Brussels,Brussels,Brussels,http://www.unpeu.info/,Court-Circuit member; website via Court-Circuit
 Superconcerts / Super Fourchette,Concert organiser/venue,All,Brussels,Brussels,Brussels,http://superfourchette.be,Court-Circuit member; website via Court-Circuit
-Sounds Resist,Concert venue,Alternative,Elsene,Brussels,Brussels,,Court-Circuit member - look up URL
-Sounds Jazz Club,Jazz club,Jazz,Elsene,Brussels,Brussels,https://www.soundsjazzclub.be,
+Sounds Resist,Concert venue,Alternative,Elsene,Brussels,Brussels,https://www.sounds.brussels,Court-Circuit member
+Sounds Jazz Club,Jazz club,Jazz,Elsene,Brussels,Brussels,https://www.sounds.brussels,
 The Music Village,Jazz club,Jazz / blues,Brussels,Brussels,Brussels,https://www.themusicvillage.com,
 L'Archiduc,Jazz club,Jazz,Brussels,Brussels,Brussels,https://www.archiduc.net,
-Toots Jazz Club,Jazz club,Jazz,Brussels,Brussels,Brussels,,Look up URL
+Toots Jazz Club,Jazz club,Jazz,Brussels,Brussels,Brussels,https://toots.live,
 Bonnefooi,Music bar,All,Brussels,Brussels,Brussels,http://www.bonnefooi.be,Daily live music; website nagekeken via zoekopdracht
 Muziekpublique (Théâtre Molière),Concert venue,World / folk,Elsene,Brussels,Brussels,https://www.muziekpublique.be,
 Kultuurkaffee (VUB),Concert venue,Alternative / student,Elsene,Brussels,Brussels,https://www.kultuurkaffee.be,
@@ -49,12 +49,12 @@ Kavka,Music club,Alternative / underground,Antwerp,Antwerp,Flanders,https://www.
 deSingel,Concert hall,Classical / contemporary,Antwerp,Antwerp,Flanders,https://www.desingel.be,
 Koningin Elisabethzaal,Concert hall,Classical / pop,Antwerp,Antwerp,Flanders,https://www.koninginelisabethzaal.be,website uit eigen kennis
 Zuiderpershuis,Concert venue,World,Antwerp,Antwerp,Flanders,https://www.zuiderpershuis.be,website uit eigen kennis
-De Klap,Concert venue,All,Antwerp,Antwerp,Flanders,,Look up URL
+De Klap,Concert venue,All,Antwerp,Antwerp,Flanders,https://www.deklap.be,
 cultuurcentrum Mechelen,Cultural centre,All,Mechelen,Antwerp,Flanders,https://www.cultuurcentrummechelen.be,website uit eigen kennis
 Nona,Arts centre,Alternative,Mechelen,Antwerp,Flanders,https://www.nona.be,website uit eigen kennis
 De Warande,Cultural centre,All,Turnhout,Antwerp,Flanders,https://www.warande.be,
 De Werft,Cultural centre,All,Geel,Antwerp,Flanders,https://www.dewerft.be,website uit eigen kennis
-De Lux (MinC vzw),Concert venue,All,Herenthout,Antwerp,Flanders,,Look up URL
+De Lux (MinC vzw),Concert venue,All,Herenthout,Antwerp,Flanders,https://luxherenthout.be,
 Handelsbeurs Concertzaal,Concert hall,Folk / jazz / singer-songwriter,Ghent,East Flanders,Flanders,https://www.handelsbeurs.be,
 VIERNULVIER (former Vooruit),Arts centre,All,Ghent,East Flanders,Flanders,https://www.viernulvier.gent,
 Democrazy / Muziekclub Wintercircus,Music club / organiser,Indie / alternative,Ghent,East Flanders,Flanders,https://www.democrazy.be,Clubcircuit member
@@ -63,7 +63,7 @@ Charlatan,Music bar,Rock / alternative,Ghent,East Flanders,Flanders,https://www.
 Kinky Star,Music bar,Alternative,Ghent,East Flanders,Flanders,https://www.kinkystar.com,website uit eigen kennis
 Capitole Gent,Concert venue,Pop / musical,Ghent,East Flanders,Flanders,https://www.capitolegent.be,website uit eigen kennis
 Muziekcentrum De Bijloke,Concert hall,Classical / all,Ghent,East Flanders,Flanders,https://www.bijloke.be,
-Hot Club de Gand,Jazz club,Jazz / gypsy jazz,Ghent,East Flanders,Flanders,https://www.hotclubdegand.be,website uit eigen kennis
+Hot Club de Gand,Jazz club,Jazz / gypsy jazz,Ghent,East Flanders,Flanders,https://www.hotclub.gent,website uit eigen kennis
 Missy Sippy,Music bar,Blues / roots,Ghent,East Flanders,Flanders,https://www.missysippy.be,"website uit eigen kennis, nog niet nagekeken"
 De Casino,Music club,Rock / pop,Sint-Niklaas,East Flanders,Flanders,https://www.decasino.be,Clubcircuit member
 N9,Music club,Rock / alternative,Eeklo,East Flanders,Flanders,https://www.n9.be,Clubcircuit member
@@ -97,12 +97,12 @@ De Velinx,Cultural centre,All,Tongeren,Limburg,Flanders,https://www.develinx.be,
 Reflektor,Music club,Indie / alternative,Liège,Liège,Wallonia,https://www.reflektor.be,Court-Circuit / Club Plasma
 Forum de Liège,Concert venue,Pop / chanson,Liège,Liège,Wallonia,https://www.leforum.be,website uit eigen kennis
 Salle Philharmonique (OPRL),Concert hall,Classical,Liège,Liège,Wallonia,https://www.oprl.be,
-Kultura (13 rue Roture),Concert venue,Alternative,Liège,Liège,Wallonia,,Court-Circuit / Club Plasma - look up URL
+Kultura (13 rue Roture),Concert venue,Alternative,Liège,Liège,Wallonia,https://kulturaliege.be,Court-Circuit / Club Plasma
 L'An Vert,Concert venue,Alternative / chanson,Liège,Liège,Wallonia,https://lanvert.be/,Court-Circuit member; website via Court-Circuit
 L'Aquilone,Concert venue,All,Liège,Liège,Wallonia,https://aquilone.be/,Court-Circuit member; website via Court-Circuit
 La Maison du Jazz,Jazz club,Jazz,Liège,Liège,Wallonia,http://www.maisondujazz.be/,Court-Circuit member; website via Court-Circuit
 Le Hangar,Concert venue,Alternative,Liège,Liège,Wallonia,http://www.lehangar.be/,Court-Circuit member; website via Court-Circuit
-OM (Wagon Torpille),Concert venue,Alternative,Liège,Liège,Wallonia,,Court-Circuit member - look up URL
+OM (Wagon Torpille),Concert venue,Alternative,Liège,Liège,Wallonia,https://omconcerts.be,Court-Circuit member
 Centre culturel de Chênée,Cultural centre,All,Liège (Chênée),Liège,Wallonia,https://cheneeculture.be/,Court-Circuit member; website via Court-Circuit
 Alter Schlachthof,Cultural centre,All,Eupen,Liège,Wallonia,https://www.alter-schlachthof.be,Court-Circuit member; website via Court-Circuit
 Spirit of 66,Music club,Rock / blues,Verviers,Liège,Wallonia,https://www.spiritof66.be,
@@ -130,7 +130,7 @@ Le Rideau Rouge,Concert venue,Jazz / blues,Lasne,Walloon Brabant,Wallonia,https:
 Travers Emotion,Concert venue,All,Sart-Risbart (Incourt),Walloon Brabant,Wallonia,https://www.travers.be/,Court-Circuit member; website via Court-Circuit
 Rock Werchter,Festival,Rock / pop,Werchter (Rotselaar),Flemish Brabant,Flanders,https://www.rockwerchter.be,
 Werchter Boutique,Festival,Pop / rock,Werchter (Rotselaar),Flemish Brabant,Flanders,https://www.werchterboutique.be,One-day; website uit eigen kennis
-Werchter Parklife,Festival,Rock / alternative,Werchter (Rotselaar),Flemish Brabant,Flanders,,New one-day festival; look up URL
+Werchter Parklife,Festival,Rock / alternative,Werchter (Rotselaar),Flemish Brabant,Flanders,https://www.werchterparklife.be,New one-day festival
 TW Classic,Festival,Classic rock / pop,Werchter (Rotselaar),Flemish Brabant,Flanders,https://www.twclassic.be,2026 edition cancelled - check if it returns
 Pukkelpop,Festival,Alternative / all,Kiewit (Hasselt),Limburg,Flanders,https://www.pukkelpop.be,
 Tomorrowland,Festival,Electronic,Boom,Antwerp,Flanders,https://www.tomorrowland.com,
@@ -176,14 +176,13 @@ Zomernoten,Festival,Pop,Houthalen-Helchteren,Limburg,Flanders,https://www.zomern
 Breekout,Festival,Pop / rock,Bree,Limburg,Flanders,https://www.breekout.be,"website uit eigen kennis, nog niet nagekeken"
 Mano Mundo,Festival,World,Boom,Antwerp,Flanders,https://www.manomundo.be,Free; website uit eigen kennis
 Maanrock,Festival,Rock / pop,Mechelen,Antwerp,Flanders,https://www.maanrock.be,Free; website uit eigen kennis
-Hear Hear,Festival,Pop / rock,Leuven,Flemish Brabant,Flanders,,Look up URL
 Gooikoorts,Festival,Folk,Gooik,Flemish Brabant,Flanders,https://www.gooikoorts.be,"Future uncertain (organiser lost subsidies, July 2026); website uit eigen kennis"
 Copacobana,Festival,Pop / electronic,Ghent,East Flanders,Flanders,https://www.copacobana.be,website uit eigen kennis
 Klarafestival,Festival,Classical,Brussels / Antwerp,Brussels,Brussels,https://www.klarafestival.be,website uit eigen kennis
 Festival van Vlaanderen Gent,Festival,Classical,Ghent,East Flanders,Flanders,https://www.gentfestival.be,website uit eigen kennis
 MAfestival,Festival,Early music,Bruges,West Flanders,Flanders,https://www.mafestival.be,website uit eigen kennis
 Theater aan Zee (TAZ),Festival,Multidisciplinary / music,Ostend,West Flanders,Flanders,https://www.theateraanzee.be,website uit eigen kennis
-Kneistival,Festival,Pop / electronic,Knokke-Heist,West Flanders,Flanders,,Look up URL
+Kneistival,Festival,Pop / electronic,Knokke-Heist,West Flanders,Flanders,https://www.kneistival.be,
 Couleur Café,Festival,Urban / world,Brussels,Brussels,Brussels,https://www.couleurcafe.org,
 Brussels Summer Festival (BSF),Festival,Pop / rock / chanson,Brussels,Brussels,Brussels,https://www.bsf.be,website uit eigen kennis
 Les Nuits Botanique,Festival,Indie / pop,Sint-Joost-ten-Node,Brussels,Brussels,https://botanique.be,
@@ -214,18 +213,17 @@ Bear Rock & Electro,Festival,Rock / electronic,Andenne,Namur,Wallonia,https://be
 Couvy Rock Festival,Festival,Rock / metal,Couvin,Namur,Wallonia,https://www.couvyrock.be,"website uit eigen kennis, nog niet nagekeken"
 La Nature Festival,Festival,Electronic,Vielsalm (Baraque de Fraiture),Luxembourg,Wallonia,https://www.lanature.be,Court-Circuit member; website via Court-Circuit
 Polleur Summer Festival,Festival,Rap / electronic,Polleur (Theux),Liège,Wallonia,,Look up URL
-Bastogne Summer Festival,Festival,All,Bastogne,Luxembourg,Wallonia,,Look up URL
-Unisound BW,Festival,All,Court-Saint-Étienne,Walloon Brabant,Wallonia,,Look up URL
+Bastogne Summer Festival,Festival,All,Bastogne,Luxembourg,Wallonia,https://www.bastognesummerfestival.be,
+Unisound BW,Festival,All,Court-Saint-Étienne,Walloon Brabant,Wallonia,https://www.unisound.be,
 Baudet'Stival,Festival,All,Bertrix,Luxembourg,Wallonia,http://www.baudetstival.be,website nagekeken via zoekopdracht
 Tempo Festival,Festival,All,Verviers,Liège,Wallonia,,Free; look up URL
-Soli'Days,Festival,All,Jodoigne,Walloon Brabant,Wallonia,,Look up URL
 Eupen Musik Marathon,Festival,All,Eupen,Liège,Wallonia,https://www.eupenmusikmarathon.be,Free; website nagekeken via zoekopdracht
 Verdur Rock,Festival,Indie rock,Namur (Citadelle),Namur,Wallonia,https://www.verdur-rock.be,Free; website nagekeken via zoekopdracht
-Fête de la Musique Liège,Festival,All,Liège,Liège,Wallonia,,Look up URL
+Fête de la Musique Liège,Festival,All,Liège,Liège,Wallonia,https://www.fetedelamusiqueliege.be,
 Paroles d'Humains,Festival,Chanson / theatre,Liège region,Liège,Wallonia,,Look up URL
 BW Night Fever,Festival,80s tribute,Wavre,Walloon Brabant,Wallonia,,Look up URL
 LTBR by Lupulus,Festival,Tribute bands,Vielsalm,Luxembourg,Wallonia,,Look up URL
-Wardin Rock,Festival,Rock,Wardin (Bastogne),Luxembourg,Wallonia,,Court-Circuit member - look up URL
+Wardin Rock,Festival,Rock,Wardin (Bastogne),Luxembourg,Wallonia,https://wardinrock.be,Court-Circuit member
 BlueBird Festival,Festival,Blues / rock,Evelette (Ohey),Namur,Wallonia,http://www.bluebirdfestival.be,Court-Circuit member; website via Court-Circuit
 Beauraing is not dead,Festival,Punk / rock,Beauraing,Namur,Wallonia,https://beauraingisnotdead.be,Court-Circuit member; website via Court-Circuit
 Bucolique Ferrières Festival,Festival,All,Ferrières,Liège,Wallonia,http://www.bucolique.be,Court-Circuit member; website via Court-Circuit

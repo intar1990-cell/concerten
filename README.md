@@ -16,6 +16,9 @@ Elke nacht verzamelt `concerten.py` de concerten en festivals van ruim 200 Belgi
 - Populariteit, foto's en nummers komen van Deezer, genres van MusicBrainz. Geen sleutels nodig.
 - Ticketmaster doet mee zodra de sleutel als *repository secret* `TICKETMASTER_API_KEY` is ingesteld.
 - `rapport.txt` toont per site wat er gevonden werd, en onderaan een controle op agenda's die verdacht vroeg stoppen.
+- `lezers.py` bevat eigen lezers voor sites waar de gewone agendalezer niet mee overweg kan (bv. Bozar, Hot Club Gent).
+- Festivals: de data van de volgende editie worden van de site gelezen. Elke festivaldag krijgt een kaart, met
+  "Line-up not announced yet" of de namen die al bekend zijn en "More names to come".
 
 Het script respecteert `robots.txt`, wacht tussen opvragingen en maakt zich bekend als
 `BelgischeConcertTracker/1.0`.

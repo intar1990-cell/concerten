@@ -68,6 +68,7 @@ _domein_laatst = {}
 _robots = {}
 _glob_slot = threading.Lock()
 FOUT = {}  # url -> reden waarom ophalen mislukte
+EINDADRES = {}  # url -> adres waar de site ons naartoe stuurde (bv. handelsbeurs.be -> haconcerts.be)
 # Onthoudt cookies, zoals een browser. Sommige sites sturen je eerst door om
 # een cookie te zetten; zonder cookies draait het script dan in een kringetje.
 _OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(CookieJar()))
@@ -82,6 +83,9 @@ def haal(url, headers=None, cache=True, respecteer_robots=True, timeout=20):
     if cache:
         pad = _cache_pad(url)
         if os.path.exists(pad) and time.time() - os.path.getmtime(pad) < CACHE_UREN * 3600:
+            if os.path.exists(pad + ".url"):
+                with open(pad + ".url", encoding="utf-8") as f:
+                    EINDADRES[url] = f.read().strip()
             with open(pad, encoding="utf-8", errors="replace") as f:
                 return f.read()
     p = urllib.parse.urlsplit(url)
@@ -101,10 +105,14 @@ def haal(url, headers=None, cache=True, respecteer_robots=True, timeout=20):
         if headers:
             h.update(headers)
         try:
-            req = urllib.request.Request(url, headers=h)
+            # adressen met é, ü, spaties ... netjes coderen (anders weigert urllib ze)
+            req = urllib.request.Request(urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~"), headers=h)
             with _OPENER.open(req, timeout=timeout) as r:
                 ruw = r.read(4_000_000)
                 charset = r.headers.get_content_charset() or "utf-8"
+                eind = r.geturl()
+                if eind and eind.rstrip("/") != url.rstrip("/"):
+                    EINDADRES[url] = eind
             tekst = ruw.decode(charset, errors="replace")
         except urllib.error.HTTPError as e:
             tekst = None
@@ -132,6 +140,9 @@ def haal(url, headers=None, cache=True, respecteer_robots=True, timeout=20):
         os.makedirs(CACHE_MAP, exist_ok=True)
         with open(_cache_pad(url), "w", encoding="utf-8") as f:
             f.write(tekst)
+        if url in EINDADRES:
+            with open(_cache_pad(url) + ".url", "w", encoding="utf-8") as f:
+                f.write(EINDADRES[url])
     return tekst
 
 
@@ -626,7 +637,7 @@ MAANDEN = {
     "december": 12, "décembre": 12, "decembre": 12, "déc": 12, "dec": 12,
 }
 _MND = "|".join(sorted(map(re.escape, MAANDEN), key=len, reverse=True))
-DATUM_DAG_MAAND = re.compile(rf"(?<![\d])(\d{{1,2}})(?:e|er|ste|de|st|nd|rd|th)?\s*[./-]?\s*({_MND})\.?(?![a-zà-ÿ])(?:\s*[',]?\s*(\d{{4}}|\d{{2}}(?!\d|[:hu.]\d)))?", re.I)
+DATUM_DAG_MAAND = re.compile(rf"(?<![\d])(\d{{1,2}})(?:e|er|ste|de|st|nd|rd|th)?\s*[./,-]?\s*({_MND})\.?(?![a-zà-ÿ])(?:\s*[',]?\s*(\d{{4}}|\d{{2}}(?!\d|[:hu.]\d)))?", re.I)
 DATUM_MAAND_DAG = re.compile(rf"(?<![a-zà-ÿ])({_MND})\.?\s+(\d{{1,2}})(?:st|nd|rd|th)?(?!\d)(?:,?\s*(\d{{4}}))?", re.I)
 DATUM_CIJFERS = re.compile(r"(?<![\d€$.,])(\d{1,2})[./-](\d{1,2})(?:[./-](\d{4}|\d{2}))?(?![\d.,]?\d)")
 DATUM_ISO = re.compile(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)")
@@ -809,6 +820,269 @@ def zoek_datum(tekst_, vandaag):
     if not kandidaten:
         return None
     return str(min(kandidaten, key=lambda x: x[0])[1])
+
+
+# --------------------------------------------------------------------------
+# Festivals: de data van de volgende editie (bv. "19-21 juni 2027") van de site lezen
+# --------------------------------------------------------------------------
+_TOT = r"\s*(?:-|–|—|/|t/m|t\.e\.m\.?|tem|tot|au|to|till|until|>|→)\s*"
+_EN = r"\s*(?:-|–|—|/|t/m|t\.e\.m\.?|tem|tot|au|to|till|until|>|→|&|\+|,|en|et|and)\s*"
+_WEEKDAG = r"(?:(?:ma|di|wo|do|vr|za|zo|lu|me|je|ve|sa|di|mon|tue|wed|thu|fri|sat|sun)[a-zé]*\.?,?\s+)?"
+FEST_PATRONEN = [
+    # 9 juli - 11 juli 2027  /  vrijdag 9 juli t/m zondag 11 juli 2027  /  30 juli - 8 augustus 2027
+    ("dmdm", re.compile(rf"(\d{{1,2}})(?:e|er|ste|de|st|nd|rd|th)?\s+({_MND})\.?(?:\s*(\d{{4}}))?{_EN}{_WEEKDAG}(\d{{1,2}})(?:e|er|ste|de|st|nd|rd|th)?\s+({_MND})\.?(?:\s*(\d{{4}}))?", re.I)),
+    # 19-21 juni 2027  /  du 19 au 21 juin  /  18, 19 & 20 juni 2027
+    ("ddm", re.compile(rf"(?<![\d./])(\d{{1,2}})(?:e|er|ste|de)?((?:\s*(?:-|–|—|,|&|\+|/|>|→|•|·|\.|t/m|t\.e\.m\.?|tem|tot|au|to|en|et|and)\s*{_WEEKDAG}\d{{1,2}}(?:e|er|ste|de|st|nd|rd|th)?)+)\s+({_MND})\.?(?![a-zà-ÿ])(?:\s*(\d{{4}}))?", re.I)),
+    # June 19-21, 2027
+    ("mdd", re.compile(rf"({_MND})\.?\s+(\d{{1,2}}){_TOT}(\d{{1,2}}),?\s+(\d{{4}})", re.I)),
+    # 19.06 - 21.06.2027  /  19/06/2027 - 21/06/2027
+    ("num", re.compile(r"(?<![\d.])(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?" + _TOT + r"(\d{1,2})[./](\d{1,2})[./](\d{2,4})(?![\d])")),
+    # 18 > 21.06.2027
+    ("dnum", re.compile(r"(?<![\d.])(\d{1,2})\s*(?:-|–|—|>|→|t/m|au|to)\s*(\d{1,2})[./](\d{1,2})[./](\d{2,4})(?![\d])")),
+    # Werchter Parklife 2027 - zaterdag 19 juni (jaartal vlak ervoor)
+    ("jdm", re.compile(rf"(20\d\d)[^\d]{{1,40}}?(?<![\d])(\d{{1,2}})(?:e|er|ste|de|st|nd|rd|th)?\s+({_MND})\.?(?![a-zà-ÿ])(?!\s+20\d\d)", re.I)),
+    # zaterdag 19 juni 2027 (één dag, alleen met jaartal)
+    ("dmj", re.compile(rf"(?<![\d])(\d{{1,2}})(?:e|er|ste|de|st|nd|rd|th)?\s+({_MND})\.?\s+(20\d\d)", re.I)),
+    # 19.06.2027 (één dag)
+    ("numj", re.compile(r"(?<![\d./])(\d{1,2})[./](\d{1,2})[./](20\d\d)(?![\d])")),
+]
+_GEEN_FESTIVALDATUM = re.compile(r"(ticket|verkoop|vente|sale|presale|prévente|voorverkoop|inschrijv|deadline|"
+                                 r"registr|aanmeld|candidat|call|submit|until|jusqu|t\.e\.m|vrijwillig|bénévol|volunteer|"
+                                 r"nieuwsbrief|newsletter|published|gepubliceerd|publié|update|copyright|©)", re.I)
+
+
+def _maak_dag(dag, maand, jaar, vandaag):
+    try:
+        maand = maand if isinstance(maand, int) else MAANDEN[maand.lower().rstrip(".")]
+        return _jaar_kiezen(int(dag), int(maand), jaar, vandaag)
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
+def festival_dagen(teksten, vandaag):
+    """De dagen van de volgende editie: (eerste, laatste) als 'YYYY-MM-DD', of None.
+    teksten: lijst van (tekst, gewicht) — de titel van de pagina weegt meer dan de rest."""
+    v = date.fromisoformat(vandaag)
+    kandidaten, stukken = {}, []
+    for tekst_, gewicht in teksten:
+        for soort, patroon in FEST_PATRONEN:
+            for m in patroon.finditer(tekst_):
+                g = m.groups()
+                if soort == "dmdm":
+                    jaar = g[5] or g[2]
+                    a, b = _maak_dag(g[0], g[1], g[2] or jaar, vandaag), _maak_dag(g[3], g[4], jaar, vandaag)
+                elif soort == "ddm":
+                    laatste = re.findall(r"\d{1,2}", g[1])[-1]
+                    a, b = _maak_dag(g[0], g[2], g[3], vandaag), _maak_dag(laatste, g[2], g[3], vandaag)
+                elif soort == "mdd":
+                    a, b = _maak_dag(g[1], g[0], g[3], vandaag), _maak_dag(g[2], g[0], g[3], vandaag)
+                elif soort == "num":
+                    jaar = g[5]
+                    a, b = _maak_dag(g[0], int(g[1]), g[2] or jaar, vandaag), _maak_dag(g[3], int(g[4]), jaar, vandaag)
+                elif soort == "dnum":
+                    a, b = _maak_dag(g[0], int(g[2]), g[3], vandaag), _maak_dag(g[1], int(g[2]), g[3], vandaag)
+                elif soort == "jdm":
+                    a = b = _maak_dag(g[1], g[2], g[0], vandaag)
+                elif soort == "dmj":
+                    a = b = _maak_dag(g[0], g[1], g[2], vandaag)
+                else:
+                    a = b = _maak_dag(g[0], int(g[1]), g[2], vandaag)
+                if not a or not b:
+                    continue
+                jaar_in_match = re.search(r"20\d\d|\b\d{1,2}[./]\d{1,2}[./]\d{2}\b", m.group(0))
+                jaar_ervoor = re.findall(r"20\d\d", tekst_[max(0, m.start() - 40):m.start()])
+                if not jaar_in_match and jaar_ervoor and soort != "jdm":
+                    j = int(jaar_ervoor[-1])
+                    try:
+                        a, b = a.replace(year=j), b.replace(year=j + (1 if b.month < a.month else 0))
+                    except ValueError:
+                        continue
+                if b < a and soort in ("dmdm", "num") and not (g[2] if soort == "num" else g[2]):
+                    a = a.replace(year=a.year - 1)  # 30 dec - 2 jan
+                if not (0 <= (b - a).days <= 21) or b < v or a > v + timedelta(days=430):
+                    continue
+                ervoor = re.split(r"[.!?|\n•·]\s", tekst_[max(0, m.start() - 45):m.start()])[-1]
+                if _GEEN_FESTIVALDATUM.search(ervoor):
+                    continue
+                score = gewicht * (2 if a != b else 1) * (1.5 if soort in ("dmdm", "ddm", "mdd", "num", "dnum") else 1)
+                stukken.append([a, b, m.start(), m.end(), score, gewicht])
+        # '30-31 juillet & 1 août' -> twee stukken die aansluiten: samenvoegen
+        stukken.sort(key=lambda x: (x[2], -x[3]))
+        samen = []
+        for st in stukken:
+            vorige = samen[-1] if samen else None
+            if vorige and 0 <= st[2] - vorige[3] < 15 and st[0] == vorige[1] + timedelta(days=1) and (st[1] - vorige[0]).days <= 21:
+                vorige[1], vorige[3], vorige[4] = st[1], st[3], vorige[4] + st[4]
+            elif vorige and st[2] < vorige[3]:
+                # overlapt met het vorige stuk (bv. '4 juli 2027' binnen '1-2-3-4 juli 2027'): hou de langste periode
+                if (st[1] - st[0]) > (vorige[1] - vorige[0]):
+                    samen[-1] = st
+                continue
+            else:
+                samen.append(st)
+        for a, b, start, _, score, gewicht in samen:
+            oud = kandidaten.get((a, b), (0, 10 ** 9, 0))
+            kandidaten[(a, b)] = (oud[0] + score, min(oud[1], start), max(oud[2], gewicht))
+        stukken.clear()
+    # Eén losse dag die maar één keer in de gewone tekst staat: te onzeker
+    kandidaten = {k: v for k, v in kandidaten.items() if k[0] != k[1] or v[0] >= 2 or v[2] >= 3}
+    if not kandidaten:
+        return None
+    (a, b), _ = max(kandidaten.items(), key=lambda x: (x[1][0], -x[1][1]))
+    return str(a), str(b)
+
+
+def festival_teksten(paginas):
+    """Titel, beschrijving en zichtbare tekst van de pagina's, met gewichten."""
+    uit = []
+    for p in paginas:
+        if not p:
+            continue
+        for m in re.finditer(r"<title[^>]*>(.*?)</title>|<meta[^>]+(?:name|property)=[\"'](?:description|og:title|og:description)[\"'][^>]*content=[\"']([^\"']*)", p, re.S | re.I):
+            uit.append((html.unescape(m.group(1) or m.group(2) or ""), 4))
+        for m in re.finditer(r"<h1[^>]*>(.*?)</h1>", p, re.S | re.I):
+            uit.append((tekst(m.group(1)), 3))
+        zichtbaar = re.sub(r"<script.*?</script>|<style.*?</style>|<noscript.*?</noscript>", " ", p, flags=re.S | re.I)
+        uit.append((tekst(zichtbaar)[:60000], 1))
+    return uit
+
+
+FESTIVAL_DATA = {}  # festivalnaam -> (eerste dag, laatste dag)
+FESTIVAL_MEER = set()  # festivals waarvan de site zegt dat er nog namen bijkomen
+MEER_NAMEN = re.compile(r"(more (names|artists|acts) (to come|soon|will be)|more to come|first (names|acts|wave)|"
+                        r"meer namen|nog meer namen|eerste namen|nieuwe namen volgen|wordt later bekend|"
+                        r"d.autres noms|premiers noms|à suivre|bientôt d.autres|programmation (complète )?bientôt|"
+                        r"line-?up (coming soon|to be announced|soon)|tba\b|to be announced)", re.I)
+
+
+FESTIVAL_NAMEN = {}  # festivalnaam -> namen van de line-up-pagina (zonder dag)
+_LINEUP_LINK = re.compile(r"(line-?up|artists?|artistes?|artiesten|bands?|acts?|programma|programmation|affiche)", re.I)
+_ACT_PAD = re.compile(r"^(bands?|artists?|artistes?|artiesten|acts?|line-?up|lineup|artiste|groupes?)$", re.I)
+_PODIUM = re.compile(r"^(main ?stage|stage|podium|scène|scene|tent|club|marquee|the (barn|slope|lake|hall)|"
+                     r"(\w+ )?(stage|podium|tent|scène))$", re.I)
+_GEEN_NAAM = re.compile(r"^(line-?up|a-?z|alfabetisch|alphab|overzicht|overview|tickets?|info|nl|fr|en|de|meer|more|plus|"
+                        r"lees meer|read more|lire la suite|bekijk|voir|programma|programme|poster|timetable|tijdschema|"
+                        r"vrijdag|zaterdag|zondag|donderdag|friday|saturday|sunday|thursday|vendredi|samedi|dimanche)$", re.I)
+
+
+def festival_namen(start, website, dagen, haal_functie):
+    """Artiesten van de line-up-pagina (kaartjes met een link naar /bands/naam, /artists/naam ...)."""
+    jaar = dagen[0][:4]
+    paginas = [(website, start)]
+    for u, lt in links(start, website):
+        pad = urllib.parse.urlsplit(u).path
+        if re.search(r"20\d\d", pad) and jaar not in pad:
+            continue  # bv. /programma/sfinks-mixed-2026/: een vorige editie
+        if _LINEUP_LINK.search(pad + " " + lt) and u not in [x for x, _ in paginas]:
+            paginas.append((u, None))
+        if len(paginas) >= 4:
+            break
+    beste = []
+    for u, p in paginas:
+        p = p if p is not None else haal_functie(u)
+        if not p:
+            continue
+        titel = re.search(r"<title[^>]*>(.*?)</title>", p, re.S | re.I)
+        titel = re.split(r"\s[|–-]\s", html.unescape(titel.group(1)).strip())[0] if titel else ""
+        if re.search(r"20\d\d", titel) and jaar not in titel:
+            continue  # pagina-titel noemt een vorige editie
+        t = tekst(p)
+        if t.count(str(int(jaar) - 1)) >= 5 and jaar not in t:
+            continue  # pagina over de vorige editie (bv. 'Les artistes' vol met 2026)
+        namen = []
+        for m in re.finditer(r"<a\s[^>]*?href\s*=\s*[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", p, re.S | re.I):
+            href = urllib.parse.urljoin(u, html.unescape(m.group(1)))
+            delen = urllib.parse.urlsplit(href).path.strip("/").split("/")
+            if _domein(href) != _domein(u) or len(delen) < 2 or not _ACT_PAD.match(delen[-2]):
+                continue
+            binnen = m.group(2)
+            if re.search(r"\b20\d\d\b", tekst(binnen)) and jaar not in tekst(binnen):
+                continue  # kaartje van een vorige editie
+            kop = re.search(r"<h[1-6][^>]*>(.*?)</h[1-6]>", binnen, re.S | re.I)
+            if kop:
+                naam = tekst(kop.group(1)).strip()
+            else:  # geen kop: het eerste stukje tekst dat geen podium, dag of uur is
+                stukjes = [tekst(x).strip() for x in re.split(r"<[^>]+>", binnen)]
+                stukjes = [x for x in stukjes if x and not _GEEN_NAAM.match(x) and not _PODIUM.search(x)
+                           and not re.fullmatch(r"[\d\s:./h-]+", x)]
+                naam = stukjes[0] if stukjes else ""
+            naam = re.sub(r"\s*\((?:[A-Z]{2,3}|[A-Z]{2}/[A-Z]{2})\)\s*$", "", naam)  # 'Ahab (DE)' -> 'Ahab'
+            if (2 <= len(naam) <= 50 and not _GEEN_NAAM.match(naam) and not re.search(r"\d{1,2}[./]\d{1,2}|\n", naam)
+                    and norm(naam) not in {norm(x) for x in namen}):
+                namen.append(naam)
+        if len(namen) > len(beste):
+            beste = namen
+    return beste if len(beste) >= 2 else []
+
+
+def festival_namen_toevoegen(alle, zalen):
+    """Vóór het opzoeken van bekendheid: de namen van de line-up-pagina als (tijdelijk) item, zodat ze
+    ook foto, fans en genres krijgen."""
+    per_naam = {z["Name"]: z for z in zalen}
+    for naam, namen in FESTIVAL_NAMEN.items():
+        if naam not in FESTIVAL_DATA or naam not in per_naam:
+            continue
+        a, b = FESTIVAL_DATA[naam]
+        z = per_naam[naam]
+        alle.append({"titel": naam, "datum": a, "einde": None, "uur": None, "zaal": naam, "stad": z["City"],
+                     "postcode": "", "prijs_min": None, "prijs_max": None, "uitverkocht": False, "url": "",
+                     "ticket_url": "", "artiesten": namen, "festival": True, "bron": "website", "geschat": False,
+                     "muziek": True, "_herkomst": naam, "_lineup_zonder_dag": a != b})
+    return alle
+
+
+def festivals_aanvullen(alle, zalen, vandaag):
+    """Elke dag van een festival met gekende data krijgt een item (ook zonder line-up), en elk
+    festivalitem krijgt een notitie: line-up nog niet bekend / er volgen nog namen."""
+    per_naam = {z["Name"]: z for z in zalen}
+    v = str(vandaag)
+    aangekondigd = {}
+    for e in [e for e in alle if e.get("_lineup_zonder_dag")]:
+        aangekondigd[e["_herkomst"]] = e["artiesten"]  # meerdaags festival: namen zonder dag
+        alle.remove(e)
+    for naam, (a, b) in FESTIVAL_DATA.items():
+        z = per_naam.get(naam)
+        if not z:
+            continue
+        d0, d1 = date.fromisoformat(a), date.fromisoformat(b)
+        bestaand = {}
+        for e in alle:
+            if e.get("festival") and naam in (e.get("_herkomst"), e.get("zaal"), e.get("titel")):
+                bestaand.setdefault(e["datum"], e)
+        website = (z.get("Website") or "").strip()
+        lang = (d1 - d0).days + 1 > 5
+        for i in range((d1 - d0).days + 1):
+            dag = str(d0 + timedelta(days=i))
+            if dag < v:
+                continue
+            e = bestaand.get(dag)
+            if e is None and lang and bestaand:
+                continue  # lang festival (bv. Gent Jazz) met al een programma: niet elke lege dag tonen
+            if e is None:
+                e = {"titel": naam, "datum": dag, "einde": None, "uur": None, "zaal": naam, "stad": z["City"],
+                     "postcode": "", "prijs_min": None, "prijs_max": None, "uitverkocht": False,
+                     "url": website if website.startswith("http") else ("https://" + website if website else ""),
+                     "ticket_url": "", "artiesten": [], "festival": True, "bron": "website", "geschat": False,
+                     "_herkomst": naam}
+                alle.append(e)
+            e["festival_dagen"] = [a, b]
+            if aangekondigd.get(naam) and not e.get("artiesten"):
+                e["aangekondigd"] = aangekondigd[naam]
+    grens = str(vandaag + timedelta(days=120))
+    meer = set(FESTIVAL_MEER)
+    for e in alle:  # nog ver weg en weinig namen op een dag: er volgen er nog (voor het hele festival)
+        if e.get("festival") and e.get("artiesten") and e["datum"] > grens and len(e["artiesten"]) < 10:
+            meer.add(e.get("_herkomst") or e.get("zaal"))
+    for e in alle:
+        if not e.get("festival"):
+            continue
+        if not e.get("artiesten") and e.get("aangekondigd"):
+            e["lineup"] = "more"
+        elif not e.get("artiesten"):
+            e["lineup"] = "tba"
+        elif (e.get("_herkomst") or e.get("zaal")) in meer and e["datum"] > str(vandaag + timedelta(days=30)):
+            e["lineup"] = "more"
+    return alle
 
 
 def _datum_en_uur_in_knoop(knoop, vandaag):
@@ -1028,6 +1302,13 @@ def _hrefs_onder(knoop, basis_url):
     return s
 
 
+def _zelfde_soort(a, b):
+    """Twee links van hetzelfde soort (bv. /agenda/x en /agenda/y), niet een concert en een categorie-link."""
+    pa = urllib.parse.urlsplit(a).path.strip("/").split("/")
+    pb = urllib.parse.urlsplit(b).path.strip("/").split("/")
+    return len(pa) == len(pb) and pa[:-1] == pb[:-1]
+
+
 def lees_agenda_slim(pagina, pagina_url, zaal, vandaag, tot):
     """Geeft evenementen terug die uit een gewone agendapagina gelezen zijn."""
     boom = maak_boom(pagina)
@@ -1044,7 +1325,7 @@ def lees_agenda_slim(pagina, pagina_url, zaal, vandaag, tot):
             if k.ouder is None or k.ouder.tag == "root":
                 break
             ouder = k.ouder
-            if len(_hrefs_onder(ouder, pagina_url) & alle_detail) > 1:
+            if any(h != url and _zelfde_soort(h, url) for h in _hrefs_onder(ouder, pagina_url) & alle_detail):
                 break  # hoger bevat ook andere concerten: dit is niet meer een kaartje
             k = ouder
             if _datum_in_knoop(k, vandaag):
@@ -1129,6 +1410,26 @@ def links(pagina, basis_url):
         yield u, tekst(m.group(2)).lower()
 
 
+def _echte_site(pagina, website):
+    """Een oud domein dat de pagina van een nieuw domein toont (bv. handelsbeurs.be met alle links naar
+    haconcerts.be): dan is het nieuwe domein de echte site."""
+    eigen, ander = 0, {}
+    for m in LINK_RE.finditer(pagina):
+        u = urllib.parse.urljoin(website, html.unescape(m.group(1).strip()))
+        if not u.startswith("http") or GEEN_PAGINA.search(u):
+            continue
+        d = _domein(u)
+        if d == _domein(website):
+            eigen += 1
+        else:
+            ander.setdefault(d, []).append(u)
+    if eigen <= 2 and ander:
+        d, lijst = max(ander.items(), key=lambda x: len(x[1]))
+        if len(lijst) >= 5:
+            return min(lijst, key=len)
+    return website
+
+
 PAGINA_QUERY = re.compile(r"([?&](?:page|pagina|p|pg|paged)=)(\d+)", re.I)
 PAGINA_PAD = re.compile(r"(/(?:page|pagina)/)(\d+)/?$", re.I)
 
@@ -1182,9 +1483,43 @@ def doorzoek_site(zaal, vandaag, tot, browser=False):
     # In browsermodus worden de homepage en de agendapagina's door Chromium geladen;
     # de pagina's van de concerten zelf gewoon (die hebben meestal wel hun gegevens in de HTML).
     lijst_haal = haal_render if browser else haal
+
+    # Een eigen lezer voor deze site (zie lezers.py)?
+    import lezers
+    eigen = lezers.lezer_voor(sys.modules[__name__], website)
+    if eigen:
+        functie, browser_nodig = eigen
+        if browser_nodig and not browser:
+            return [], "geen gegevens: de agenda wordt met JavaScript geladen"  # -> straks in browsermodus
+        try:
+            evs = [e for e in functie(sys.modules[__name__], zaal, vandaag, tot) if not weg_te_laten(e)]
+        except Exception as e:
+            print(f"     {zaal['Name']}: eigen lezer mislukt ({type(e).__name__}: {e})")
+            evs = []
+        if zaal["Type"] != "Festival":
+            evs = [e for e in evs if not (NIET_MUZIEK.search(e["titel"]) and not MUZIEK.search(e["titel"]))]
+        if evs:
+            for e in evs:
+                e["_herkomst"] = zaal["Name"]
+            return evs, f"{len(evs)} gevonden (via eigen lezer" + (", browsermodus)" if browser else ")")
+
     start = lijst_haal(website)
     if start is None:
         return [], "website niet bereikbaar: " + FOUT.get(website, "onbekende fout")
+    # Stuurt de site door naar een ander adres (bv. handelsbeurs.be -> haconcerts.be)? Dan verder vanaf daar.
+    if website in EINDADRES and EINDADRES[website].startswith("http"):
+        website = EINDADRES[website]
+    website = _echte_site(start, website)
+    if zaal["Type"] == "Festival":
+        dagen = festival_dagen(festival_teksten([start]), vandaag)
+        if dagen:
+            FESTIVAL_DATA[zaal["Name"]] = dagen
+        if MEER_NAMEN.search(tekst(start)):
+            FESTIVAL_MEER.add(zaal["Name"])
+        if dagen:
+            namen = festival_namen(start, website, dagen, lijst_haal)
+            if namen:
+                FESTIVAL_NAMEN[zaal["Name"]] = namen
 
     gevonden = {}
 
@@ -1215,6 +1550,10 @@ def doorzoek_site(zaal, vandaag, tot, browser=False):
             agenda.append(u)
     agenda.sort(key=lambda u: len(urllib.parse.urlsplit(u).path))
     agenda = agenda[:4]
+    for u in reversed(lezers.AGENDA.get(_domein(website), [])):  # vast agenda-adres voor deze site
+        if u in agenda:
+            agenda.remove(u)
+        agenda.insert(0, u)
     if not agenda:
         # Menu in JavaScript? Probeer de gebruikelijke adressen.
         for pad in GOK_PADEN:
@@ -1822,6 +2161,8 @@ def haal_render(url):
             knop.click(timeout=3000)
             pagina.wait_for_timeout(1500)
         inhoud = pagina.content()
+        if pagina.url and pagina.url.rstrip("/") != url.rstrip("/"):
+            EINDADRES[url] = pagina.url
     except Exception as e:
         FOUT[url] = f"browsermodus mislukt ({type(e).__name__})"
         inhoud = None
@@ -1851,7 +2192,7 @@ def groepeer_festivals(alle, zalen):
     groepen, rest = {}, []
     for e in alle:
         z = per_naam.get(e.get("_herkomst"))
-        if z and z["Type"] == "Festival":
+        if z and z["Type"] == "Festival" and not e.get("_lineup_zonder_dag"):
             groepen.setdefault((z["Name"], e["datum"]), []).append(e)
         else:
             rest.append(e)
@@ -1884,7 +2225,7 @@ def groepeer_festivals(alle, zalen):
             "url": website if website.startswith("http") else "https://" + website if website else lijst[0]["url"],
             "ticket_url": "", "artiesten": artiesten, "festival": True,
             "bron": ", ".join(sorted({b for e in lijst for b in e["bron"].split(", ")})),
-            "geschat": any(e.get("geschat") for e in lijst),
+            "geschat": any(e.get("geschat") for e in lijst), "_herkomst": naam,
         })
     return rest
 
@@ -1974,6 +2315,7 @@ def main():
     else:
         print("     UiTdatabank overgeslagen (geen client-id in sleutels.json)")
 
+    alle = festival_namen_toevoegen(alle, zalen)
     alle = ontdubbel(alle)
     print(f"3/4  {len(alle)} concerten en festivals na ontdubbelen")
     namen = sorted({n for e in alle for n in e["artiesten"]})
@@ -1996,6 +2338,9 @@ def main():
     alle = groepeer_festivals(alle, zalen)
     if len(alle) < voor:
         print(f"     festival-line-ups samengevoegd: {voor} -> {len(alle)} items (een per festivaldag)")
+    voor = len(alle)
+    alle = festivals_aanvullen(alle, zalen, vandaag)
+    print(f"     festivals: data gevonden voor {len(FESTIVAL_DATA)}, {len(alle) - voor} festivaldagen zonder line-up toegevoegd")
     for i, e in enumerate(sorted(alle, key=lambda e: (e["datum"], e["titel"]))):
         e["id"] = i
         e["lat"], e["lon"] = coordinaten(e.get("stad"), e.get("postcode"))
