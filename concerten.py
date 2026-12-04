@@ -826,7 +826,7 @@ def zoek_datum(tekst_, vandaag):
 # Festivals: de data van de volgende editie (bv. "19-21 juni 2027") van de site lezen
 # --------------------------------------------------------------------------
 _TOT = r"\s*(?:-|–|—|/|t/m|t\.e\.m\.?|tem|tot|au|to|till|until|>|→)\s*"
-_EN = r"\s*(?:-|–|—|/|t/m|t\.e\.m\.?|tem|tot|au|to|till|until|>|→|&|\+|,|en|et|and)\s*"
+_EN = r"\s*(?:-|–|—|/|t/m|t\.e\.m\.?|tem|tot|au|to|till|until|>|→|&|\+|,|en|et|and)?\s*"
 _WEEKDAG = r"(?:(?:ma|di|wo|do|vr|za|zo|lu|me|je|ve|sa|di|mon|tue|wed|thu|fri|sat|sun)[a-zé]*\.?,?\s+)?"
 FEST_PATRONEN = [
     # 9 juli - 11 juli 2027  /  vrijdag 9 juli t/m zondag 11 juli 2027  /  30 juli - 8 augustus 2027
@@ -835,6 +835,8 @@ FEST_PATRONEN = [
     ("ddm", re.compile(rf"(?<![\d./])(\d{{1,2}})(?:e|er|ste|de)?((?:\s*(?:-|–|—|,|&|\+|/|>|→|•|·|\.|t/m|t\.e\.m\.?|tem|tot|au|to|en|et|and)\s*{_WEEKDAG}\d{{1,2}}(?:e|er|ste|de|st|nd|rd|th)?)+)\s+({_MND})\.?(?![a-zà-ÿ])(?:\s*(\d{{4}}))?", re.I)),
     # June 19-21, 2027
     ("mdd", re.compile(rf"({_MND})\.?\s+(\d{{1,2}}){_TOT}(\d{{1,2}}),?\s+(\d{{4}})", re.I)),
+    # August 5.6.7.8 2027  /  juli 2, 3 & 4, 2027
+    ("mdl", re.compile(rf"({_MND})\.?\s+(\d{{1,2}})((?:\s*(?:[.,&/+-]|en|et|and)\s*\d{{1,2}})+)\s*,?\s+(20\d\d)", re.I)),
     # 19.06 - 21.06.2027  /  19/06/2027 - 21/06/2027
     ("num", re.compile(r"(?<![\d.])(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?" + _TOT + r"(\d{1,2})[./](\d{1,2})[./](\d{2,4})(?![\d])")),
     # 18 > 21.06.2027
@@ -846,7 +848,7 @@ FEST_PATRONEN = [
     # 19.06.2027 (één dag)
     ("numj", re.compile(r"(?<![\d./])(\d{1,2})[./](\d{1,2})[./](20\d\d)(?![\d])")),
 ]
-_GEEN_FESTIVALDATUM = re.compile(r"(ticket|verkoop|vente|sale|presale|prévente|voorverkoop|inschrijv|deadline|"
+_GEEN_FESTIVALDATUM = re.compile(r"(ticketverkoop|combo|combi|tickets? (?:on sale|go on sale|en vente)|verkoop|vente|sale|presale|prévente|voorverkoop|inschrijv|deadline|"
                                  r"registr|aanmeld|candidat|call|submit|until|jusqu|t\.e\.m|vrijwillig|bénévol|volunteer|"
                                  r"nieuwsbrief|newsletter|published|gepubliceerd|publié|update|copyright|©)", re.I)
 
@@ -857,6 +859,15 @@ def _maak_dag(dag, maand, jaar, vandaag):
         return _jaar_kiezen(int(dag), int(maand), jaar, vandaag)
     except (KeyError, ValueError, TypeError):
         return None
+
+
+_WEEKDAG = {}
+for _i, _w in enumerate(["maandag ma mon monday lundi lun montag", "dinsdag di tue tues tuesday mardi mar dienstag",
+                         "woensdag wo wed wednesday mercredi mer mittwoch", "donderdag do thu thur thurs thursday jeudi jeu donnerstag",
+                         "vrijdag vr fri friday vendredi ven freitag", "zaterdag za sat saturday samedi sam samstag",
+                         "zondag zo sun sunday dimanche dim sonntag"]):
+    for _x in _w.split():
+        _WEEKDAG[_x] = _i
 
 
 def festival_dagen(teksten, vandaag):
@@ -874,6 +885,9 @@ def festival_dagen(teksten, vandaag):
                 elif soort == "ddm":
                     laatste = re.findall(r"\d{1,2}", g[1])[-1]
                     a, b = _maak_dag(g[0], g[2], g[3], vandaag), _maak_dag(laatste, g[2], g[3], vandaag)
+                elif soort == "mdl":
+                    laatste = re.findall(r"\d{1,2}", g[2])[-1]
+                    a, b = _maak_dag(g[1], g[0], g[3], vandaag), _maak_dag(laatste, g[0], g[3], vandaag)
                 elif soort == "mdd":
                     a, b = _maak_dag(g[1], g[0], g[3], vandaag), _maak_dag(g[2], g[0], g[3], vandaag)
                 elif soort == "num":
@@ -901,10 +915,14 @@ def festival_dagen(teksten, vandaag):
                     a = a.replace(year=a.year - 1)  # 30 dec - 2 jan
                 if not (0 <= (b - a).days <= 21) or b < v or a > v + timedelta(days=430):
                     continue
+                wd = re.search(r"([a-zé]+)\.?\s*$", tekst_[max(0, m.start() - 12):m.start()], re.I)
+                wd = _WEEKDAG.get(wd.group(1).lower()) if wd else None
+                if wd is not None and wd != a.weekday():
+                    continue  # 'vr 17 jul' terwijl 17 juli dat jaar geen vrijdag is: een oude kalender
                 ervoor = re.split(r"[.!?|\n•·]\s", tekst_[max(0, m.start() - 45):m.start()])[-1]
                 if _GEEN_FESTIVALDATUM.search(ervoor):
                     continue
-                score = gewicht * (2 if a != b else 1) * (1.5 if soort in ("dmdm", "ddm", "mdd", "num", "dnum") else 1)
+                score = gewicht * (2 if a != b else 1) * (1.5 if soort in ("dmdm", "ddm", "mdd", "mdl", "num", "dnum") else 1)
                 stukken.append([a, b, m.start(), m.end(), score, gewicht])
         # '30-31 juillet & 1 août' -> twee stukken die aansluiten: samenvoegen
         stukken.sort(key=lambda x: (x[2], -x[3]))
@@ -928,7 +946,11 @@ def festival_dagen(teksten, vandaag):
     kandidaten = {k: v for k, v in kandidaten.items() if k[0] != k[1] or v[0] >= 2 or v[2] >= 3}
     if not kandidaten:
         return None
-    (a, b), _ = max(kandidaten.items(), key=lambda x: (x[1][0], -x[1][1]))
+    # een periode (meerdere dagen) gaat voor op losse dagen: dat zijn vaak gewone concerten op dezelfde site
+    (a, b), (score, _, _) = max(kandidaten.items(), key=lambda x: (x[0][0] != x[0][1], x[1][0], -x[1][1]))
+    los = max(((k, v) for k, v in kandidaten.items() if k[0] == k[1]), key=lambda x: x[1][0], default=None)
+    if a != b and los and los[1][0] >= 2 * score:
+        a, b = los[0]  # één dag die veel vaker genoemd wordt dan de periode (bv. 'zaterdag 15 mei' vs een combi-ticket)
     return str(a), str(b)
 
 
@@ -941,9 +963,10 @@ def festival_teksten(paginas):
         for m in re.finditer(r"<title[^>]*>(.*?)</title>|<meta[^>]+(?:name|property)=[\"'](?:description|og:title|og:description)[\"'][^>]*content=[\"']([^\"']*)", p, re.S | re.I):
             uit.append((html.unescape(m.group(1) or m.group(2) or ""), 4))
         for m in re.finditer(r"<h1[^>]*>(.*?)</h1>", p, re.S | re.I):
-            uit.append((tekst(m.group(1)), 3))
+            uit.append((re.sub(r"\s+", " ", tekst(TAG_RE.sub(" ", m.group(1)))), 3))
         zichtbaar = re.sub(r"<script.*?</script>|<style.*?</style>|<noscript.*?</noscript>", " ", p, flags=re.S | re.I)
-        uit.append((tekst(zichtbaar)[:60000], 1))
+        # tags worden spaties: '<b>27</b><b>30 JUL</b>' mag geen '2730 JUL' worden
+        uit.append((re.sub(r"\s+", " ", tekst(TAG_RE.sub(" ", zichtbaar)))[:60000], 1))
     return uit
 
 
@@ -956,29 +979,103 @@ MEER_NAMEN = re.compile(r"(more (names|artists|acts) (to come|soon|will be)|more
 
 
 FESTIVAL_NAMEN = {}  # festivalnaam -> namen van de line-up-pagina (zonder dag)
-_LINEUP_LINK = re.compile(r"(line-?up|artists?|artistes?|artiesten|bands?|acts?|programma|programmation|affiche)", re.I)
+_LINEUP_LINK = re.compile(r"(line-?up|artists?|artistes?|artiesten|(?<![a-z])bands?(?![a-z])|(?<![a-z])acts?(?![a-z])|programma|programmation|affiche)", re.I)
 _ACT_PAD = re.compile(r"^(bands?|artists?|artistes?|artiesten|acts?|line-?up|lineup|artiste|groupes?)$", re.I)
 _PODIUM = re.compile(r"^(main ?stage|stage|podium|scène|scene|tent|club|marquee|the (barn|slope|lake|hall)|"
                      r"(\w+ )?(stage|podium|tent|scène))$", re.I)
-_GEEN_NAAM = re.compile(r"^(line-?up|a-?z|alfabetisch|alphab|overzicht|overview|tickets?|info|nl|fr|en|de|meer|more|plus|"
+_DAGWOORD = (r"maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag|lundi|mardi|mercredi|jeudi|vendredi|samedi|"
+            r"dimanche|monday|tuesday|wednesday|thursday|friday|saturday|sunday|montag|dienstag|mittwoch|donnerstag|"
+            r"freitag|samstag|sonntag|ma|di|wo|do|vr|za|zo|lun|mar|mer|jeu|ven|sam|dim|mon|tue|wed|thu|fri|sat|sun")
+_DAG_SLUG = re.compile(rf"^((dag|day|jour|tag)-?\d|{_DAGWOORD})(-\d+)?$", re.I)
+_GEEN_NAAM = re.compile(r"^(line-?up|a[- ]?z|alfabetisch|alphab\w*|overzicht|overview|tickets?|info|nl|fr|en|de|meer|more|plus|"
                         r"lees meer|read more|lire la suite|bekijk|voir|programma|programme|poster|timetable|tijdschema|"
-                        r"vrijdag|zaterdag|zondag|donderdag|friday|saturday|sunday|thursday|vendredi|samedi|dimanche)$", re.I)
+                        r"lijst|list|liste|first time|by country|per land|par pays|bands|artists|artistes|artiesten|"
+                        r"nieuw|new|nouveau|all|alle|tous|toutes|jour précédent|jour suivant|vorige dag|volgende dag|"
+                        r"previous day|next day|filter|filters|zoek|search|rechercher|just announced|new!?|nieuw!?|sold out|uitverkocht|complet|" + _DAGWOORD + r")\.?$", re.I)
+
+
+def _naam_uit_slug(slug):
+    slug = re.sub(r"[-_]+", " ", urllib.parse.unquote(slug)).strip()
+    if not slug or re.fullmatch(r"[\d ]+", slug) or _DAG_SLUG.match(slug.replace(" ", "-")):
+        return ""
+    return " ".join(w if w.isupper() else w.capitalize() for w in slug.split())
+
+
+def _jsonld_artiesten(p, jaar):
+    """Namen uit JSON-LD: een Event van dit jaar met een lijst 'performer'."""
+    uit = []
+
+    def loop(x):
+        if isinstance(x, list):
+            for y in x:
+                loop(y)
+        elif isinstance(x, dict):
+            if "performer" in x and str(x.get("startDate", jaar))[:4] == jaar:
+                perf = x["performer"] if isinstance(x["performer"], list) else [x["performer"]]
+                for q in perf:
+                    naam = q.get("name") if isinstance(q, dict) else q
+                    if isinstance(naam, str) and naam.strip():
+                        uit.append(html.unescape(naam.strip()))
+            for y in x.values():
+                if isinstance(y, (list, dict)):
+                    loop(y)
+
+    for blok in re.findall(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", p, re.S | re.I):
+        try:
+            loop(json.loads(blok))
+        except ValueError:
+            continue
+    return uit
+
+
+def _kop_met_datum(p, dagen):
+    """Koppen (h2-h5) die meteen gevolgd worden door een dag van deze editie ('Samedi 3 juillet')."""
+    eerste, laatste = date.fromisoformat(dagen[0]), date.fromisoformat(dagen[1])
+    if (laatste - eerste).days > 21:
+        return []
+    uit = []
+    for m in re.finditer(r"<h([2-5])[^>]*>(.*?)</h\1>", p, re.S | re.I):
+        na = tekst(TAG_RE.sub(" ", p[m.end():m.end() + 400]))
+        d = re.search(rf"\b(\d{{1,2}})(?:er|e)?\s+({_MND})\b", na, re.I)
+        if not d or d.start() > 60:
+            continue
+        dag = _maak_dag(d.group(1), d.group(2), str(eerste.year), str(eerste))
+        if dag and eerste <= dag <= laatste:
+            naam = re.sub(r"\s+", " ", tekst(TAG_RE.sub(" ", m.group(2)))).strip()
+            if not re.search(rf"20\d\d|\d\s*({_MND})\b", naam, re.I):  # geen kop met de festivaldata zelf
+                uit.append(naam)
+    return uit if len(uit) >= 3 else []
 
 
 def festival_namen(start, website, dagen, haal_functie):
-    """Artiesten van de line-up-pagina (kaartjes met een link naar /bands/naam, /artists/naam ...)."""
+    """Artiesten van de line-up-pagina's (kaartjes met een link naar /bands/naam, /artists/naam ...).
+    Dagpagina's (/line-up/mercredi, /line-up/day-1) worden ook gelezen."""
     jaar = dagen[0][:4]
-    paginas = [(website, start)]
-    for u, lt in links(start, website):
+    te_lezen = [(website, start)]
+    gezien = {website}
+
+    def bijvoegen(u):
         pad = urllib.parse.urlsplit(u).path
-        if re.search(r"20\d\d", pad) and jaar not in pad:
-            continue  # bv. /programma/sfinks-mixed-2026/: een vorige editie
-        if _LINEUP_LINK.search(pad + " " + lt) and u not in [x for x, _ in paginas]:
-            paginas.append((u, None))
-        if len(paginas) >= 4:
+        if u in gezien or len(te_lezen) >= 9 or (re.search(r"20\d\d", pad) and jaar not in pad):
+            return  # al bekend, genoeg, of bv. /programma/sfinks-mixed-2026/ (vorige editie)
+        gezien.add(u)
+        te_lezen.append((u, None))
+
+    for u, lt in links(start, website):
+        if re.search(r"20\d\d", lt) and jaar not in lt:
+            continue  # 'line-up 2026': de vorige editie
+        if _LINEUP_LINK.search(urllib.parse.urlsplit(u).path + " " + lt):
+            delen = urllib.parse.urlsplit(u).path.strip("/").split("/")
+            if len(delen) >= 2 and _ACT_PAD.match(delen[-2]) and not _DAG_SLUG.match(delen[-1]):
+                continue  # een artiestenpagina, geen lijst
+            bijvoegen(u)
+        if len(te_lezen) >= 4:
             break
-    beste = []
-    for u, p in paginas:
+    namen = []
+    i = 0
+    while i < len(te_lezen):
+        u, p = te_lezen[i]
+        i += 1
         p = p if p is not None else haal_functie(u)
         if not p:
             continue
@@ -989,30 +1086,41 @@ def festival_namen(start, website, dagen, haal_functie):
         t = tekst(p)
         if t.count(str(int(jaar) - 1)) >= 5 and jaar not in t:
             continue  # pagina over de vorige editie (bv. 'Les artistes' vol met 2026)
-        namen = []
+        if u != website and _LINEUP_LINK.search(urllib.parse.urlsplit(u).path):
+            for naam in _kop_met_datum(p, dagen):  # kaartje zonder link: <h4>BEDRY</h4> <span>Samedi 3 juillet</span>
+                if 2 <= len(naam) <= 50 and not _GEEN_NAAM.match(naam) and norm(naam) not in {norm(x) for x in namen}:
+                    namen.append(naam)
+        for naam in _jsonld_artiesten(p, jaar):  # <script type="application/ld+json"> met "performer": [...]
+            if 2 <= len(naam) <= 50 and norm(naam) not in {norm(x) for x in namen}:
+                namen.append(naam)
         for m in re.finditer(r"<a\s[^>]*?href\s*=\s*[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", p, re.S | re.I):
             href = urllib.parse.urljoin(u, html.unescape(m.group(1)))
             delen = urllib.parse.urlsplit(href).path.strip("/").split("/")
             if _domein(href) != _domein(u) or len(delen) < 2 or not _ACT_PAD.match(delen[-2]):
+                continue
+            if _DAG_SLUG.match(delen[-1]):
+                bijvoegen(href.split("?")[0])  # dagpagina: straks ook lezen
                 continue
             binnen = m.group(2)
             if re.search(r"\b20\d\d\b", tekst(binnen)) and jaar not in tekst(binnen):
                 continue  # kaartje van een vorige editie
             kop = re.search(r"<h[1-6][^>]*>(.*?)</h[1-6]>", binnen, re.S | re.I)
             if kop:
-                naam = tekst(kop.group(1)).strip()
+                naam = tekst(TAG_RE.sub(" ", kop.group(1))).strip()
             else:  # geen kop: het eerste stukje tekst dat geen podium, dag of uur is
                 stukjes = [tekst(x).strip() for x in re.split(r"<[^>]+>", binnen)]
-                stukjes = [x for x in stukjes if x and not _GEEN_NAAM.match(x) and not _PODIUM.search(x)
+                stukjes = [x for x in stukjes if re.search(r"\w\w", x) and not _GEEN_NAAM.match(x) and not _PODIUM.search(x)
                            and not re.fullmatch(r"[\d\s:./h-]+", x)]
                 naam = stukjes[0] if stukjes else ""
+            if not naam:  # alleen een foto: de alt-tekst, anders het adres (/lineup/kill-your-idols)
+                alt = re.search(r'<img[^>]+alt="([^"]{2,60})"', binnen)
+                naam = html.unescape(alt.group(1)).strip() if alt else _naam_uit_slug(delen[-1])
+            naam = re.sub(r"\s+", " ", naam)
             naam = re.sub(r"\s*\((?:[A-Z]{2,3}|[A-Z]{2}/[A-Z]{2})\)\s*$", "", naam)  # 'Ahab (DE)' -> 'Ahab'
-            if (2 <= len(naam) <= 50 and not _GEEN_NAAM.match(naam) and not re.search(r"\d{1,2}[./]\d{1,2}|\n", naam)
+            if (2 <= len(naam) <= 50 and not _GEEN_NAAM.match(naam) and not re.search(r"\d{1,2}[./]\d{1,2}", naam)
                     and norm(naam) not in {norm(x) for x in namen}):
                 namen.append(naam)
-        if len(namen) > len(beste):
-            beste = namen
-    return beste if len(beste) >= 2 else []
+    return namen if len(namen) >= 2 else []
 
 
 def festival_namen_toevoegen(alle, zalen):
@@ -1522,11 +1630,21 @@ def doorzoek_site(zaal, vandaag, tot, browser=False):
     website = _echte_site(start, website)
     if zaal["Type"] == "Festival":
         dagen = festival_dagen(festival_teksten([start]), vandaag)
+        if not dagen:  # niet op de homepage: kijk op de pagina's tickets, info, line-up
+            extra = []
+            for u, lt in links(start, website):
+                if re.search(r"(ticket|info|praktisch|pratique|practical|line-?up|festival|editie|edition)", urllib.parse.urlsplit(u).path + " " + lt, re.I) and u not in extra:
+                    extra.append(u)
+            # nieuwsberichten over de volgende editie ('/nieuws/ticketverkoop-voor-gmm-2027') eerst
+            jaar_nu = int(vandaag[:4])
+            extra.sort(key=lambda u: not any(int(j) > jaar_nu for j in re.findall(r"20\d\d", urllib.parse.urlsplit(u).path)))
+            extra = extra[:4]
+            dagen = festival_dagen(festival_teksten([start] + [lijst_haal(u) for u in extra]), vandaag)
         if dagen:
             FESTIVAL_DATA[zaal["Name"]] = dagen
         if MEER_NAMEN.search(tekst(start)):
             FESTIVAL_MEER.add(zaal["Name"])
-        if dagen:
+        if dagen and _domein(website) not in GEDEELDE_DOMEINEN:
             namen = festival_namen(start, website, dagen, lijst_haal)
             if namen:
                 FESTIVAL_NAMEN[zaal["Name"]] = namen
@@ -2442,9 +2560,19 @@ def lees_sleutels():
         return {k: v for k, v in json.load(f).items() if isinstance(v, str)}
 
 
+GEDEELDE_DOMEINEN = set()  # sites van een zaal die ook een festival organiseert (botanique.be): geen line-up raden
+
+
 def lees_zalen():
     with open(os.path.join(MAP, "zalen.csv"), encoding="utf-8-sig") as f:
-        return [r for r in csv.DictReader(f) if r.get("Name")]
+        zalen = [r for r in csv.DictReader(f) if r.get("Name")]
+    soort = {}
+    for z in zalen:
+        if z.get("Website"):
+            w = z["Website"] if z["Website"].startswith("http") else "https://" + z["Website"]
+            soort.setdefault(_domein(w), set()).add(z["Type"] == "Festival")
+    GEDEELDE_DOMEINEN.update(d for d, s in soort.items() if len(s) == 2)
+    return zalen
 
 
 BEWAAR_DAGEN = 7  # zo lang tonen we de laatst gevonden concerten van een site die tijdelijk niets geeft
