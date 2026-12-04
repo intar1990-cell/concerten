@@ -1441,6 +1441,7 @@ def _zonder_paginanummer(u):
 
 def volgende_paginas(pagina, url):
     """De andere pagina's van dezelfde agenda: '?page=2' ... '?page=22' of '/page/2/'."""
+    url = EINDADRES.get(url, url)  # /agenda dat doorstuurt naar /nl/agenda: de links gaan uit van /nl/agenda
     basis = _zonder_paginanummer(url)
     sjablonen = {}
     for u, _ in links(pagina, url):
@@ -1452,7 +1453,8 @@ def volgende_paginas(pagina, url):
     hoogste = max(sjablonen)
     sjabloon = sjablonen[hoogste]
     uit = []
-    for n in range(2, min(hoogste, MAX_AGENDAPAGINAS) + 1):
+    begin = 1 if 0 in sjablonen else 2  # Drupal telt vanaf 0: ?page=0 is de eerste pagina, ?page=1 de tweede
+    for n in range(begin, min(hoogste, MAX_AGENDAPAGINAS) + 1):
         u = sjablonen.get(n)
         if not u:
             if PAGINA_QUERY.search(sjabloon):

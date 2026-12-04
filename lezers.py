@@ -124,14 +124,53 @@ def openmusic(C, zaal, vandaag, tot):
     return uit
 
 
+# --------------------------------------------------------------------------
+# Jazz Station: de lijst via WordPress (wp-json/wp/v2/event), de datum van de pagina van elk concert
+# --------------------------------------------------------------------------
+def jazzstation(C, zaal, vandaag, tot):
+    import json
+    uit, links = [], []
+    for pagina_nr in (1, 2):
+        t = C.haal(f"https://club.jazzstation.be/wp-json/wp/v2/event?per_page=100&page={pagina_nr}&orderby=date&order=desc")
+        try:
+            lijst = json.loads(t or "[]")
+        except ValueError:
+            break
+        if not isinstance(lijst, list) or not lijst:
+            break
+        links += [(e.get("link"), (e.get("title") or {}).get("rendered", "")) for e in lijst
+                  if e.get("link") and (e.get("modified") or "") >= str(date.fromisoformat(vandaag) - timedelta(days=240))]
+    gezien = set()
+    for url, titel in links[:220]:
+        if re.search(r"jazzstation\.be/(nl|en)/", url) or schoon(titel) in gezien:
+            continue  # vertalingen van hetzelfde concert
+        gezien.add(schoon(titel))
+        p = C.haal(url) or ""
+        m = re.search(r'class="event-date">(.*?)</div>\s*</div>', p, re.S)
+        if not m:
+            continue
+        stuk = schoon(m.group(1))  # 'sam 19 Déc 26 18:00 - 22:00'
+        d = C.zoek_datum(re.sub(r"\b(\d{1,2}) (\w+)\.? (\d{2})\b", r"\1 \2 20\3", stuk), vandaag)
+        if d and vandaag <= d <= tot:
+            uit.append(maak(C, zaal, titel, d, url, uur=C.zoek_uur(stuk)))
+    return uit
+
+
 LEZERS = {
+    "club.jazzstation.be": (jazzstation, False),
+    "jazzstation.be": (jazzstation, False),
     "bozar.be": (bozar, False),
     "hotclub.gent": (hotclub, False),
     "hotclubdegand.be": (hotclub, False),
     "openmusicjazzclub.be": (openmusic, False),
 }
 
-AGENDA = {}
+AGENDA = {
+    "kinkystar.com": ["https://www.kinkystar.com/nl"],
+    "themusicvillage.com": ["https://www.themusicvillage.com/nl/programma/aankomende-concerten"],
+    "surmars.be": ["https://surmars.be/programme"],
+    "hetentrepot.be": ["https://hetentrepot.be/agenda/"],
+}
 
 
 def lezer_voor(C, website):
