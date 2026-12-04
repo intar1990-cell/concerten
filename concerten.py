@@ -1805,6 +1805,97 @@ def uit_evenementen(d, is_festival, a, b):
 
 
 # --------------------------------------------------------------------------
+# visit.brussels: de officiële Brusselse agenda. De lijst van events staat in hun sitemap; elke
+# eventpagina bevat alle gegevens (data, zaal, prijzen). Hun API (verboden in robots.txt) gebruiken we niet.
+# We nemen alleen concerten in zalen die we zelf nog niet lezen, zodat er niets dubbel komt.
+# --------------------------------------------------------------------------
+VB_CACHE = "visitbrussels_cache.json"
+VB_MAX_NIEUW = 500  # zoveel eventpagina's per nacht maximaal opnieuw ophalen
+VB_CONCERT = 1      # hoofdcategorie 'Concert'
+
+
+def _vb_lees(pagina):
+    m = re.search(r':event="([^"]+)"', pagina or "")
+    if not m:
+        return None
+    try:
+        e = json.loads(html.unescape(m.group(1)))
+    except ValueError:
+        return None
+    if ((e.get("categories") or {}).get("main") or {}).get("id") != VB_CONCERT or e.get("is_canceled"):
+        return {"concert": False}
+    tr = e.get("translations") or {}
+    t = tr.get("nl") or tr.get("fr") or tr.get("en") or {}
+    plaats = e.get("place") or {}
+    ptr = (plaats.get("translations") or {})
+    p = ptr.get("nl") or ptr.get("fr") or ptr.get("en") or {}
+    prijzen = [x.get("value") for x in e.get("prices") or [] if isinstance(x.get("value"), (int, float))]
+    momenten = [(d.get("day"), (d.get("start") or "")[:5] or None, bool(d.get("is_soldout")))
+                for d in e.get("dates") or [] if d.get("day") and not d.get("is_canceled")]
+    return {"concert": True, "titel": t.get("name") or "", "website": t.get("website") or "",
+            "zaal": p.get("name") or "", "zaal_website": p.get("website") or "",
+            "stad": p.get("address_city") or p.get("city") or "Brussel",
+            "postcode": str(p.get("address_zip") or p.get("zip") or p.get("address_postcode") or ""),
+            "prijzen": prijzen, "gratis": bool(e.get("is_free")), "momenten": momenten[:40]}
+
+
+def visitbrussels(vandaag, tot, zalen):
+    pad = os.path.join(MAP, VB_CACHE)
+    try:
+        with open(pad, encoding="utf-8") as f:
+            cache = json.load(f)
+    except (OSError, ValueError):
+        cache = {}
+    kaart = haal("https://www.visit.brussels/nl/sitemap.0.xml") or ""
+    grens = str(vandaag - timedelta(days=150))
+    links = [(u, d) for u, d in re.findall(r"<loc>([^<]*/event-details?\.[^<]*)</loc>\s*<lastmod>([^<]+)", kaart)
+             if d[:10] >= grens]
+    nieuw = 0
+    for u, d in links:
+        if cache.get(u, {}).get("lastmod") == d:
+            continue
+        if nieuw >= VB_MAX_NIEUW:
+            break  # de rest volgende nacht
+        nieuw += 1
+        cache[u] = {"lastmod": d, "ev": _vb_lees(haal(u))}
+    geldig = {u for u, _ in links}
+    cache = {u: c for u, c in cache.items() if u in geldig}
+    try:
+        with open(pad, "w", encoding="utf-8") as f:
+            json.dump(cache, f, ensure_ascii=False)
+    except OSError:
+        pass
+    # zalen die we vannacht zelf gelezen hebben: herkennen aan hun website of hun naam
+    eigen_dom = {_domein(z["Website"] if z["Website"].startswith("http") else "https://" + z["Website"])
+                 for z in zalen if z.get("Website", "").strip()}
+    eigen_naam = {norm(re.sub(r"\(.*?\)", "", n)) for z in zalen for n in z["Name"].split("/")} - {""}
+
+    def al_gekend(ev):
+        for w in (ev["zaal_website"], ev["website"]):
+            if w and _domein(w if w.startswith("http") else "https://" + w) in eigen_dom:
+                return True
+        zn = norm(ev["zaal"])
+        return any(len(n) > 3 and (n == zn or zn.startswith(n + " ") or n in zn.split(" - ")) for n in eigen_naam)
+
+    uit = []
+    for u, c in cache.items():
+        ev = c.get("ev") or {}
+        if not ev.get("concert") or not ev.get("titel") or al_gekend(ev):
+            continue
+        prijzen = ev["prijzen"] or ([0.0] if ev["gratis"] else [])
+        for dag, uur, vol in ev["momenten"]:
+            if not (str(vandaag) <= dag <= str(tot)):
+                continue
+            uit.append({"titel": tekst(ev["titel"]), "datum": dag, "einde": None, "uur": uur,
+                        "zaal": ev["zaal"] or "Brussel", "stad": ev["stad"], "postcode": ev["postcode"],
+                        "prijs_min": min(prijzen) if prijzen else None, "prijs_max": max(prijzen) if prijzen else None,
+                        "uitverkocht": vol, "url": ev["website"] or u, "ticket_url": "",
+                        "artiesten": artiesten_uit_titel(tekst(ev["titel"])), "festival": False,
+                        "bron": "visit.brussels", "geschat": False, "muziek": True})
+    return uit, nieuw, len(links)
+
+
+# --------------------------------------------------------------------------
 # Samenvoegen, nabijheid, bekendheid
 # --------------------------------------------------------------------------
 def norm(s):
@@ -2380,6 +2471,14 @@ def main():
     else:
         print("     UiTdatabank overgeslagen (geen client-id: secret UITDATABANK_CLIENT_ID of sleutels.json)")
 
+    try:
+        gelukt = {n for n, st in statussen.items() if re.match(r"\d+ gevonden", st)}
+        vb, opgehaald, totaal = visitbrussels(vandaag, tot, [z for z in zalen if z["Name"] in gelukt])
+        print(f"     visit.brussels: {len(vb)} concerten in andere zalen ({opgehaald} van {totaal} eventpagina's opnieuw gelezen)")
+        rapport.append(f"[visit.brussels]: {len(vb)} concerten in zalen die we nog niet lazen")
+        alle.extend(vb)
+    except Exception as e:
+        print(f"     visit.brussels mislukt ({type(e).__name__}: {e})")
     alle = festival_namen_toevoegen(alle, zalen)
     alle = ontdubbel(alle)
     print(f"3/4  {len(alle)} concerten en festivals na ontdubbelen")
