@@ -35,13 +35,14 @@ jobs:
         env:
           TZ: Europe/Brussels
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          UITDATABANK_CLIENT_ID: ${{ secrets.UITDATABANK_CLIENT_ID }}
         run: python -u concerten.py
       - name: Resultaat bewaren
         if: always()
         run: |
           git config user.name "concerten-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.js rapport.txt bekendheid_cache.json 2>/dev/null || true
+          git add data.js rapport.txt bekendheid_cache.json laatst_gevonden.json 2>/dev/null || true
           git diff --cached --quiet || git commit -m "Concerten bijgewerkt $(date +%F)"
           git pull --rebase -X theirs origin main || true
           git push

@@ -156,7 +156,33 @@ def jazzstation(C, zaal, vandaag, tot):
     return uit
 
 
+# --------------------------------------------------------------------------
+# Beursschouwburg: de lijst 'music', daarna de datum(s) van elke pagina (zonder de voorbije)
+# --------------------------------------------------------------------------
+def beursschouwburg(C, zaal, vandaag, tot):
+    basis = "https://www.beursschouwburg.be/en/"
+    links = []
+    for n in (0, 1):
+        p = C.haal(f"{basis}?page={n}&q=&discipline=music") or ""
+        links += [u for u, _ in C.links(p, basis) if "/events/" in u and u not in links]
+    uit, gezien = [], set()
+    for u in links[:60]:
+        p = C.haal(u) or ""
+        titel = re.search(r'<meta property="og:title" content="([^"]+)"', p) or re.search(r"<h1[^>]*>(.*?)</h1>", p, re.S)
+        if not titel:
+            continue
+        titel = re.sub(r"\s*[|–-]\s*Beursschouwburg\s*$", "", schoon(titel.group(1)))
+        for klasse, wanneer in re.findall(r'<span class="([^"]*)">\s*<div[^>]*>\s*<span class="date[^"]*">\s*([^<]+?)\s*</span>', p):
+            d = C.zoek_datum(schoon(wanneer), vandaag)
+            if "passed" in klasse or not d or not (vandaag <= d <= tot) or (u, d) in gezien:
+                continue
+            gezien.add((u, d))
+            uit.append(maak(C, zaal, titel, d, u))
+    return uit
+
+
 LEZERS = {
+    "beursschouwburg.be": (beursschouwburg, False),
     "club.jazzstation.be": (jazzstation, False),
     "jazzstation.be": (jazzstation, False),
     "bozar.be": (bozar, False),

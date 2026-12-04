@@ -177,7 +177,7 @@ def mag_ophalen(url):
 # schema.org-gegevens (JSON-LD) uit een pagina lezen
 # --------------------------------------------------------------------------
 LD_RE = re.compile(r"<script[^>]+type\s*=\s*[\"']application/ld\+json[\"'][^>]*>(.*?)</script>", re.S | re.I)
-LINK_RE = re.compile(r"<a\s[^>]*?href\s*=\s*[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.S | re.I)
+LINK_RE = re.compile(r"<a\s[^>]*?href\s*=\s*[\"']([^\"'#]+)(?:#[^\"']*)?[\"'][^>]*>(.*?)</a>", re.S | re.I)
 TAG_RE = re.compile(r"<[^>]+>")
 
 
@@ -1430,7 +1430,7 @@ def _echte_site(pagina, website):
     return website
 
 
-PAGINA_QUERY = re.compile(r"([?&](?:page|pagina|p|pg|paged)=)(\d+)", re.I)
+PAGINA_QUERY = re.compile(r"([?&](?:[a-z0-9]+_)?(?:page|pagina|p|pg|paged)=)(\d+)", re.I)
 PAGINA_PAD = re.compile(r"(/(?:page|pagina)/)(\d+)/?$", re.I)
 
 
@@ -1452,6 +1452,14 @@ def volgende_paginas(pagina, url):
         return []
     hoogste = max(sjablonen)
     sjabloon = sjablonen[hoogste]
+    # een keuzelijst 'ga naar pagina' (<select name="p54_page"> met <option>1..N</option>) kent het echte aantal
+    m = PAGINA_QUERY.search(sjabloon)
+    if m:
+        naam = m.group(1)[1:-1]
+        keuze = re.search(r'<select[^>]+name="%s"[^>]*>(.*?)</select>' % re.escape(naam), pagina, re.S)
+        if keuze:
+            nrs = [int(x) for x in re.findall(r'<option[^>]*value="(\d+)"', keuze.group(1))]
+            hoogste = max([hoogste] + nrs)
     uit = []
     begin = 1 if 0 in sjablonen else 2  # Drupal telt vanaf 0: ?page=0 is de eerste pagina, ?page=1 de tweede
     for n in range(begin, min(hoogste, MAX_AGENDAPAGINAS) + 1):
@@ -2127,6 +2135,10 @@ def browser_beschikbaar():
         return False
 
 
+MEER_KNOP = re.compile(r"^\s*(meer|toon meer|laad meer|meer laden|meer tonen|bekijk meer|load more|show more|see more|"
+                       r"view more|more|voir plus|afficher plus|charger plus|plus)(?!\s+(info|infos|d.infos?|details|détails|lezen|over|about))(\s+[\w'’-]+){0,3}\s*[+↓…]?\s*$", re.I)
+
+
 def haal_render(url):
     """De pagina zoals een browser ze toont (na JavaScript). Alleen vanuit de hoofdthread."""
     sleutel = "render:" + url
@@ -2152,12 +2164,16 @@ def haal_render(url):
             pagina.wait_for_load_state("networkidle", timeout=12000)
         except Exception:
             pass
-        for _ in range(4):  # naar beneden scrollen: sommige agenda's laden dan meer
-            pagina.mouse.wheel(0, 4000)
-            pagina.wait_for_timeout(700)
-        for _ in range(6):  # knoppen 'meer laden'
-            knop = pagina.locator("button, a").filter(
-                has_text=re.compile(r"^\s*(meer|toon meer|laad meer|load more|show more|voir plus|plus|more)\s*$", re.I)).first
+        hoogte = 0
+        for _ in range(12):  # naar beneden scrollen: sommige agenda's laden dan meer
+            pagina.mouse.wheel(0, 5000)
+            pagina.wait_for_timeout(900)
+            nieuw = pagina.evaluate("document.body.scrollHeight")
+            if nieuw == hoogte:
+                break
+            hoogte = nieuw
+        for _ in range(15):  # knoppen 'meer laden', 'toon meer voorstellingen', 'voir plus d'événements' ...
+            knop = pagina.locator("button, [role=button], a[href='#'], a:not([href])").filter(has_text=MEER_KNOP).first
             if knop.count() == 0 or not knop.is_visible():
                 break
             knop.click(timeout=3000)
@@ -2245,6 +2261,44 @@ def lees_zalen():
         return [r for r in csv.DictReader(f) if r.get("Name")]
 
 
+BEWAAR_DAGEN = 7  # zo lang tonen we de laatst gevonden concerten van een site die tijdelijk niets geeft
+
+
+def laatst_gevonden_aanvullen(alle, statussen, vandaag):
+    """Ligt een site vandaag plat (of geeft ze niets), maar vonden we de voorbije 7 dagen wel concerten?
+    Dan tonen we die nog, zodat ze niet even van de website verdwijnen. Bewaard in laatst_gevonden.json."""
+    pad = os.path.join(MAP, "laatst_gevonden.json")
+    try:
+        with open(pad, encoding="utf-8") as f:
+            bewaard = json.load(f)
+    except (OSError, ValueError):
+        bewaard = {}
+    v = str(vandaag)
+    per_site = {}
+    for e in alle:
+        per_site.setdefault(e.get("_herkomst"), []).append(e)
+    for naam, st in list(statussen.items()):
+        lijst = per_site.get(naam)
+        if lijst:
+            bewaard[naam] = {"run": v, "items": lijst}
+            continue
+        oud = bewaard.get(naam)
+        if not oud or (vandaag - date.fromisoformat(oud["run"])).days > BEWAAR_DAGEN:
+            continue
+        nog = [e for e in oud["items"] if e.get("datum", "") >= v]
+        if nog:
+            alle.extend(nog)
+            statussen[naam] = f"{st} — {len(nog)} concerten van {oud['run']} bewaard"
+    # wat ouder is dan een maand mag weg
+    bewaard = {n: b for n, b in bewaard.items() if (vandaag - date.fromisoformat(b["run"])).days <= 30}
+    try:
+        with open(pad, "w", encoding="utf-8") as f:
+            json.dump(bewaard, f, ensure_ascii=False, default=str)
+    except OSError:
+        pass
+    return alle
+
+
 def main():
     vandaag = date.today()
     tot = vandaag + timedelta(days=DAGEN_VOORUIT)
@@ -2280,9 +2334,16 @@ def main():
     def weinig(st):
         m = re.match(r"(\d+) gevonden", st)
         return st.startswith("geen gegevens") or (m and int(m.group(1)) <= 3)
-    leeg = [z for z, st in statussen.items() if weinig(st)]
+    laatste = {}
+    for e in alle:
+        h = e.get("_herkomst")
+        if h and e.get("datum", "") > laatste.get(h, ""):
+            laatste[h] = e["datum"]
+    grens = str(vandaag + timedelta(days=42))
+    kort = [n for n, d in laatste.items() if d < grens and per_naam.get(n, {}).get("Type") != "Festival"]
+    leeg = [z for z, st in statussen.items() if weinig(st)] + [n for n in kort if n in statussen and not weinig(statussen[n])]
     if leeg and browser_beschikbaar():
-        print(f"     browsermodus: {len(leeg)} lege of bijna lege sites opnieuw proberen in Chromium...")
+        print(f"     browsermodus: {len(leeg)} lege, bijna lege of te vroeg stoppende sites opnieuw proberen in Chromium...")
         for naam in leeg:
             z = per_naam[naam]
             try:
@@ -2297,6 +2358,7 @@ def main():
         sluit_browser()
     elif leeg:
         print("     browsermodus overgeslagen (Playwright niet geïnstalleerd)")
+    alle = laatst_gevonden_aanvullen(alle, statussen, vandaag)
     for naam, st in statussen.items():
         rapport.append(f"{naam}: {st}")
 
@@ -2309,13 +2371,14 @@ def main():
         alle.extend(tm)
     else:
         print("     Ticketmaster overgeslagen (geen sleutel)")
-    if sleutels.get("uitdatabank_client_id", "").strip():
-        ui = uitdatabank(sleutels["uitdatabank_client_id"].strip(), vandaag, tot)
+    uit_id = os.environ.get("UITDATABANK_CLIENT_ID", "").strip() or sleutels.get("uitdatabank_client_id", "").strip()
+    if uit_id:
+        ui = uitdatabank(uit_id, vandaag, tot)
         print(f"     UiTdatabank: {len(ui)}")
         rapport.append(f"[UiTdatabank]: {len(ui)} gevonden")
         alle.extend(ui)
     else:
-        print("     UiTdatabank overgeslagen (geen client-id in sleutels.json)")
+        print("     UiTdatabank overgeslagen (geen client-id: secret UITDATABANK_CLIENT_ID of sleutels.json)")
 
     alle = festival_namen_toevoegen(alle, zalen)
     alle = ontdubbel(alle)
