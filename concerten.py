@@ -1123,6 +1123,119 @@ def festival_namen(start, website, dagen, haal_functie):
     return namen if len(namen) >= 2 else []
 
 
+# --------------------------------------------------------------------------
+# festivalinfo.nl: per festival en per jaar een pagina met data, prijzen en bevestigde namen (schema.org).
+# Daarmee vullen we aan wat de eigen site van een festival (nog) niet toont: de data van de volgende
+# editie, de namen, en anders een schatting op basis van de vorige editie (zelfde weekend, 52 weken later)
+# en de prijs van de vorige editie. robots.txt laat dit toe (crawl-delay 1 seconde: die respecteren we).
+# --------------------------------------------------------------------------
+FI_CACHE = "festivalinfo_cache.json"
+FESTIVAL_GESCHAT = {}  # festivalnaam -> jaar van de vorige editie waarop de geschatte data gebaseerd zijn
+FESTIVAL_PRIJS = {}    # festivalnaam -> (min, max, jaar van de vorige editie of None)
+FESTIVAL_VORIG = {}    # festivalnaam -> (eerste, laatste dag) van de vorige editie
+_FI_RUIS = {"festival", "fest", "the", "de", "le", "la", "les"}
+
+
+def _fi_kern(naam):
+    return [w for w in _woorden(re.sub(r"\(.*?\)", "", naam)) if w not in _FI_RUIS]
+
+
+def _fi_lees(p):
+    """Gegevens van een festivalinfo-editiepagina: data, land, status, prijzen, namen."""
+    if not p:
+        return None
+    for blok in re.findall(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", p, re.S | re.I):
+        try:
+            d = json.loads(blok)
+        except ValueError:
+            continue
+        if not isinstance(d, dict) or d.get("@type") != "Festival":
+            continue
+        land = (((d.get("location") or {}).get("address") or {}).get("addressCountry") or "")
+        prijzen = []
+        for bedrag in re.findall(r'class="ticket_td3[^"]*">([^<]*)<', p):
+            prijzen += [float(x.replace(".", "").replace(",", ".")) for x in re.findall(r"\d[\d.]*,\d\d", bedrag)]
+        for o in d.get("offers") or []:
+            try:
+                prijzen.append(float(o.get("price")))
+            except (TypeError, ValueError):
+                pass
+        prijzen = [x for x in prijzen if x > 0]
+        return {"start": d.get("startDate", "")[:10], "einde": (d.get("endDate") or d.get("startDate") or "")[:10],
+                "land": land, "geannuleerd": "Cancelled" in (d.get("eventStatus") or ""),
+                "prijs": [min(prijzen), max(prijzen)] if prijzen else None,
+                "namen": [html.unescape(x.get("name", "")).strip() for x in d.get("performer") or []
+                          if isinstance(x, dict) and x.get("name")]}
+    return None
+
+
+def festivalinfo(zalen, vandaag):
+    """Vult FESTIVAL_DATA, FESTIVAL_NAMEN, FESTIVAL_GESCHAT en FESTIVAL_PRIJS aan. Geeft een korte samenvatting."""
+    pad = os.path.join(MAP, FI_CACHE)
+    try:
+        with open(pad, encoding="utf-8") as f:
+            cache = json.load(f)
+    except (OSError, ValueError):
+        cache = {}
+    kaart = haal("https://www.festivalinfo.nl/sitemaps/festival1.txt") or ""
+    per_kern = {}
+    for fid, slug, jaar in re.findall(r"https://www\.festivalinfo\.nl/festival/(\d+)/([^/\s<]+)/(\d{4})/", kaart):
+        kern = tuple(w for w in _woorden(slug.replace("-", " ")) if w not in _FI_RUIS)
+        per_kern.setdefault(kern, []).append((int(jaar), f"https://www.festivalinfo.nl/festival/{fid}/{slug}/{jaar}/"))
+    v = str(vandaag)
+    telling = {"data": 0, "geschat": 0, "namen": 0, "prijs": 0}
+    for z in zalen:
+        if z["Type"] != "Festival":
+            continue
+        naam = z["Name"]
+        edities = {}
+        for jaar, url in sorted(per_kern.get(tuple(_fi_kern(naam)), []), reverse=True):
+            if jaar < vandaag.year - 1 or jaar in edities:
+                continue
+            c = cache.get(url)
+            houdbaar = 60 if jaar < vandaag.year else 3  # oude edities veranderen niet meer
+            if not c or (date.fromisoformat(v) - date.fromisoformat(c["t"])).days >= houdbaar:
+                time.sleep(0.4)  # samen met de gewone wachttijd: minstens 1 seconde (crawl-delay)
+                c = {"t": v, "d": _fi_lees(haal(url))}
+                cache[url] = c
+            if c["d"] and c["d"]["land"] == "BE" and c["d"]["start"]:
+                edities[jaar] = c["d"]
+        if not edities:
+            continue
+        komend = [d for d in edities.values() if d["einde"] >= v and not d["geannuleerd"]]
+        voorbij = sorted([d for d in edities.values() if d["einde"] < v], key=lambda d: d["start"])
+        komend = min(komend, key=lambda d: d["start"]) if komend else None
+        vorig = voorbij[-1] if voorbij else None
+        if vorig:
+            FESTIVAL_VORIG[naam] = (vorig["start"], vorig["einde"])
+        if naam not in FESTIVAL_DATA:
+            if komend:
+                FESTIVAL_DATA[naam] = (max(komend["start"], v), komend["einde"])
+                telling["data"] += 1
+            elif vorig and not vorig["geannuleerd"] and int(vorig["start"][:4]) >= vandaag.year - 1:
+                a = date.fromisoformat(vorig["start"]) + timedelta(days=364)  # zelfde weekdag, een jaar later
+                b = date.fromisoformat(vorig["einde"]) + timedelta(days=364)
+                if b >= vandaag and (b - a).days <= 21:
+                    FESTIVAL_DATA[naam] = (str(max(a, vandaag)), str(b))
+                    FESTIVAL_GESCHAT[naam] = int(vorig["start"][:4])
+                    telling["geschat"] += 1
+        if naam in FESTIVAL_DATA and naam not in FESTIVAL_NAMEN and komend and len(komend["namen"]) >= 2 \
+                and komend["start"][:4] == FESTIVAL_DATA[naam][0][:4]:
+            FESTIVAL_NAMEN[naam] = komend["namen"]
+            telling["namen"] += 1
+        if komend and komend["prijs"]:
+            FESTIVAL_PRIJS[naam] = (komend["prijs"][0], komend["prijs"][1], None)
+            telling["prijs"] += 1
+        elif vorig and vorig["prijs"]:
+            FESTIVAL_PRIJS[naam] = (vorig["prijs"][0], vorig["prijs"][1], int(vorig["start"][:4]))
+            telling["prijs"] += 1
+    grens = str(date.fromisoformat(v) - timedelta(days=800))
+    cache = {u: c for u, c in cache.items() if c.get("t", "") >= grens}
+    with open(pad, "w", encoding="utf-8") as f:
+        json.dump(cache, f, ensure_ascii=False)
+    return telling
+
+
 def festival_namen_toevoegen(alle, zalen):
     """Vóór het opzoeken van bekendheid: de namen van de line-up-pagina als (tijdelijk) item, zodat ze
     ook foto, fans en genres krijgen."""
@@ -1148,6 +1261,18 @@ def festivals_aanvullen(alle, zalen, vandaag):
     for e in [e for e in alle if e.get("_lineup_zonder_dag")]:
         aangekondigd[e["_herkomst"]] = e["artiesten"]  # meerdaags festival: namen zonder dag
         alle.remove(e)
+    # een item van een festival ver buiten zijn festivaldagen (bv. een los concert in september): weg
+    def _buiten(e):
+        naam = e.get("_herkomst")
+        if not e.get("festival") or naam not in FESTIVAL_DATA or naam in FESTIVAL_GESCHAT:
+            return False
+        a, b = FESTIVAL_DATA[naam]
+        return not (str(date.fromisoformat(a) - timedelta(days=1)) <= e["datum"] <= str(date.fromisoformat(b) + timedelta(days=1)))
+    alle[:] = [e for e in alle if not _buiten(e)]
+    for naam in list(FESTIVAL_GESCHAT):  # de eigen site toont al iets op een andere datum: dan niet gokken
+        a, b = FESTIVAL_DATA[naam]
+        if any(e.get("festival") and e.get("_herkomst") == naam and not (a <= e["datum"] <= b) for e in alle):
+            del FESTIVAL_DATA[naam], FESTIVAL_GESCHAT[naam]
     for naam, (a, b) in FESTIVAL_DATA.items():
         z = per_naam.get(naam)
         if not z:
@@ -1174,6 +1299,15 @@ def festivals_aanvullen(alle, zalen, vandaag):
                      "_herkomst": naam}
                 alle.append(e)
             e["festival_dagen"] = [a, b]
+            if naam in FESTIVAL_GESCHAT:  # data nog niet aangekondigd: geschat op basis van de vorige editie
+                e["datum_geschat"] = FESTIVAL_GESCHAT[naam]
+                e["vorige_editie"] = list(FESTIVAL_VORIG.get(naam, ()))
+            if e.get("prijs_min") is None and naam in FESTIVAL_PRIJS:
+                e["prijs_min"], e["prijs_max"], jaar = FESTIVAL_PRIJS[naam]
+                if e["prijs_max"] == e["prijs_min"]:
+                    e["prijs_max"] = None
+                if jaar:
+                    e["prijs_jaar"] = jaar  # prijs van de vorige editie
             if aangekondigd.get(naam) and not e.get("artiesten"):
                 e["aangekondigd"] = aangekondigd[naam]
     grens = str(vandaag + timedelta(days=120))
@@ -2709,6 +2843,13 @@ def main():
         alle.extend(ob)
     except Exception as e:
         print(f"     out.be mislukt ({type(e).__name__}: {e})")
+    try:
+        fi = festivalinfo(zalen, vandaag)
+        print(f"     festivalinfo.nl: data voor {fi['data']} festivals, {fi['geschat']} geschat op basis van vorig jaar, "
+              f"namen voor {fi['namen']}, prijzen voor {fi['prijs']}")
+        rapport.append(f"[festivalinfo.nl]: data {fi['data']}, geschat {fi['geschat']}, namen {fi['namen']}, prijzen {fi['prijs']}")
+    except Exception as e:
+        print(f"     festivalinfo.nl mislukt ({type(e).__name__}: {e})")
     alle = festival_namen_toevoegen(alle, zalen)
     alle = ontdubbel(alle)
     print(f"3/4  {len(alle)} concerten en festivals na ontdubbelen")

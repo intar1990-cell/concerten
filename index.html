@@ -364,7 +364,7 @@ function festDagen(e, heel) {
 function kaart(e, dagModus, heelFestival) {
   const top = topArtiest(e), k = sleutel(e), mijn = st.mijn[k], d = afstand(e);
   const dagTekst = e.einde ? `${fmt(lees(e.datum), { day: "numeric", month: "short" })} – ${fmt(lees(e.einde), { day: "numeric", month: "short" })}` : fmt(lees(e.datum), { weekday: "short", day: "numeric", month: "short" });
-  const wanneer = [dagModus ? (e.einde ? dagTekst : "") : dagTekst, e.uur].filter(Boolean).join(" · ");
+  const wanneer = [dagModus ? (e.einde ? dagTekst : "") : (e.datum_geschat ? "± " : "") + dagTekst, e.uur].filter(Boolean).join(" · ");
   const tl = (e.titel || "").toLowerCase();
   const extra = e.festival ? [] : (e.artiesten || []).filter((a) => !tl.includes(a.naam.toLowerCase()));
   const titel = e.titel;
@@ -381,13 +381,14 @@ function kaart(e, dagModus, heelFestival) {
       <div class="tags">${e.festival ? '<span class="tag fest">festival</span>' : ""}${genresVan(e).map((g) => `<span class="tag">${esc(g)}</span>`).join("")}</div>
       <div class="plaats">${esc(plaats)}</div>
       ${festDagen(e, heelFestival)}
+      ${e.datum_geschat ? `<div class="lineup">Dates not announced yet · estimate based on the ${esc(String(e.datum_geschat))} edition${e.vorige_editie && e.vorige_editie.length ? ` (${esc(fmt(lees(e.vorige_editie[0]), { day: "numeric", month: "short" }))}${e.vorige_editie[1] !== e.vorige_editie[0] ? " – " + esc(fmt(lees(e.vorige_editie[1]), { day: "numeric", month: "short" })) : ""} ${esc(String(e.datum_geschat))})` : ""}</div>` : ""}
       ${e.lineup === "tba" ? '<div class="lineup">Line-up not announced yet</div>' : e.lineup === "more" ? '<div class="lineup">More names to come</div>' : ""}
       ${fans ? `<div class="fans">${fans}</div>` : ""}
       ${e.geschat ? '<div class="geschat">Read automatically from the venue’s listings: check date and price on the website</div>' : ""}
     </div>
     <div class="rechts">
       ${e.uitverkocht ? '<span class="badge">SOLD OUT</span>' : ""}
-      <div class="${p ? "prijs" : "prijs onb"}">${p ? esc(p) : "Price: see website"}</div>
+      <div class="${p ? "prijs" : "prijs onb"}">${p ? esc(p) : "Price: see website"}</div>${p && e.prijs_jaar ? `<div class="geschat">${esc(String(e.prijs_jaar))} price</div>` : ""}
       <div class="knoppen">
         <button class="knop${mijn && mijn.s === "ga" ? " aan" : ""}" data-mijn="ga" data-k="${esc(k)}" aria-pressed="${mijn && mijn.s === "ga"}">✓ Going</button>
         <button class="knop${mijn && mijn.s === "int" ? " aan" : ""}" data-mijn="int" data-k="${esc(k)}" aria-pressed="${mijn && mijn.s === "int"}">★ Interested</button>
