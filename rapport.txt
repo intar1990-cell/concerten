@@ -1,13 +1,13 @@
-Gemaakt: 2026-12-04 07:08
+Gemaakt: 2026-12-05 01:59
 
 30CC: 154 gevonden (via agendalezer, automatisch gelezen)
-4AD: 3 gevonden (via schema.org-gegevens)
+4AD: 4 gevonden (via schema.org-gegevens)
 AFAS Dome (ex-Sportpaleis): 19 gevonden (via schema.org-gegevens, browsermodus)
-AFF (Absolutely Free): 9 gevonden (via schema.org-gegevens)
+AFF (Absolutely Free): website niet bereikbaar: de site weigert met foutcode 522
 Absolutely Free Festival: zelfde website als AFF (Absolutely Free), al meegeteld daar
 Alcatraz Festival: 1 gevonden (via schema.org-gegevens)
 Alter Schlachthof: 51 gevonden (via agendalezer, automatisch gelezen)
-Ancienne Belgique (AB): 212 gevonden (via schema.org-gegevens)
+Ancienne Belgique (AB): 214 gevonden (via schema.org-gegevens)
 Antilliaanse Feesten: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Antwerp Metal Fest: 1 gevonden (via schema.org-gegevens)
 Arc-en-Musique: geen website in zalen.csv
@@ -20,12 +20,12 @@ Bastogne Summer Festival: 19 gevonden (via agendalezer, automatisch gelezen)
 Baudet'Stival: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Bear Rock & Electro: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Beauraing is not dead: 1 gevonden (via schema.org-gegevens)
-Beursschouwburg: 9 gevonden (via agendalezer, automatisch gelezen)
+Beursschouwburg: 7 gevonden (via eigen lezer)
 BlueBird Festival: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Bonnefooi: website niet bereikbaar: de site weigert met foutcode 503
 Boomtown: 62 gevonden (via agendalezer, automatisch gelezen, browsermodus)
-Botanique (incl. Rotonde, Orangerie): 32 gevonden (via agendalezer, automatisch gelezen)
-Bozar: 108 gevonden (via eigen lezer)
+Botanique (incl. Rotonde, Orangerie): 34 gevonden (via agendalezer, automatisch gelezen)
+Bozar: 106 gevonden (via eigen lezer)
 Brakrock Ecofest: website niet bereikbaar: de site weigert met foutcode 521
 Brass - Centre culturel de Forest: 1 gevonden (via schema.org-gegevens)
 Breekout: geen gegevens: geen agenda-pagina gevonden op de homepage
@@ -33,52 +33,52 @@ Brosella: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen 
 Brussels Jazz Weekend: 2 gevonden (via agendalezer, automatisch gelezen)
 Brussels Summer Festival (BSF): website niet bereikbaar: geen verbinding (TimeoutError)
 Bucolique Ferrières Festival: geen gegevens: de agenda wordt met JavaScript geladen
-Buda BXL: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
-C-Mine: 79 gevonden (via schema.org-gegevens)
-CC Belgica: 44 gevonden (via agendalezer, automatisch gelezen)
-CC De Grote Post: 69 gevonden (via schema.org-gegevens)
-CC De Werf: 95 gevonden (via schema.org-gegevens)
+Buda BXL: website niet bereikbaar: geen verbinding (gaierror)
+C-Mine: 82 gevonden (via schema.org-gegevens)
+CC Belgica: 45 gevonden (via agendalezer, automatisch gelezen)
+CC De Grote Post: 133 gevonden (via schema.org-gegevens)
+CC De Werf: 94 gevonden (via schema.org-gegevens)
 CC Strombeek: 7 gevonden (via agendalezer, automatisch gelezen)
-CCHA: 18 gevonden (via schema.org-gegevens)
+CCHA: 151 gevonden (via schema.org-gegevens)
 CORE Festival: geen website in zalen.csv
 Cactus Club (MaZ): 1 gevonden (via agendalezer, automatisch gelezen)
 Cactusfestival: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Café Central: 7 gevonden (via agendalezer, automatisch gelezen)
-Capitole Gent: 17 gevonden (via schema.org-gegevens, browsermodus)
+Capitole Gent: 18 gevonden (via schema.org-gegevens, browsermodus)
 Centre culturel René Magritte: 17 gevonden (via agendalezer, automatisch gelezen)
 Centre culturel de Chênée: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
-Charlatan: 14 gevonden (via schema.org-gegevens)
+Charlatan: 27 gevonden (via schema.org-gegevens)
 Cirque Royal / Koninklijk Circus: 47 gevonden (via schema.org-gegevens)
-Concertgebouw Brugge: 111 gevonden (via schema.org-gegevens)
+Concertgebouw Brugge: 120 gevonden (via schema.org-gegevens)
 Copacobana: geen gegevens: de agenda wordt met JavaScript geladen
 Couleur Café: geen gegevens: de agenda wordt met JavaScript geladen
-Couvy Rock Festival: geen gegevens: geen agenda-pagina gevonden op de homepage
+Couvy Rock Festival: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Crammerock: geen gegevens: de agenda wordt met JavaScript geladen
 De Casino: 59 gevonden (via agendalezer, automatisch gelezen)
 De Centrale: 23 gevonden (via agendalezer, automatisch gelezen)
-De Klap: 8 gevonden (via schema.org-gegevens)
+De Klap: 7 gevonden (via schema.org-gegevens)
 De Lux (MinC vzw): 6 gevonden (via agendalezer, automatisch gelezen)
-De Roma: 128 gevonden (via schema.org-gegevens)
-De Spil: 18 gevonden (via schema.org-gegevens)
-De Velinx: 75 gevonden (via agendalezer, automatisch gelezen)
-De Warande: 47 gevonden (via schema.org-gegevens)
-De Werf (jazz): 31 gevonden (via agendalezer, automatisch gelezen)
-De Werft: 20 gevonden (via schema.org-gegevens)
-De Zwerver: website niet bereikbaar: geen verbinding (NoneType)
-Democrazy / Muziekclub Wintercircus: 54 gevonden (via schema.org-gegevens, browsermodus)
+De Roma: 129 gevonden (via schema.org-gegevens)
+De Spil: 102 gevonden (via schema.org-gegevens)
+De Velinx: 85 gevonden (via agendalezer, automatisch gelezen)
+De Warande: 147 gevonden (via schema.org-gegevens)
+De Werf (jazz): 39 gevonden (via agendalezer, automatisch gelezen)
+De Werft: 101 gevonden (via schema.org-gegevens)
+De Zwerver: 19 gevonden (via agendalezer, automatisch gelezen, browsermodus)
+Democrazy / Muziekclub Wintercircus: 55 gevonden (via schema.org-gegevens, browsermodus)
 Desertfest Antwerp: 1 gevonden (via agendalezer, automatisch gelezen)
 Dimanches de Monsieur Sax: geen website in zalen.csv
 Dinant Jazz Festival: 4 gevonden (via schema.org-gegevens)
-Dour Festival: geen gegevens: geen agenda-pagina gevonden op de homepage
+Dour Festival: 6 gevonden (via schema.org-gegevens)
 Drift Festival: website niet bereikbaar: robots.txt van de site verbiedt automatisch ophalen
 Dunk!festival: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Durbuy Rock Festival: 1 gevonden (via agendalezer, automatisch gelezen)
-Eden - Centre culturel de Charleroi: website niet bereikbaar: geen verbinding (RemoteDisconnected)
+Eden - Centre culturel de Charleroi: geen gegevens: de agenda wordt met JavaScript geladen
 Espace Senghor: 7 gevonden (via agendalezer, automatisch gelezen)
 Esperanzah!: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Eupen Musik Marathon: geen gegevens: de agenda wordt met JavaScript geladen
 Feest in 't Park: geen website in zalen.csv
-Ferme du Biéreau: 45 gevonden (via schema.org-gegevens)
+Ferme du Biéreau: 44 gevonden (via schema.org-gegevens)
 Festival Dranouter: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Festival Musical de Namur: website niet bereikbaar: geen verbinding (ConnectionRefusedError)
 Festival Musical du Hainaut: geen website in zalen.csv
@@ -86,48 +86,48 @@ Festival Musiq3 (Brussels + BW): 1 gevonden (via agendalezer, automatisch geleze
 Festival de Stavelot: geen gegevens: de agenda wordt met JavaScript geladen
 Festival de l'Été Mosan: 17 gevonden (via agendalezer, automatisch gelezen)
 Festival van Vlaanderen Gent: 16 gevonden (via agendalezer, automatisch gelezen)
-Flagey: 45 gevonden (via schema.org-gegevens)
+Flagey: 167 gevonden (via schema.org-gegevens)
 Forest National / Vorst Nationaal: 4 gevonden (via schema.org-gegevens)
 Forum de Liège: 96 gevonden (via agendalezer, automatisch gelezen)
 FrancoFaune: 1 gevonden (via agendalezer, automatisch gelezen)
-Francofolies de Spa: website niet bereikbaar: geen verbinding (RemoteDisconnected)
+Francofolies de Spa: geen gegevens: de agenda wordt met JavaScript geladen
 Fête de la Musique (FWB): geen gegevens: geen agenda-pagina gevonden op de homepage
 Fête de la Musique Liège: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Gaume Jazz Festival: 5 gevonden (via agendalezer, automatisch gelezen)
 Genk On Stage: 4 gevonden (via agendalezer, automatisch gelezen)
 Gent Jazz: 13 gevonden (via agendalezer, automatisch gelezen)
-Gentse Feesten: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
+Gentse Feesten: 187 gevonden (via agendalezer, automatisch gelezen)
 Gooikoorts: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Graspop Metal Meeting: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Grensrock: geen gegevens: de agenda wordt met JavaScript geladen
 Halles de Schaerbeek: 1 gevonden (via schema.org-gegevens)
 Handelsbeurs Concertzaal: 65 gevonden (via agendalezer, automatisch gelezen)
-Het Bos: 16 gevonden (via agendalezer, automatisch gelezen)
-Het Depot: 68 gevonden (via agendalezer, automatisch gelezen)
-Het Entrepot: website niet bereikbaar: certificaatprobleem
-Het Perron: 49 gevonden (via agendalezer, automatisch gelezen)
+Het Bos: 18 gevonden (via agendalezer, automatisch gelezen)
+Het Depot: 96 gevonden (via agendalezer, automatisch gelezen)
+Het Entrepot: 9 gevonden (via agendalezer, automatisch gelezen)
+Het Perron: 57 gevonden (via agendalezer, automatisch gelezen)
 Horst Arts & Music: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Hot Club de Gand: 25 gevonden (via eigen lezer)
 ING Arena (formerly Palais 12): 11 gevonden (via agendalezer, automatisch gelezen)
 Ieperfest: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Insert Name / Rhâââ Lovely: geen website in zalen.csv
 Jazz Middelheim: geen gegevens: de agenda wordt met JavaScript geladen
-Jazz Station: 8 gevonden (via agendalezer, automatisch gelezen)
+Jazz Station: 12 gevonden (via eigen lezer)
 Jazz9: 3 gevonden (via agendalezer, automatisch gelezen)
 Kaaitheater: 59 gevonden (via schema.org-gegevens)
 Kavka: 76 gevonden (via agendalezer, automatisch gelezen)
-Kinky Star: 10 gevonden (via agendalezer, automatisch gelezen)
-Klarafestival: 181 gevonden (via agendalezer, automatisch gelezen)
+Kinky Star: 24 gevonden (via agendalezer, automatisch gelezen)
+Klarafestival: 191 gevonden (via agendalezer, automatisch gelezen)
 Kneistival: 14 gevonden (via agendalezer, automatisch gelezen)
 Koningin Elisabethzaal: 28 gevonden (via agendalezer, automatisch gelezen)
 Kultura (13 rue Roture): 8 gevonden (via agendalezer, automatisch gelezen)
 Kultuurkaffee (VUB): website niet bereikbaar: geen verbinding (TimeoutError)
-Kursaal Oostende: 87 gevonden (via schema.org-gegevens)
+Kursaal Oostende: 88 gevonden (via schema.org-gegevens)
 Kwa!: 3 gevonden (via agendalezer, automatisch gelezen, browsermodus)
 L'An Vert: 3 gevonden (via agendalezer, automatisch gelezen)
 L'Aquilone: 4 gevonden (via schema.org-gegevens)
 L'Archiduc: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
-L'Entrepôt: 15 gevonden (via agendalezer, automatisch gelezen)
+L'Entrepôt: 14 gevonden (via agendalezer, automatisch gelezen)
 LTBR by Lupulus: geen website in zalen.csv
 La Madeleine: 70 gevonden (via agendalezer, automatisch gelezen)
 La Maison du Jazz: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
@@ -145,39 +145,39 @@ Le Pop - Centre culturel de Braine-l'Alleud: 10 gevonden (via schema.org-gegeven
 Le Rideau Rouge: 26 gevonden (via schema.org-gegevens)
 Le Salon (Silly Concerts): 7 gevonden (via schema.org-gegevens)
 Le Vecteur: 1 gevonden (via agendalezer, automatisch gelezen)
-Leffingeleuren: zelfde website als De Zwerver, al meegeteld daar
+Leffingeleuren: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Les Aralunaires: 5 gevonden (via agendalezer, automatisch gelezen)
-Les Ardentes: 13 gevonden (via agendalezer, automatisch gelezen)
+Les Ardentes: 20 gevonden (via agendalezer, automatisch gelezen)
 Les Ateliers Claus: geen gegevens: de agenda wordt met JavaScript geladen
 Les Nuits Botanique: zelfde website als Botanique (incl. Rotonde, Orangerie), al meegeteld daar
 Les Solidarités: 3 gevonden (via agendalezer, automatisch gelezen)
 Listen Festival: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Live is Live: geen gegevens: geen agenda-pagina gevonden op de homepage
 Lokerse Feesten: 7 gevonden (via agendalezer, automatisch gelezen)
-Lotto Arena: 34 gevonden (via schema.org-gegevens, browsermodus)
-Lotto Mons Expo: 7 gevonden (via agendalezer, automatisch gelezen, browsermodus)
+Lotto Arena: 40 gevonden (via schema.org-gegevens, browsermodus)
+Lotto Mons Expo: 8 gevonden (via agendalezer, automatisch gelezen, browsermodus)
 MAfestival: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Maanrock: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Magasin 4: 5 gevonden (via agendalezer, automatisch gelezen)
 Mano Mundo: website niet bereikbaar: geen verbinding (SSLError)
-Mars - Mons arts de la scène: 9 gevonden (via agendalezer, automatisch gelezen)
+Mars - Mons arts de la scène: 11 gevonden (via agendalezer, automatisch gelezen)
 Micro Festival: 1 gevonden (via agendalezer, automatisch gelezen)
 Missy Sippy: geen gegevens: de agenda wordt met JavaScript geladen
 Moods!: geen website in zalen.csv
 Motown Concerts (CreaD): 3 gevonden (via iCal-agenda)
 Musique dans la Vallée: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
-Muziekcentrum De Bijloke: 12 gevonden (via schema.org-gegevens)
-Muziekcentrum Dranouter: 8 gevonden (via agendalezer, automatisch gelezen)
+Muziekcentrum De Bijloke: 88 gevonden (via schema.org-gegevens)
+Muziekcentrum Dranouter: 26 gevonden (via agendalezer, automatisch gelezen)
 Muziekodroom: website niet bereikbaar: de site weigert met foutcode 403 (weigert waarschijnlijk scripts)
 Muziekpublique (Théâtre Molière): 11 gevonden (via agendalezer, automatisch gelezen)
-N9: 19 gevonden (via schema.org-gegevens, browsermodus)
-Namur Concert Hall (Grand Manège): 56 gevonden (via agendalezer, automatisch gelezen)
+N9: 20 gevonden (via schema.org-gegevens, browsermodus)
+Namur Concert Hall (Grand Manège): 55 gevonden (via agendalezer, automatisch gelezen)
 Nijdrop: 4 gevonden (via agendalezer, automatisch gelezen)
 Nona: 76 gevonden (via schema.org-gegevens, browsermodus)
-OM (Wagon Torpille): 39 gevonden (via agendalezer, automatisch gelezen)
+OM (Wagon Torpille): 40 gevonden (via agendalezer, automatisch gelezen)
 Open Music Jazz Club: 2 gevonden (via eigen lezer)
 Ostend Beach: 1 gevonden (via agendalezer, automatisch gelezen)
-PBA - Palais des Beaux-Arts de Charleroi: 50 gevonden (via agendalezer, automatisch gelezen)
+PBA - Palais des Beaux-Arts de Charleroi: 51 gevonden (via agendalezer, automatisch gelezen)
 Paradise City: 116 gevonden (via agendalezer, automatisch gelezen)
 Paroles d'Humains: geen website in zalen.csv
 Plein Publiek: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
@@ -185,41 +185,41 @@ Polleur Summer Festival: geen website in zalen.csv
 Polé Polé: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Pukkelpop: geen gegevens: geen agenda-pagina gevonden op de homepage
 Recyclart: 6 gevonden (via schema.org-gegevens)
-Reflektor: 39 gevonden (via agendalezer, automatisch gelezen)
+Reflektor: 40 gevonden (via agendalezer, automatisch gelezen)
 Reggae Geel: geen gegevens: de agenda wordt met JavaScript geladen
 Rijvers Festival: 1 gevonden (via schema.org-gegevens)
 Rock Herk: 1 gevonden (via agendalezer, automatisch gelezen, browsermodus)
 Rock Werchter: 35 gevonden (via agendalezer, automatisch gelezen)
 Rock Zottegem: geen gegevens: de agenda wordt met JavaScript geladen
-Rockerill: 5 gevonden (via schema.org-gegevens)
-Ronquières Festival: 4 gevonden (via agendalezer, automatisch gelezen)
+Rockerill: 6 gevonden (via schema.org-gegevens)
+Ronquières Festival: 6 gevonden (via agendalezer, automatisch gelezen)
 Roots & Roses: 1 gevonden (via agendalezer, automatisch gelezen)
 Royal Juillet Musical de Saint-Hubert: geen website in zalen.csv
 STUK: 4 gevonden (via agendalezer, automatisch gelezen)
 Salle Philharmonique (OPRL): 42 gevonden (via schema.org-gegevens)
-Schouwburg Kortrijk: 9 gevonden (via schema.org-gegevens)
+Schouwburg Kortrijk: 163 gevonden (via schema.org-gegevens)
 Sfinks Mixed: 2 gevonden (via agendalezer, automatisch gelezen)
 Sonic City: 56 gevonden (via schema.org-gegevens)
 Sounds Jazz Club: zelfde website als Sounds Resist, al meegeteld daar
 Sounds Resist: 13 gevonden (via agendalezer, automatisch gelezen)
 Spirit of 66: 1 gevonden (via agendalezer, automatisch gelezen)
 Suikerrock: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
-Superconcerts / Super Fourchette: geen gegevens: geen agenda-pagina gevonden op de homepage
+Superconcerts / Super Fourchette: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 TW Classic: geen gegevens: de agenda wordt met JavaScript geladen
 Tempo Festival: geen website in zalen.csv
-The Music Village: 16 gevonden (via agendalezer, automatisch gelezen)
+The Music Village: 79 gevonden (via agendalezer, automatisch gelezen)
 Theater aan Zee (TAZ): geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Théâtre 140: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
-Tomorrowland: 1 gevonden (via agendalezer, automatisch gelezen)
-Toots Jazz Club: website niet bereikbaar: geen verbinding (SSLEOFError)
+Tomorrowland: 2 gevonden (via agendalezer, automatisch gelezen)
+Toots Jazz Club: 35 gevonden (via schema.org-gegevens)
 Travers Emotion: 2 gevonden (via agendalezer, automatisch gelezen)
-Trix: 93 gevonden (via schema.org-gegevens)
+Trix: 95 gevonden (via schema.org-gegevens)
 Trixxo Arena: 13 gevonden (via schema.org-gegevens, browsermodus)
-Uhoda Jazz à Liège: 13 gevonden (via agendalezer, automatisch gelezen)
+Uhoda Jazz à Liège: 17 gevonden (via agendalezer, automatisch gelezen)
 Un Peu: geen gegevens: de agenda wordt met JavaScript geladen
 Unisound BW: geen gegevens: geen agenda-pagina gevonden op de homepage
-VIERNULVIER (former Vooruit): 15 gevonden (via schema.org-gegevens)
-Vaartkapoen (VK): 25 gevonden (via agendalezer, automatisch gelezen)
+VIERNULVIER (former Vooruit): 134 gevonden (via schema.org-gegevens)
+Vaartkapoen (VK): 34 gevonden (via agendalezer, automatisch gelezen)
 Verdur Rock: website niet bereikbaar: geen verbinding (SSLError)
 W:Halll: 52 gevonden (via schema.org-gegevens)
 Wardin Rock: geen gegevens: geen agenda-pagina gevonden op de homepage
@@ -228,7 +228,7 @@ WeCanDance: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eige
 Werchter Boutique: 1 gevonden (via agendalezer, automatisch gelezen)
 Werchter Parklife: geen gegevens: de agenda wordt met JavaScript geladen
 Werkplaats Walter: 3 gevonden (via agendalezer, automatisch gelezen)
-Westrand: 13 gevonden (via schema.org-gegevens)
+Westrand: 104 gevonden (via schema.org-gegevens)
 Wilde Westen (De Kreun): 56 gevonden (via schema.org-gegevens)
 Wolubilis: 17 gevonden (via agendalezer, automatisch gelezen)
 Zik Zak: geen gegevens: geen agenda-pagina gevonden op de homepage
@@ -236,21 +236,14 @@ Zinnema: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen l
 Zoart: 17 gevonden (via agendalezer, automatisch gelezen)
 Zomernoten: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Zuiderpershuis: 7 gevonden (via agendalezer, automatisch gelezen)
+[out.be]: 91 concerten in zalen die we nog niet lazen
+[visit.brussels]: 18 concerten in zalen die we nog niet lazen
 cultuurcentrum Mechelen: 8 gevonden (via agendalezer, automatisch gelezen)
 deSingel: 73 gevonden (via schema.org-gegevens)
 Écoutez-voir: geen website in zalen.csv
 
 --- CONTROLE ---
-Beursschouwburg: agenda stopt al op 2026-12-09, mogelijk niet alles gelezen
-CC De Werf: agenda stopt al op 2026-12-11, mogelijk niet alles gelezen
-Jazz Station: agenda stopt al op 2026-12-12, mogelijk niet alles gelezen
-Kinky Star: agenda stopt al op 2026-12-17, mogelijk niet alles gelezen
 Kultura (13 rue Roture): agenda stopt al op 2026-12-11, mogelijk niet alles gelezen
-Le Pop - Centre culturel de Braine-l'Alleud: agenda stopt al op 2026-12-04, mogelijk niet alles gelezen
-Mars - Mons arts de la scène: agenda stopt al op 2026-12-13, mogelijk niet alles gelezen
-Schouwburg Kortrijk: agenda stopt al op 2027-01-11, mogelijk niet alles gelezen
 Sounds Resist: agenda stopt al op 2026-12-22, mogelijk niet alles gelezen
-The Music Village: agenda stopt al op 2026-12-15, mogelijk niet alles gelezen
-Westrand: agenda stopt al op 2026-12-15, mogelijk niet alles gelezen
 Wilde Westen (De Kreun): agenda stopt al op 2026-12-10, mogelijk niet alles gelezen
 Zuiderpershuis: agenda stopt al op 2026-12-12, mogelijk niet alles gelezen
