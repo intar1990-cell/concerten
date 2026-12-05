@@ -1,4 +1,4 @@
-Gemaakt: 2026-12-05 05:34
+Gemaakt: 2026-12-05 08:27
 
 30CC: 153 gevonden (via agendalezer, automatisch gelezen)
 4AD: 3 gevonden (via schema.org-gegevens)
@@ -24,7 +24,7 @@ Beursschouwburg: 5 gevonden (via eigen lezer)
 BlueBird Festival: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Bonnefooi: website niet bereikbaar: de site weigert met foutcode 503
 Boomtown: 62 gevonden (via agendalezer, automatisch gelezen, browsermodus)
-Botanique (incl. Rotonde, Orangerie): 32 gevonden (via agendalezer, automatisch gelezen)
+Botanique (incl. Rotonde, Orangerie): 34 gevonden (via agendalezer, automatisch gelezen)
 Bozar: 105 gevonden (via eigen lezer)
 Brakrock Ecofest: website niet bereikbaar: de site weigert met foutcode 521
 Brass - Centre culturel de Forest: 1 gevonden (via schema.org-gegevens)
@@ -63,8 +63,8 @@ De Spil: 102 gevonden (via schema.org-gegevens)
 De Velinx: 85 gevonden (via agendalezer, automatisch gelezen)
 De Warande: 147 gevonden (via schema.org-gegevens)
 De Werf (jazz): 39 gevonden (via agendalezer, automatisch gelezen)
-De Werft: 101 gevonden (via schema.org-gegevens)
-De Zwerver: website niet bereikbaar: de site weigert met foutcode 500 — 19 concerten van 2026-12-04 bewaard
+De Werft: 100 gevonden (via schema.org-gegevens)
+De Zwerver: 19 gevonden (via agendalezer, automatisch gelezen, browsermodus)
 Democrazy / Muziekclub Wintercircus: 53 gevonden (via schema.org-gegevens, browsermodus)
 Desertfest Antwerp: 1 gevonden (via agendalezer, automatisch gelezen)
 Dimanches de Monsieur Sax: geen website in zalen.csv
@@ -86,7 +86,7 @@ Festival Musiq3 (Brussels + BW): 1 gevonden (via agendalezer, automatisch geleze
 Festival de Stavelot: geen gegevens: de agenda wordt met JavaScript geladen
 Festival de l'Été Mosan: 17 gevonden (via agendalezer, automatisch gelezen)
 Festival van Vlaanderen Gent: 16 gevonden (via agendalezer, automatisch gelezen)
-Flagey: 164 gevonden (via schema.org-gegevens)
+Flagey: 225 gevonden (via agendalezer, automatisch gelezen, browsermodus)
 Forest National / Vorst Nationaal: 4 gevonden (via schema.org-gegevens)
 Forum de Liège: 96 gevonden (via agendalezer, automatisch gelezen)
 FrancoFaune: 1 gevonden (via agendalezer, automatisch gelezen)
@@ -96,7 +96,7 @@ Fête de la Musique Liège: geen gegevens: agenda gevonden, maar niet in een lee
 Gaume Jazz Festival: 5 gevonden (via agendalezer, automatisch gelezen)
 Genk On Stage: 4 gevonden (via agendalezer, automatisch gelezen)
 Gent Jazz: 13 gevonden (via agendalezer, automatisch gelezen)
-Gentse Feesten: 20 gevonden (via agendalezer, automatisch gelezen)
+Gentse Feesten: 172 gevonden (via agendalezer, automatisch gelezen)
 Gooikoorts: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Graspop Metal Meeting: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Grensrock: geen gegevens: de agenda wordt met JavaScript geladen
@@ -236,9 +236,9 @@ Zinnema: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen l
 Zoart: 17 gevonden (via agendalezer, automatisch gelezen)
 Zomernoten: geen gegevens: agenda gevonden, maar niet in een leesbare vorm (eigen lezer nodig)
 Zuiderpershuis: 8 gevonden (via agendalezer, automatisch gelezen)
-[festivalinfo.nl]: data 0, geschat 0, namen 0, prijzen 1
+[festivalinfo.nl]: data 1, geschat 10, namen 2, prijzen 18
 [out.be]: 167 concerten in zalen die we nog niet lazen
-[visit.brussels]: 16 concerten in zalen die we nog niet lazen
+[visit.brussels]: 15 concerten in zalen die we nog niet lazen
 cultuurcentrum Mechelen: 7 gevonden (via agendalezer, automatisch gelezen)
 deSingel: 72 gevonden (via schema.org-gegevens)
 Écoutez-voir: geen website in zalen.csv

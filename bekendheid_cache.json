@@ -71543,23 +71543,36 @@
 "wiki": 0,
 "tw": 1796431080.7504559
 },
-"adeleviretquartet": {
+"200voicesfortomorrow": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"adeleviretquartet": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "acousticmania": {
 "fans": 35,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/37c7874653a2fce164af010d6fe12429/250x250-000000-80-0-0.jpg",
 "nummer": "Snow",
 "dz_album": 90397462,
@@ -71567,66 +71580,113 @@
 "jazz"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "adamjuranzangphungbaongocpiano": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"adindahertmans": {
+"fans": 8,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/d74894d9fdff50fd7387d46fc14e9727/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "alainpireexperience": {
 "fans": 37,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/47e96e73cd05ddfdc8f1fe5a974367d8/250x250-000000-80-0-0.jpg",
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"allahlas": {
+"fans": 44842,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/db8c357366940ca156dd45871270d789/250x250-000000-80-0-0.jpg",
+"nummer": "Catamaran",
+"dz_album": 292357562,
+"genres": [
+"rock",
+"psychedelic",
+"psychedelic pop",
+"garage rock"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 4,
+"tw": 1796455480.9102986
 },
 "alleartiesten": {
 "fans": 3,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"almarechtman": {
+"fans": 2608,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/437d3463f217665b51d79706201fdef4/250x250-000000-80-0-0.jpg",
+"nummer": "corps tambour",
+"dz_album": 976290241,
+"genres": [
+"alternative",
+"indie pop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "amorosachorosambabossabrasilbelgique": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "amsterdamsinfonietta": {
 "fans": 1372,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/1b3f611ddf8c7a4079032d65f454aaf0/250x250-000000-80-0-0.jpg",
 "nummer": "Dances for Harp and Orchestra, L. 103: 2. Danse profane",
 "dz_album": 9759760,
@@ -71635,30 +71695,31 @@
 "string orchestra"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 1,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "angeliquekidjo": {
 "fans": 98558,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/0c739459cab7a9e6a42d79be17508fca/250x250-000000-80-0-0.jpg",
 "nummer": "ON SERA LÀ (feat. Angélique Kidjo)",
 "dz_album": 1145515741,
 "genres": [
-"afrikaanse muziek",
-"pop"
+"jazz",
+"world fusion",
+"afrobeats"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 55,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "anotherdancer": {
 "fans": 22,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/86e06ded12abeaac079032e3e090d500/250x250-000000-80-0-0.jpg",
 "nummer": "Hollywood",
 "dz_album": 1127857921,
@@ -71667,27 +71728,137 @@
 "indie pop"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
-"balimayatrio": {
+"antoinepierrefallup": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"arcadivolodos": {
+"fans": 2074,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/e80beafe3b847e1c452381817bc37efd/250x250-000000-80-0-0.jpg",
+"nummer": "Minuet in A major, D. 334",
+"dz_album": 105801502,
+"genres": [
+"piano"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 16,
+"tw": 1796455480.9102986
+},
+"ariellanyi": {
+"fans": 9,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/d298c5797c5b03a461acfb39c92cbfca/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 3,
+"tw": 1796455480.9102986
+},
+"ashergamedze": {
+"fans": 246,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/44653975e221dbd56fae8532ec4e2c15/250x250-000000-80-0-0.jpg",
+"nummer": "Siyabulela",
+"dz_album": 143092942,
+"genres": [
+"jazz"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"balimayatrio": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"basileraholaquartet": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"bathingsuits": {
+"fans": 123,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/b3e23feeb53399382eee89b042163976/250x250-000000-80-0-0.jpg",
+"nummer": "Do Ya?",
+"dz_album": 1114826632,
+"genres": [
+"alternative"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"beethovendeconstructed": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"beethovenssymphonyno9": {
+"fans": 36,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/99b006624123837c19c413bc667713a0/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "behindthepines": {
 "fans": 290,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/39992afe9c38b3922ba4099d67eef1f9/250x250-000000-80-0-0.jpg",
 "nummer": "Only Be a Fire",
 "dz_album": 358328347,
@@ -71695,27 +71866,27 @@
 "alternative"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "benherbertlarue": {
-"fans": 579,
+"fans": 580,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/8af2f82ac3181d9f062a543facada55f/250x250-000000-80-0-0.jpg",
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "benoitdoremus": {
 "fans": 14285,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/bcd625d635025de6a6a81d1a36a03151/250x250-000000-80-0-0.jpg",
 "nummer": "Désolé pour les fantômes",
 "dz_album": 278249762,
@@ -71723,27 +71894,27 @@
 "pop"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 3,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "benoitdoremusenconcert": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "beraadgeslagen": {
 "fans": 205,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/ea8715e8047bef8beeff711e48c5eee1/250x250-000000-80-0-0.jpg",
 "nummer": "Isabellade",
 "dz_album": 73392542,
@@ -71751,14 +71922,14 @@
 "pop"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "bigaranx": {
-"fans": 352731,
+"fans": 352732,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/e585f5a59783f408a6cb340f67d569c3/250x250-000000-80-0-0.jpg",
 "nummer": "My Face",
 "dz_album": 236256582,
@@ -71769,40 +71940,254 @@
 "electronic"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 4,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "bjorningelstamquartet": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"borisgiltburg": {
+"fans": 841,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/2415775bef364d58e6ffc0dddb4b15f0/250x250-000000-80-0-0.jpg",
+"nummer": "Piano Quintet No. 2, Op. 81, B. 155: III. Scherzo - Furiant. Molto vivace",
+"dz_album": 64876142,
+"genres": [
+"klassiek"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 11,
+"tw": 1796455480.9102986
+},
+"borisgiltburgbrusselsphilharmonicenricoonofri": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"borisgiltburgbrusselsphilharmonickazushiono": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brahmsdeconstructed": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonickazushiono": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonickristiansallinen": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonicnikolajszepsznaider": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonicsimonelamsma": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonicvlaamsradiokoor": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonicchristiantetzlaffingometzmacher": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonicjanmichielskazushiono": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonicjonathanfournellucieleguay": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonicvlaamsradiokoorkazushiono": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsphilharmonicyarondeutschilanvolkov": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"brusselsyoungphilharmonic": {
+"fans": 1283,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/7469d83a84beaf6c6bf9916f30cca313/250x250-000000-80-0-0.jpg",
+"nummer": "Glass: The Poet Acts",
+"dz_album": 998442671,
+"genres": [
+"klassiek"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"buschtrio": {
+"fans": 155,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/435f8637ecd2447eef163cfbeeaa61ef/250x250-000000-80-0-0.jpg",
+"nummer": "Bagatelles, Op. 47: IV. Canon (Andante con moto)",
+"dz_album": 236653872,
+"genres": [
+"piano trio"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "chttahh": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "candidathompson": {
 "fans": 2187,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/6b2261431c10311ea05dfd29ddfbc431/250x250-000000-80-0-0.jpg",
 "nummer": "The Four Seasons: Summer, Violin Concerto in G Minor, RV 315, Op. 8 No. 2 : Vivaldi: The Four Seasons: Summer, Violin Concerto in G Minor, RV 315, Op. 8 No. 2: III. Presto",
 "dz_album": 6450679,
@@ -71810,157 +72195,285 @@
 "classical violinist"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 4,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "canticorumartkan": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"caoilfhionnrose": {
+"fans": 497,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/7eed34054566aa5bb49bc7106b6f8d5f/250x250-000000-80-0-0.jpg",
+"nummer": "Josephine",
+"dz_album": 525248042,
+"genres": [
+"folk",
+"folk rock",
+"rock",
+"pop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 2,
+"tw": 1796455480.9102986
+},
+"categorie1": {
+"fans": 52,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/7ffbdd2fd3140763b2b862ac55ff5ec7/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"chambermusicwithmuchsoloists": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "chansonsetanecdotes": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"christmasaroundthe": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"collegiumvocalegentphilippeherreweghe": {
+"fans": 99,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/82cb7cd0aae812156b9d04598222659f/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "concertnoeljazz": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "concertbaroquedenoel": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "concertdhiverdessaisonsmusicalesdeseneffe": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "concertdenoelgratuitacorbion": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "concertdechantsdenoelaveclachoraleechoceleste": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"concertforyoungaudiences": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "concertophetdakacousticmania": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "condoreseesayle": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "cookiestatement": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "coudenbergsoundboxfesteliasbachoura": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"dclou": {
+"fans": 61,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/7963a038acd430707c38909df4dc6308/250x250-000000-80-0-0.jpg",
+"nummer": "Tangerine",
+"dz_album": 1101706002,
+"genres": [
+"alternative",
+"indie pop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"daine": {
+"fans": 1309,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/ef52e57b31e744ac5f8856b83d6e61ec/250x250-000000-80-0-0.jpg",
+"nummer": "It's You",
+"dz_album": 782762881,
+"genres": [
+"electropop",
+"hyperpop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"danaedorkenpascalschumacher": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "daniellozakovich": {
 "fans": 1906,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/4a7148c9e53fd3c708351d79fde32f39/250x250-000000-80-0-0.jpg",
 "nummer": "Six Pieces, Op. 51, TH 143 : Tchaikovsky: Six Pieces, Op. 51, TH 143 - VI. Valse sentimentale. Tempo di Valse",
 "dz_album": 110383142,
@@ -71970,53 +72483,168 @@
 "swedish violinist"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 9,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"davidkadouch": {
+"fans": 662,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/d4dd55513600893ddeef1d908469d997/250x250-000000-80-0-0.jpg",
+"nummer": "Shostakovich: Jazz Suite No. 2, Op. 50b: Waltz (Transcr. Kadouch & Moreau for Cello and Piano)",
+"dz_album": 627278871,
+"genres": [
+"klassiek"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 5,
+"tw": 1796455480.9102986
 },
 "denachtvandevertraging": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"federicocolli": {
+"fans": 86,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/130fa73192408d627be7ec7905fa37dc/250x250-000000-80-0-0.jpg",
+"nummer": "Praeludium and Allegro in the Style of Pugnani",
+"dz_album": 1122516322,
+"genres": [
+"klassiek"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 2,
+"tw": 1796455480.9102986
 },
 "festivaldorguedeliege": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"fibonacciquartet": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 1,
+"tw": 1796455480.9102986
+},
+"finiderire": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"frankpeterzimmermanndmytrochoni": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"francoisfredericguy": {
+"fans": 1939,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/5860dfe5a30ad86993ddfec3c76c0568/250x250-000000-80-0-0.jpg",
+"nummer": "Sonata No. 3 in B Minor, Op. 58: II. Scherzo. Molto vivace",
+"dz_album": 710468151,
+"genres": [
+"klassiek"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 2,
+"tw": 1796455480.9102986
+},
+"frederikdaelemans": {
+"fans": 6,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/2dc3341901a062061ae746c4580d0604/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"gangoffour": {
+"fans": 21123,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/13bddaf70b7daa67f4eea73ec189f5c5/250x250-000000-80-0-0.jpg",
+"nummer": "Damaged Goods",
+"dz_album": 131151272,
+"genres": [
+"post-punk",
+"new wave",
+"art punk",
+"alternative dance"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 28,
+"tw": 1796455480.9102986
 },
 "greekartsongzoipantousevastianosmotorinos": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "greenriver": {
 "fans": 6285,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/cda27eb4b1bb88f95b0b4b58b0222b56/250x250-000000-80-0-0.jpg",
 "nummer": "Swallow My Pride",
 "dz_album": 185290462,
@@ -72024,79 +72652,254 @@
 "alternative"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"groupie": {
+"fans": 18,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/e469e1e3bb58c0c36e775c7bcaeb66a5/250x250-000000-80-0-0.jpg",
+"nummer": "Got me going",
+"dz_album": 1055514092,
+"genres": [
+"alternative",
+"indie pop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 1,
+"tw": 1796455480.9102986
+},
+"haloplus": {
+"fans": 126,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/288023beea794ee4ac98fe6ffcfa272d/250x250-000000-80-0-0.jpg",
+"nummer": "Band",
+"dz_album": 1139203301,
+"genres": [
+"alternative"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"headache": {
+"fans": 279,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/8bbf4e073b4c4802adef56ccc5941192/250x250-000000-80-0-0.jpg",
+"nummer": "That Thing with the Rabbit",
+"dz_album": 440490897,
+"genres": [
+"punk"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"heleenvanhaegenborgh": {
+"fans": 18,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/cdc3005d90238223931904641bac7818/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"helensun": {
+"fans": 169,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/962ac63f966804851c595f3f3eddc8f4/250x250-000000-80-0-0.jpg",
+"nummer": "Shiny kindness",
+"dz_album": 871131482,
+"genres": [
+"alternative",
+"indie pop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 6,
+"tw": 1796455480.9102986
+},
+"henryvandeveldeawards27": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"herbertschuch": {
+"fans": 113,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/cc979417726eb59325d5d5c86444dfc8/250x250-000000-80-0-0.jpg",
+"nummer": "Rain in Vienna",
+"dz_album": 1128111961,
+"genres": [
+"klassiek"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 2,
+"tw": 1796455480.9102986
 },
 "hommageabeyrouth": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "hommageamaurane": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "hotcatsdegandruneetparis": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"housepainters": {
+"fans": 124,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/dcb482bd8f42175d9353048944cf2dbe/250x250-000000-80-0-0.jpg",
+"nummer": "Leave The Hall",
+"dz_album": 557632822,
+"genres": [
+"alternative"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "iguazuquintetenconcertaubaixu": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"iletaitunefois": {
+"fans": 16614,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/a4e985346dd91023146af0c0bb63eda8/250x250-000000-80-0-0.jpg",
+"nummer": "J'ai encore rêvé d'elle",
+"dz_album": 1599464,
+"genres": [
+"chanson française",
+"bubblegum pop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 3,
+"tw": 1796455480.9102986
 },
 "illusionsclassiques": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"irisheupresidencyclosingconcert": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"jaedenizikdzurko": {
+"fans": 8,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/f5bbec8fc1ca8925de34128693b5c01b/250x250-000000-80-0-0.jpg",
+"nummer": "Ballade in B-Flat Minor, Anh. 14 (Fragment)",
+"dz_album": 901476942,
+"genres": [
+"klassiek"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 1,
+"tw": 1796455480.9102986
+},
+"jazzonscreen": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "karpatt": {
 "fans": 24804,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/b0bea10c84dfaf96f61b778302eb9d40/250x250-000000-80-0-0.jpg",
 "nummer": "Tango",
 "dz_album": 15541770,
@@ -72104,27 +72907,27 @@
 "pop"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 3,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "kerstconcertmethetkoorechoceleste": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "kokoroko": {
 "fans": 28975,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/3c466eb7c8fe8132adfd6e3ca54443fc/250x250-000000-80-0-0.jpg",
 "nummer": "Abusey Junction",
 "dz_album": 219509902,
@@ -72135,14 +72938,14 @@
 "world music"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 5,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "krisdane": {
 "fans": 1354,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/9f81ead91492eebb029210de25920f68/250x250-000000-80-0-0.jpg",
 "nummer": "True Desire",
 "dz_album": 8537019,
@@ -72150,92 +72953,187 @@
 "rock"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"kynato": {
+"fans": 400,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/46b2b487f2d3827697ebea57b0db85fe/250x250-000000-80-0-0.jpg",
+"nummer": "Love",
+"dz_album": 775918811,
+"genres": [
+"alternative",
+"indie pop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "lexedrecampusuniversitairesarttilman": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "lamedespoetes": {
 "fans": 227,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/b5404d5bcf3b1d3316a67b6f69f8e580/250x250-000000-80-0-0.jpg",
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "lanuitdesfanfares": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "lejouroujairencontrebrel": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
-"lesinsectesbastiendavid": {
+"levoyagedelou": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"liars": {
+"fans": 14720,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/a7bca22979c4b1aee4243db6d32eb3cf/250x250-000000-80-0-0.jpg",
+"nummer": "Vox Tuned D.E.D.",
+"dz_album": 7525080,
+"genres": [
+"experimental rock",
+"post-punk",
+"noise rock",
+"dance-punk"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 18,
+"tw": 1796455480.9102986
+},
+"lisaleblanc": {
+"fans": 17736,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/5edc2be39af37e61d2260e77a1d588fb/250x250-000000-80-0-0.jpg",
+"nummer": "5748 km",
+"dz_album": 692036951,
+"genres": [
+"trash folk",
+"folk",
+"singer-songwriter"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 7,
+"tw": 1796455480.9102986
 },
 "losconciertosmasflamenco": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"loudoillon": {
+"fans": 71252,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/bb461ed99b3de8c83959069d81af5e17/250x250-000000-80-0-0.jpg",
+"nummer": "Devil Or Angel",
+"dz_album": 6136457,
+"genres": [
+"rock"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 24,
+"tw": 1796455480.9102986
+},
+"lucasarthurjussen": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [
+"classical",
+"pianist"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 5,
+"tw": 1796455480.9102986
+},
+"mahlerdeconstructed": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "malaka": {
 "fans": 2308,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/64024c39af3d3257efdb221cdaaeca81/250x250-000000-80-0-0.jpg",
 "nummer": "Woulé",
 "dz_album": 826124761,
@@ -72243,79 +73141,167 @@
 "punk"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "marclelanguetrio": {
 "fans": 27,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/cb5c7286ea92d94e5fca004f4b51f95a/250x250-000000-80-0-0.jpg",
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"marcsabbah": {
+"fans": 379,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/5304dbcbc8a29584efaadb8a2439306a/250x250-000000-80-0-0.jpg",
+"nummer": "Cello Suite No. 6 in D Major, BWV 1012 (Arr. for Viola in G Major by Marc Sabbah): I. Prélude",
+"dz_album": 951389221,
+"genres": [
+"klassiek",
+"barok"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"maruja": {
+"fans": 3582,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/e80a3ddf0182802cb39c199639ef8fb3/250x250-000000-80-0-0.jpg",
+"nummer": "Bloodsport",
+"dz_album": 812706421,
+"genres": [
+"post-rock",
+"post-punk",
+"jazz rock",
+"art rock"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 4,
+"tw": 1796455480.9102986
 },
 "masterclash": {
 "fans": 36,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/fdec59da08f418dc1bce7fa7bc7e22a9/250x250-000000-80-0-0.jpg",
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"migueldasilvariliantrio": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "moonmakaofluve": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"murielgrossmannquartet": {
+"fans": 21,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/0329d9e492ea32a5ce1b4911d94562bd/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"musiquesnouvelles": {
+"fans": 42,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/b3429db6c7352caa4b0eafd34c93dd48/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "memesijetaime": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"naissamjalal": {
+"fans": 4375,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/24f917930c346c292a2c804c17662369/250x250-000000-80-0-0.jpg",
+"nummer": "Le lever du soleil (feat. Naïssam Jalal)",
+"dz_album": 702129231,
+"genres": [
+"jazz"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 2,
+"tw": 1796455480.9102986
 },
 "noeldesmondes": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "odeal": {
 "fans": 11002,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/a746ce57e3a211f6f575a07a68ae8fce/250x250-000000-80-0-0.jpg",
 "nummer": "Nights In The Sun (feat. Wizkid)",
 "dz_album": 854551022,
@@ -72324,14 +73310,14 @@
 "afroswing"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 1,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "olivierlaurent": {
 "fans": 31,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/b1ff2e5010b0f20215c591f1d5f2782e/250x250-000000-80-0-0.jpg",
 "nummer": "Vive le vélo",
 "dz_album": 563602882,
@@ -72340,40 +73326,94 @@
 "international pop"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "pov": {
 "fans": 58,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/9cc014af612e92ba20ebbf3b41851a28/250x250-000000-80-0-0.jpg",
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
-"peintresdudimanche": {
+"palomakouiderannelienvanwauwe": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"parkerramsey": {
+"fans": 1,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/68b5929ae07f0c4cf17c214a35b934ad/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"peintresdudimanche": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"poiesisquartet": {
+"fans": 2,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/582ace05342b2f935dd57559f3d75a9c/250x250-000000-80-0-0.jpg",
+"nummer": "Songs of Correspondence: I. Mariel",
+"dz_album": 627631811,
+"genres": [
+"klassiek"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"prokofievdeconstructed": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "rastaban": {
 "fans": 159,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/1b110edd9d4a939d174ad252ba5edbfe/250x250-000000-80-0-0.jpg",
 "nummer": null,
 "dz_album": null,
@@ -72381,66 +73421,112 @@
 "folk"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "ravelucidmazelfreten": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "rebetikokosmokratorsandreasmantzaris": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"recitallaureatesqueenelisabethcompetition": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "ronankeatingjustgettingstartedworldtour": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "recitalvalereburnon": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"saintetienne": {
+"fans": 10560,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/746fa1175b8ec6f8f1d2a775d32e7de0/250x250-000000-80-0-0.jpg",
+"nummer": "Spring",
+"dz_album": 381988,
+"genres": [
+"alternative dance",
+"synthpop",
+"indie pop",
+"dance-pop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 19,
+"tw": 1796455480.9102986
+},
+"salvia": {
+"fans": 57,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/74f21b653597e785683352873822452c/250x250-000000-80-0-0.jpg",
+"nummer": "Adrenaline",
+"dz_album": 1054450482,
+"genres": [
+"alternative"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "sekushi": {
 "fans": 28,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/c6a378fa0f356d06409d875ab1c93169/250x250-000000-80-0-0.jpg",
 "nummer": "Peach",
 "dz_album": 524883822,
@@ -72449,14 +73535,57 @@
 "indie pop"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"springconcert": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"stevecolemanfiveelements": {
+"fans": 196,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [
+"jazz"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"supremnova": {
+"fans": 6654,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/bce5d6da24a70549fd7621b3024fd96c/250x250-000000-80-0-0.jpg",
+"nummer": "PANAFRI",
+"dz_album": 1120288832,
+"genres": [
+"rap/hip hop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "sutari": {
 "fans": 644,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/d644003f46d55f758086eb93e4929584/250x250-000000-80-0-0.jpg",
 "nummer": "Jarmark / Market Day",
 "dz_album": 504378111,
@@ -72467,40 +73596,68 @@
 "ethno"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 1,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "talktributecoldplay": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "tangoargentinasofialevintriotangocontemporain": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"thefieldrecordingduo": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"theriver": {
+"fans": 308,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/bc75d0d5fbee879aaa91a07ab709b26b/250x250-000000-80-0-0.jpg",
+"nummer": "Had to Do It",
+"dz_album": 65442792,
+"genres": [
+"rap/hip hop"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "timposner": {
 "fans": 7,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/11f5ed1c30857ea97337d85ef1691b90/250x250-000000-80-0-0.jpg",
 "nummer": "Boccherini: String Quintet in E Major, Op. 11/5, G. 275: III. Minuetto – Trio – Minuetto da capo",
 "dz_album": 642579351,
@@ -72508,79 +73665,120 @@
 "klassiek"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"toyoureternity": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"towishlist": {
+"fans": 52,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/b87c5dd616b1d602b941a7ec5f58ee52/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "toonmoment": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "tributemaneskin": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "tributetonorahjoneschrystelwautier": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "teteenlairmonsieurnicolas": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"uladzislaukhandohi": {
+"fans": 0,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/672d4f2298d2ce1847f502cae29a1339/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [
+"western classical"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "usandfloyd": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "victony": {
 "fans": 77141,
 "bron": "Deezer",
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": "https://cdn-images.dzcdn.net/images/artist/9fbb1e1eba48203a8b844324dce0cfb0/250x250-000000-80-0-0.jpg",
 "nummer": "SLICK",
 "dz_album": 1019214191,
@@ -72588,125 +73786,179 @@
 "afrobeats"
 ],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 5,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "vivalatinoamericaduskquartetaleglisedetintigny": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"vlaamsradiokoor": {
+"fans": 54,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/9f5a2e5f574bdb3eda206c01594ea8bf/250x250-000000-80-0-0.jpg",
+"nummer": "Requiem in D Minor, K. 626: II. Kyrie. Kyrie, eleison (Chorus)",
+"dz_album": 642372411,
+"genres": [
+"klassiek"
+],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 1,
+"tw": 1796455480.9102986
 },
 "warmwandelencamarchemetroerasmus": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
+},
+"wishlist": {
+"fans": 52,
+"bron": "Deezer",
+"t": 1796454752.6322107,
+"foto": "https://cdn-images.dzcdn.net/images/artist/b87c5dd616b1d602b941a7ec5f58ee52/250x250-000000-80-0-0.jpg",
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"youarenowinthequeue": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
+},
+"youthorchestraflandersvlaamsradiokoor": {
+"fans": null,
+"bron": null,
+"t": 1796454752.6322107,
+"foto": null,
+"nummer": null,
+"dz_album": null,
+"genres": [],
+"komiek": false,
+"tg": 1796454997.55079,
+"wiki": 0,
+"tw": 1796455480.9102986
 },
 "zigzagworld": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "cafeconcertruth": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "concerthethuisvanliloapoeticnight": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "alarecherchedutempsperdumarcelproustetlamusique": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "lipstickjouebalavoine": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "latempeteneverabalkanclassiqueeuropedelest": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 },
 "grimskunkaucaroloculturedonthide": {
 "fans": null,
 "bron": null,
-"t": 1796444844.5174403,
+"t": 1796454752.6322107,
 "foto": null,
 "nummer": null,
 "dz_album": null,
 "genres": [],
 "komiek": false,
-"tg": 1796444953.693105,
+"tg": 1796454997.55079,
 "wiki": 0,
-"tw": 1796445191.0847058
+"tw": 1796455480.9102986
 }
 }
